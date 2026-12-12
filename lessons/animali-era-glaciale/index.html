@@ -766,8 +766,7 @@ function renderStep(i){
         </span></button>`).join("")}</div>`;
   }
   else if(st.type==="question"){
-    el.innerHTML = `<div class="label">Prima di leggere</div>
-      <div class="q">
+    el.innerHTML = `<div class="q" style="margin-top:28px">
         <p class="qit">${words("Secondo te, quando è morto l'ultimo mammut?")}</p>
         <p class="qen">When do you think the last mammoth died?</p>
         ${canSpeak?`<div class="pagebar" style="margin:-4px 0 6px"><button class="chip js-saytext" data-t="Secondo te, quando è morto l'ultimo mammut?">${ICON.speak}Ascolta</button></div>`:""}
