@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Il mammut lanoso · LinguaLecta</title>
+<meta name="claude:search" content="A mobile-first Italian reading lesson about the woolly mammoth, lesson 1 of an Ice Age animals course. The learner scrolls a short illustrated story, taps Continue to reveal the next part, guesses one question and gets the answer at the end. A snowy night opening with a walking mammoth, tap-to-translate words, audio and celebration sounds. Similar to bite-sized story apps for language learners.">
+<meta name="description" content="LinguaLecta: Italian micro-lesson on the woolly mammoth">
+<link rel="icon" href="../../images/48a74b311806.svg">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Inter:wght@400;600&display=swap">
+<style>
+:root{
+  --paper:#f7f2ea; --card:#fffdf9; --ink:#231d19; --muted:#7a6e64; --line:#e8dfd2;
+  --accent:#b5532e; --accent-ink:#fff; --ice:#7fb8cf; --ice-deep:#2f6f8a; --good:#4f7a3a;
+  --night1:#0b1626; --night2:#16324a; --serif:"Fraunces", Georgia, "Times New Roman", serif;
+  --sans:"Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.55;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer}
+.app{max-width:480px;margin:0 auto;min-height:100vh;position:relative;background:var(--paper)}
+@media (min-width:520px){body{background:#ece4d8}.app{box-shadow:0 0 0 1px var(--line),0 20px 60px rgba(60,40,20,.12)}}
+
+/* ---------- top bar ---------- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:12px;padding:12px 16px calc(10px);
+  background:rgba(247,242,234,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .4s,color .4s}
+.top.dark{background:rgba(11,22,38,.35);color:#fff}
+.iconbtn{width:36px;height:36px;border:0;background:transparent;border-radius:50%;display:grid;place-items:center;flex:none;opacity:.8}
+.iconbtn:active{transform:scale(.92)}
+.iconbtn svg{width:22px;height:22px}
+.bar{flex:1;height:10px;border-radius:99px;background:rgba(35,29,25,.10);overflow:hidden}
+.top.dark .bar{background:rgba(255,255,255,.18)}
+.bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#e08a5a,var(--accent));transition:width .7s cubic-bezier(.2,.8,.2,1);position:relative}
+.bar i::after{content:"";position:absolute;inset:2px 6px auto 6px;height:3px;border-radius:99px;background:rgba(255,255,255,.35)}
+
+/* ---------- feed ---------- */
+.feed{padding:0 0 55vh}
+.feed.finished{padding-bottom:40px}
+.step{padding:8px 22px 8px;animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.label{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin:28px 0 6px}
+h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;margin:4px 0 14px;letter-spacing:-.01em}
+.p{margin:0 0 6px;font-size:20px;line-height:1.6}
+.en{display:none;margin:2px 0 14px;font-size:15px;color:var(--muted);font-style:italic;line-height:1.45}
+.show-en .en{display:block}
+.para{position:relative;margin-bottom:14px}
+.tools{display:flex;gap:6px;margin:2px 0 0}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 10px 3px 8px;font-size:13px;color:var(--muted);display:inline-flex;align-items:center;gap:4px}
+.chip svg{width:15px;height:15px}
+.chip.on{border-color:var(--ice-deep);color:var(--ice-deep)}
+.w{border-radius:4px;transition:background .15s;cursor:pointer}
+.w:active,.w.hl{background:rgba(127,184,207,.35)}
+.speaking{background:linear-gradient(transparent 62%,rgba(181,83,46,.18) 62%)}
+
+/* popover */
+.pop{position:fixed;z-index:50;background:var(--ink);color:#fff;border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.3;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);display:flex;align-items:center;gap:10px;max-width:260px;animation:popin .18s ease-out}
+.pop b{font-family:var(--serif);font-weight:600;font-size:17px}
+.pop button{border:0;background:rgba(255,255,255,.14);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;color:#fff;flex:none}
+.pop::after{content:"";position:absolute;left:var(--ax,50%);bottom:-6px;width:12px;height:12px;background:var(--ink);transform:translateX(-50%) rotate(45deg);border-radius:2px}
+.pop.below::after{top:-6px;bottom:auto}
+@keyframes popin{from{opacity:0;transform:translateY(4px) scale(.96)}}
+
+/* figures */
+.fig{margin:10px -6px 18px;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.fig svg{display:block;width:100%;height:auto}
+.cap{font-size:13px;color:var(--muted);padding:8px 14px 12px}
+
+.photo{margin:10px -6px 18px;border-radius:20px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.photo img{display:block;width:100%;height:auto}
+.photo figcaption{font-size:13px;color:var(--muted);padding:8px 14px 12px;line-height:1.4}
+.photo figcaption a,.credits a{color:inherit}
+.credits{font-size:12px;color:var(--muted);line-height:1.5;margin-top:18px}
+.backlink{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:15px;margin:4px 0 6px}
+/* hero */
+.hero{position:relative;margin-top:-60px;height:100svh;min-height:560px;max-height:860px;overflow:hidden;color:#fff;
+  background:radial-gradient(120% 80% at 50% 0%,#244a66 0%,var(--night2) 40%,var(--night1) 100%);display:flex;flex-direction:column;justify-content:flex-end}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%}
+.aurora{position:absolute;left:-20%;right:-20%;top:4%;height:46%;filter:blur(38px);opacity:.75;mix-blend-mode:screen}
+.aurora span{position:absolute;border-radius:50%}
+.aurora .a1{left:5%;top:10%;width:70%;height:38%;background:#3ad6a4;animation:drift 11s ease-in-out infinite alternate}
+.aurora .a2{left:40%;top:2%;width:60%;height:30%;background:#5a8cff;animation:drift 14s ease-in-out infinite alternate-reverse}
+.aurora .a3{left:20%;top:30%;width:55%;height:22%;background:#9a6bff;opacity:.6;animation:drift 9s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translateX(-6%) skewX(-8deg)}to{transform:translateX(8%) skewX(10deg)}}
+.stars{position:absolute;inset:0;background-image:radial-gradient(1.2px 1.2px at 12% 18%,#fff 60%,transparent),radial-gradient(1px 1px at 72% 9%,#fff 60%,transparent),radial-gradient(1.4px 1.4px at 86% 30%,#fff 60%,transparent),radial-gradient(1px 1px at 40% 6%,#fff 60%,transparent),radial-gradient(1px 1px at 28% 34%,#fff 60%,transparent),radial-gradient(1.2px 1.2px at 58% 24%,#fff 60%,transparent),radial-gradient(1px 1px at 93% 14%,#fff 60%,transparent);opacity:.8}
+.land{position:absolute;left:0;right:0;bottom:0;height:48%}
+.moon{position:absolute;top:13%;right:13%;width:46px;height:46px;border-radius:50%;background:#f4ecd6;box-shadow:0 0 40px 12px rgba(244,236,214,.25);animation:fade 2s ease both}
+.land svg{position:absolute;bottom:0;width:100%;height:100%}
+.walker{position:absolute;bottom:39.5%;left:50%;width:62%;max-width:290px;transform:translateX(-50%);animation:walkin 3.4s cubic-bezier(.25,.7,.3,1) .3s both}
+.walker svg{width:100%;height:auto;display:block;animation:bob 1.1s ease-in-out 5 .3s}
+@keyframes walkin{from{transform:translateX(-120%);opacity:0}25%{opacity:1}to{transform:translateX(-50%)}}
+@keyframes bob{50%{transform:translateY(-3px)}}
+.breath{position:absolute;right:2%;top:38%;width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.55);filter:blur(3px);opacity:0;animation:breath 3.2s ease-out 4s infinite}
+@keyframes breath{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:.8}100%{opacity:0;transform:translate(26px,-22px) scale(2.6)}}
+.herotext{position:relative;z-index:2;padding:0 24px 118px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:600;animation:fade .8s ease .2s both}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:40px;line-height:1.02;margin:8px 0 10px;letter-spacing:-.02em;animation:fade .9s ease .6s both}
+.hero .sub{font-size:19px;margin:0;opacity:.95;animation:fade .9s ease 1.4s both}
+.hero .sub em{font-family:var(--serif);font-style:italic}
+.hero .suben{font-size:14px;opacity:.65;margin:4px 0 0;font-style:italic;animation:fade .9s ease 1.8s both}
+.meta{display:flex;gap:14px;margin-top:14px;font-size:13px;opacity:.8;animation:fade .9s ease 2.1s both}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+
+/* question */
+.q{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px 18px 18px;margin:8px 0 10px;box-shadow:0 6px 20px rgba(60,40,20,.06)}
+.q .qit{font-family:var(--serif);font-size:25px;line-height:1.25;font-weight:600;margin:0 0 4px}
+.q .qen{font-size:14px;color:var(--muted);font-style:italic;margin:0 0 14px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:16px;padding:13px 14px;margin:8px 0;font-size:18px;transition:transform .15s,border-color .2s,background .2s}
+.opt small{display:block;font-size:13px;color:var(--muted)}
+.opt .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;display:grid;place-items:center}
+.opt:active{transform:scale(.98)}
+.opt.sel{border-color:var(--accent);background:#fff6f1}
+.opt.sel .dot{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 4px #fff}
+.opt[disabled]{cursor:default}
+.opt.dim{opacity:.45}
+.held{display:flex;gap:10px;align-items:center;margin-top:12px;padding:12px 14px;border-radius:14px;background:#eef6f9;color:var(--ice-deep);font-size:15px;line-height:1.35;animation:rise .5s both}
+.held svg{flex:none;width:26px;height:26px}
+
+/* tiles */
+.tiles{display:grid;gap:10px;margin:12px 0 18px}
+.tile{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px}
+.tile .big{font-family:var(--serif);font-weight:600;font-size:26px;color:var(--ice-deep);min-width:64px;text-align:center;line-height:1}
+.tile .t{font-weight:600;font-size:18px;line-height:1.25}
+.tile .d{font-size:15px;color:var(--muted);line-height:1.35}
+
+/* note */
+.note{background:#fff8e6;border:1px solid #f0dfb3;border-radius:20px;padding:16px 18px;margin:16px 0 18px}
+.note .nt{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#a07514;margin-bottom:6px}
+.note h3{font-family:var(--serif);font-size:26px;margin:0 0 4px;font-weight:600}
+.note p{margin:0 0 10px;font-size:16px;color:#5b4b2f}
+.pair{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-top:1px dashed #ecd9a8;font-size:18px}
+.pair b{font-family:var(--serif);font-size:24px;color:#8a5a00;min-width:70px}
+.pair span{color:var(--muted);font-size:14px}
+.pair .ex{display:block;color:var(--ink);font-size:17px}
+
+/* reveal */
+.reveal{text-align:center;padding:22px 16px 6px}
+.reveal .ans{font-family:var(--serif);font-weight:600;font-size:56px;line-height:1;color:var(--accent);margin:8px 0 6px;animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.3);opacity:0}}
+.youSaid{font-size:15px;color:var(--muted)}
+.verdict{display:inline-block;margin:10px 0 0;padding:6px 14px;border-radius:99px;font-weight:600;font-size:15px}
+.verdict.ok{background:#e7f2df;color:var(--good)}
+.verdict.wow{background:#fdeee6;color:var(--accent)}
+
+/* find card */
+.find{margin:18px 0 10px;border-radius:24px;padding:20px;background:linear-gradient(160deg,#16324a,#0b1626);color:#fff;position:relative;overflow:hidden;animation:cardin .9s cubic-bezier(.2,1.2,.4,1) both}
+@keyframes cardin{from{transform:translateY(30px) rotate(-3deg) scale(.9);opacity:0}}
+.find .ft{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;font-weight:600}
+.find h3{font-family:var(--serif);font-size:28px;margin:4px 0 2px;font-weight:600}
+.find .fen{opacity:.7;font-style:italic;font-size:15px}
+.find .fd{font-size:15px;opacity:.9;margin-top:10px;line-height:1.45}
+.find svg{display:block;width:100%;height:auto;margin:6px 0 2px}
+.shine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.18) 45%,transparent 60%);transform:translateX(-100%);animation:shine 1.6s ease .6s}
+@keyframes shine{to{transform:translateX(100%)}}
+
+/* end */
+.end{text-align:center;padding-top:20px}
+.end h2{font-size:36px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 6px}
+.stat b{display:block;font-family:var(--serif);font-size:26px;color:var(--accent)}
+.stat span{font-size:12px;color:var(--muted)}
+.words{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:6px 16px;margin:0 0 18px}
+.wrow{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.wrow:last-child{border:0}
+.wrow b{font-family:var(--serif);font-size:20px;font-weight:600}
+.wrow span{color:var(--muted);font-size:15px;flex:1}
+.wrow button{border:0;background:#f1ebe2;border-radius:50%;width:34px;height:34px;display:grid;place-items:center}
+.wrow button svg{width:18px;height:18px}
+.teaser{text-align:left;border-radius:22px;padding:18px;background:#2a2320;color:#fff;margin-bottom:16px}
+.teaser .tl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f0a77f;font-weight:600}
+.teaser p{font-family:var(--serif);font-size:22px;line-height:1.3;margin:6px 0 4px}
+.teaser .ten{font-size:14px;opacity:.6;font-style:italic;font-family:var(--sans)}
+.teaser .soon{display:inline-block;margin-top:10px;font-size:13px;opacity:.75}
+.ghost{border:0;background:transparent;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:15px;padding:10px}
+
+/* continue */
+.cta{position:sticky;bottom:0;z-index:15;padding:14px 22px calc(16px + env(safe-area-inset-bottom));background:linear-gradient(rgba(247,242,234,0),var(--paper) 40%)}
+.go{width:100%;border:0;border-radius:18px;padding:17px 20px;background:var(--accent);color:var(--accent-ink);font-size:18px;font-weight:600;letter-spacing:.01em;
+  box-shadow:0 5px 0 #8c3c1f,0 10px 24px rgba(181,83,46,.25);transition:transform .08s,box-shadow .08s;display:flex;align-items:center;justify-content:center;gap:8px}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #8c3c1f,0 4px 10px rgba(181,83,46,.2)}
+.go.ice{background:#fff;color:var(--night1);box-shadow:0 5px 0 #b9cfdb,0 10px 24px rgba(0,0,0,.25)}
+.cta.hidden{display:none}
+.cta.onhero{background:none;position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto}
+
+/* course page */
+.course{padding:8px 22px 40px}
+.course .chead{border-radius:26px;overflow:hidden;position:relative;color:#fff;background:radial-gradient(120% 90% at 50% 0%,#244a66,var(--night1));padding:22px 20px 20px;margin:8px 0 18px}
+.course .chead h1{font-family:var(--serif);font-size:34px;line-height:1.05;margin:6px 0 6px;font-weight:600}
+.course .chead p{margin:0;opacity:.8;font-size:15px}
+.course .chead svg{position:absolute;right:-20px;bottom:-8px;width:58%;opacity:.25}
+.lrow{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:0 0 10px}
+.lrow .n{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-family:var(--serif);font-weight:600;font-size:20px;background:#eef6f9;color:var(--ice-deep);flex:none}
+.lrow .n.done{background:var(--good);color:#fff}
+.lrow .lt{font-weight:600;font-size:17px;line-height:1.25}
+.lrow .ls{font-size:14px;color:var(--muted)}
+.lrow.locked{opacity:.55}
+.lrow .go2{margin-left:auto;white-space:nowrap;font-size:14px;font-weight:600;color:var(--accent)}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0 0}
+.slot{aspect-ratio:1;border-radius:16px;border:1.5px dashed #cdbfae;display:grid;place-items:center;color:#cdbfae;font-size:22px;font-family:var(--serif)}
+.slot.got{border:0;background:linear-gradient(160deg,#16324a,#0b1626)}
+.slot svg{width:80%}
+.h3{font-family:var(--serif);font-size:20px;font-weight:600;margin:22px 0 8px}
+
+/* confetti */
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top" id="top">
+    <button class="iconbtn" id="closeBtn" aria-label="Chiudi la lezione"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="bar" role="progressbar" aria-label="Avanzamento" aria-valuemin="0" aria-valuemax="100"><i id="barFill"></i></div>
+    <button class="iconbtn" id="soundBtn" aria-label="Suoni"></button>
+  </header>
+  <main id="view"></main>
+</div>
+
+<!-- shared drawings -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="mammoth" viewBox="0 0 240 170">
+      <!-- tail -->
+      <path d="M30 70 C22 78 20 90 24 100" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+      <!-- body, head, trunk, legs -->
+      <path fill="currentColor" d="
+        M34 64
+        C34 40 62 30 96 30
+        C116 30 128 20 146 14
+        C162 9 180 14 188 30
+        C194 42 193 54 190 64
+        C196 78 200 98 199 116
+        C198 128 194 138 186 142
+        C181 145 177 141 180 136
+        C185 128 186 116 183 104
+        C181 94 178 86 174 80
+        C170 86 166 90 162 92
+        L162 150 C162 155 158 158 152 158 L140 158 C135 158 132 155 132 150 L131 122
+        C126 126 120 128 114 128
+        L110 134 L106 126 L101 135 L97 127 L92 136 L88 127 L84 134 L80 126
+        L78 150 C78 155 74 158 68 158 L56 158 C51 158 48 155 48 150 L46 116
+        C38 108 33 92 34 64 Z"/>
+      <!-- tusk -->
+      <path d="M168 84 C174 112 196 124 214 112 C224 104 226 92 220 84" fill="none" stroke="var(--tusk,#efe4cf)" stroke-width="7" stroke-linecap="round"/>
+      <!-- eye -->
+      <circle cx="170" cy="46" r="2.6" fill="#0b1626"/>
+    </symbol>
+    <symbol id="tusk" viewBox="0 0 200 120">
+      <path d="M20 96 C40 40 120 10 178 30 C186 33 186 42 178 42 C126 34 70 56 44 104 C38 116 16 110 20 96 Z" fill="#f2e6cf"/>
+      <path d="M44 104 C70 56 126 34 178 42" fill="none" stroke="#d9c39c" stroke-width="3"/>
+      <path d="M60 78 C66 74 72 70 80 66 M96 54 C102 52 108 50 116 48 M132 42 C138 41 146 40 152 40" stroke="#d2bb93" stroke-width="2" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<script>
+/* ============================================================
+   CONTENT — lesson 1 of 4: Il mammut lanoso (A1–A2)
+   Facts: see the notes at the end of this file.
+   ============================================================ */
+const COURSE = {
+  title: "Gli animali dell'era glaciale",
+  en: "Ice Age animals",
+  lessons: [
+    { id:"mammut", it:"Il mammut lanoso", en:"The woolly mammoth", min:5, ready:true },
+    { id:"smilodon", it:"La tigre dai denti a sciabola", en:"The sabre-toothed cat", min:6, ready:false },
+    { id:"orso", it:"L'orso delle caverne", en:"The cave bear", min:5, ready:false },
+    { id:"megacero", it:"Il cervo gigante", en:"The giant deer", min:6, ready:false }
+  ]
+};
+
+const OPTIONS = [
+  { it:"Un milione di anni fa", en:"A million years ago" },
+  { it:"10.000 anni fa", en:"10,000 years ago" },
+  { it:"4.000 anni fa", en:"4,000 years ago" }
+];
+const RIGHT = 2;
+
+/* Each step is revealed by one tap on Continue. */
+const STEPS = [
+  { type:"hero", cta:"Inizia" },
+  { type:"question", cta:"Continua" },
+  { type:"story", cta:"Continua", blocks:[
+      { k:"label", t:"Siberia, 40.000 anni fa" },
+      { k:"fig", f:"blizzard" },
+      { k:"p", it:"Siamo in Siberia, 40.000 anni fa. È inverno e fa molto freddo.", en:"We're in Siberia, 40,000 years ago. It's winter and it's very cold." },
+      { k:"p", it:"Tutto è bianco. Ma nella neve qualcosa si muove…", en:"Everything is white. But in the snow, something is moving…" }
+  ]},
+  { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Un gigante" },
+      { k:"p", it:"È un mammut lanoso. Era grande come un elefante: alto circa tre metri.", en:"It's a woolly mammoth. It was as big as an elephant: about three metres tall." },
+      { k:"fig", f:"size", cap:"Il mammut e una persona di 1,75 m." },
+      { k:"p", it:"Pesava fino a sei tonnellate. Come quattro automobili!", en:"It weighed up to six tonnes. Like four cars!" }
+  ]},
+  { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Il cappotto del mammut" },
+      { k:"p", it:"Ma come stava al caldo? Il mammut aveva un cappotto speciale.", en:"But how did it stay warm? The mammoth had a special coat." },
+      { k:"tiles", items:[
+        { big:"2", t:"Due strati di pelo", it:"uno lungo e uno corto e morbido", en:"one long, one short and soft" },
+        { big:"👂", t:"Orecchie piccole", it:"così perdeva poco calore", en:"so it lost little heat" },
+        { big:"8 cm", t:"di grasso", it:"sotto la pelle", en:"under the skin" }
+      ]}
+  ]},
+  { type:"story", cta:"Continua", blocks:[
+      { k:"note" }
+  ]},
+  { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Le zanne" },
+      { k:"photo", f:"mammut" },
+      { k:"p", it:"Il mammut aveva due zanne lunghe e curve, fino a quattro metri.", en:"The mammoth had two long, curved tusks, up to four metres." },
+      { k:"p", it:"Con le zanne spostava la neve e trovava l'erba. Mangiava erba tutto il giorno!", en:"With its tusks it moved the snow and found the grass. It ate grass all day long!" }
+  ]},
+  { type:"story", cta:"Scopri la risposta", blocks:[
+      { k:"h", t:"Un cucciolo nel ghiaccio" },
+      { k:"p", it:"Nel 2007, in Siberia, un pastore di renne trova qualcosa nel terreno ghiacciato, vicino a un fiume.", en:"In 2007, in Siberia, a reindeer herder finds something in the frozen ground, near a river." },
+      { k:"photo", f:"lyuba" },
+      { k:"p", it:"È un cucciolo di mammut! Ha 42.000 anni, ma è quasi intatto.", en:"It's a baby mammoth! It's 42,000 years old, but it's almost intact." },
+      { k:"p", it:"Si chiama Lyuba. Era una femmina e aveva solo un mese. Nella sua pancia c'è ancora il latte della mamma.", en:"Her name is Lyuba. She was a female and was only one month old. In her tummy there is still her mother's milk." }
+  ]},
+  { type:"reveal", cta:"Finisci la lezione" },
+  { type:"end" }
+];
+
+const WORDS = [
+  { it:"il mammut", en:"the mammoth" },
+  { it:"il pelo", en:"fur, hair" },
+  { it:"le zanne", en:"the tusks" },
+  { it:"il cucciolo", en:"baby animal, cub" },
+  { it:"era · aveva", en:"was · had" }
+];
+
+/* tap-to-translate glossary (lower case) */
+const GLOSS = {
+  "siamo":"we are","in":"in","siberia":"Siberia","anni":"years","fa":"ago / it makes (fa freddo = it's cold)","è":"is","inverno":"winter","e":"and",
+  "molto":"very","freddo":"cold","tutto":"everything","bianco":"white","ma":"but","nella":"in the","neve":"snow","qualcosa":"something","si":"(itself)","muove":"moves",
+  "si muove":"is moving","un":"a","mammut":"mammoth","lanoso":"woolly","era":"was","grande":"big","come":"like, as / how","elefante":"elephant","alto":"tall","circa":"about",
+  "tre":"three","metri":"metres","pesava":"weighed","fino":"up (to)","a":"to, at","sei":"six","tonnellate":"tonnes","quattro":"four","automobili":"cars",
+  "stava":"was, stayed","al":"in the, at the","caldo":"warm, heat","il":"the","aveva":"had","cappotto":"coat","speciale":"special",
+  "due":"two","zanne":"tusks","lunghe":"long","curve":"curved","con":"with","le":"the","spostava":"moved, pushed aside","la":"the","trovava":"found",
+  "l'":"the","erba":"grass","mangiava":"ate","giorno":"day","nel":"in (the)","pastore":"herder, shepherd","di":"of","renne":"reindeer","trova":"finds","terreno":"ground",
+  "ghiacciato":"frozen","vicino":"near","fiume":"river","cucciolo":"baby animal, cub","ha":"has","quasi":"almost","intatto":"intact","chiama":"is called",
+  "si chiama":"is called","lyuba":"Lyuba (Russian for “love”)","una":"a","femmina":"female","solo":"only","mese":"month","sua":"her","pancia":"tummy, belly","c'":"there",
+  "c'è":"there is","ancora":"still","latte":"milk","della":"of the","mamma":"mum","persona":"person","ghiaccio":"ice","gigante":"giant","del":"of the",
+  "strati":"layers","pelo":"fur, hair","uno":"one","lungo":"long","corto":"short","morbido":"soft","orecchie":"ears","piccole":"small","così":"so, this way",
+  "perdeva":"lost","poco":"little","calore":"heat","grasso":"fat","sotto":"under","pelle":"skin","ultimo":"last","ultimi":"last","è morto":"died","morto":"dead, died",
+  "quando":"when","secondo":"according to","te":"you","secondo te":"in your opinion","milione":"million","vivevano":"lived","su":"on","un'":"a","isola":"island","fredda":"cold",
+  "wrangel":"Wrangel (an island in the Arctic Ocean)","egitto":"Egypt","piramidi":"pyramids","c'erano":"there were","erano":"were","già":"already","gli":"the","dell'":"of the",
+  "età":"age","glaciale":"glacial, ice","animali":"animals","denti":"teeth","lunghi":"long","coltelli":"knives","davvero":"really","tigre":"tiger","dai":"with the",
+  "sciabola":"sabre","per":"for","che":"that","non":"not","c'è più":"no longer exists","più":"more, anymore","dell":"of the","prossima":"next","lezione":"lesson",
+  "allora":"so, then","sono":"are","morti":"died","quella":"that"
+};
+const PHRASES = ["si muove","si chiama","c'è più","c'è","c'erano","è morto","secondo te"];
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const KEY = "lingualecta:iceage:v1";
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)) || {}; }catch(e){ return {}; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+let S = Object.assign({ step:0, guess:null, done:false, sound:true, found:[] , view:"lesson" }, load());
+
+/* ============================================================
+   SOUNDS (Web Audio, no files)
+   ============================================================ */
+let AC = null;
+function ac(){ if(!AC){ try{ AC = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } if(AC && AC.state==="suspended") AC.resume(); return AC; }
+function tone(freq, t0, dur, type="sine", gain=.18){
+  const c = ac(); if(!c || !S.sound) return;
+  const o = c.createOscillator(), g = c.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, c.currentTime + t0);
+  g.gain.setValueAtTime(0.0001, c.currentTime + t0);
+  g.gain.exponentialRampToValueAtTime(gain, c.currentTime + t0 + .012);
+  g.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + t0 + dur);
+  o.connect(g); g.connect(c.destination); o.start(c.currentTime + t0); o.stop(c.currentTime + t0 + dur + .05);
+}
+function bell(freq, t0, dur=.9, gain=.14){ tone(freq,t0,dur,"sine",gain); tone(freq*2.01,t0,dur*.6,"sine",gain*.35); tone(freq*3.02,t0,dur*.35,"triangle",gain*.12); }
+const SFX = {
+  tap(){ tone(520,0,.07,"triangle",.07); },
+  next(){ tone(660,0,.09,"sine",.12); tone(880,.06,.12,"sine",.09); },
+  pick(){ bell(784,0,.5,.12); bell(1175,.09,.6,.1); },
+  reveal(){ [523,659,784,1047].forEach((f,i)=>bell(f,i*.11,.9,.13)); bell(1568,.5,1.2,.08); },
+  find(){ [880,1109,1319,1760].forEach((f,i)=>bell(f,i*.07,.7,.07)); },
+  done(){ [392,523,659,784].forEach((f,i)=>bell(f,i*.12,.8,.13)); [523,659,784,1047].forEach(f=>bell(f,.55,1.6,.07)); }
+};
+
+/* ============================================================
+   SPEECH (browser Italian voice, if available)
+   ============================================================ */
+const canSpeak = "speechSynthesis" in window;
+let itVoice = null;
+function pickVoice(){ if(!canSpeak) return; const v = speechSynthesis.getVoices(); itVoice = v.find(x=>/^it/i.test(x.lang) && /google|alice|federica|luca|elsa/i.test(x.name)) || v.find(x=>/^it/i.test(x.lang)) || null; }
+if(canSpeak){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text, el){
+  if(!canSpeak) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = "it-IT"; u.rate = .88; if(itVoice) u.voice = itVoice;
+  if(el){ el.classList.add("speaking"); u.onend = u.onerror = ()=>el.classList.remove("speaking"); }
+  speechSynthesis.speak(u);
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = (s,r=document)=>r.querySelector(s);
+const view = $("#view");
+const ICON = {
+  speak:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/></svg>',
+  soundOn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg>',
+  soundOff:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>',
+  hourglass:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7 3c0 5 10 5 10 9s-10 4-10 9M17 3c0 5-10 5-10 9s10 4 10 9"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg>',
+  close:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+function esc(s){ return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+/* wrap every word in a tappable span; known phrases stay together */
+function words(text){
+  let out = "", i = 0;
+  const re = /[A-Za-zÀ-ÿ]+'|[A-Za-zÀ-ÿ]+/g;
+  const lower = text.toLowerCase();
+  let m;
+  while((m = re.exec(text))){
+    out += esc(text.slice(i, m.index));
+    let start = m.index, token = m[0], end = re.lastIndex;
+    for(const ph of PHRASES){
+      if(lower.startsWith(ph, start) && !/[A-Za-zÀ-ÿ]/.test(lower[start+ph.length]||"")){ token = text.substr(start, ph.length); end = start + ph.length; re.lastIndex = end; break; }
+    }
+    out += `<span class="w" data-w="${esc(token.toLowerCase())}">${esc(token)}</span>`;
+    i = end;
+  }
+  return out + esc(text.slice(i));
+}
+
+function para(it, en){
+  return `<div class="para">
+    <p class="p" data-say="${esc(it)}">${words(it)}</p>
+    <p class="en">${esc(en)}</p>
+    <div class="tools">
+      ${canSpeak?`<button class="chip js-say" aria-label="Ascolta">${ICON.speak}Ascolta</button>`:""}
+      <button class="chip js-en" aria-label="Mostra traduzione">EN</button>
+    </div></div>`;
+}
+
+/* ============================================================
+   DRAWINGS
+   ============================================================ */
+function hills(){
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 40 C70 10 140 30 200 18 C270 4 330 28 400 12 L400 300 L0 300Z" fill="#1c3a52"/>
+    <path d="M0 70 C90 40 170 66 250 52 C320 40 360 56 400 50 L400 300 L0 300Z" fill="#2a4f6b"/>
+    <path d="M0 70 C90 40 170 66 250 52 C320 40 360 56 400 50" fill="none" stroke="#9cc4d8" stroke-width="2" opacity=".5"/>
+    <path d="M0 150 C100 126 220 150 400 128 L400 300 L0 300Z" fill="#203f57"/>
+  </svg>`;
+}
+const PHOTOS = {
+  mammut:{ src:"../../images/ig-mammut-909a3b.jpg", alt:"Un modello a grandezza naturale di un mammut lanoso, con il pelo lungo e le zanne curve", cap:"Un modello di mammut lanoso.", credit:"Thomas Quine", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg" },
+  lyuba:{ src:"../../images/ig-lyuba-7d1a2c.jpg", alt:"Una copia a grandezza naturale di Lyuba, il cucciolo di mammut, sdraiata su un fianco", cap:"Una copia di Lyuba: 85 cm, la grandezza di un cane grande.", credit:"Thomas Quine", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Baby_Mammoth_Lyuba.jpg" },
+  wrangel:{ src:"../../images/ig-wrangel-fea809.jpg", alt:"Tundra e colline basse sull'isola di Wrangel, con un fiume", cap:"L'isola di Wrangel oggi.", credit:"Grichanov I.Ya. & Khruleva O.A.", license:"CC BY 4.0", url:"https://commons.wikimedia.org/wiki/File:Landscape_of_Wrangel_Island_Nature_Reserve_(Chukotka,_Russia)_1.png" }
+};
+function photo(k){ const p = PHOTOS[k]; return `<figure class="photo"><img src="${p.src}" alt="${esc(p.alt)}" loading="lazy"><figcaption>${esc(p.cap)} <span style="opacity:.75">Foto: <a href="${p.url}" target="_blank" rel="noopener">${esc(p.credit)}</a>, ${esc(p.license)}</span></figcaption></figure>`; }
+const FIG = {
+  blizzard: ()=>`<div class="fig" style="background:linear-gradient(#dfeaf0,#f4f8fa)"><svg viewBox="0 0 400 210" aria-label="Una tempesta di neve. Una grande ombra nella neve.">
+      <path d="M0 150 C90 130 160 150 240 138 C310 128 360 140 400 134 L400 210 L0 210Z" fill="#fff"/>
+      <g opacity=".16" transform="translate(140 46) scale(.62)"><use href="#mammoth" width="240" height="170" color="#16324a"/></g>
+      <g fill="#fff">${Array.from({length:70},(_,i)=>`<circle cx="${(i*53)%400}" cy="${(i*37)%200}" r="${1+(i%3)}" opacity="${.5+(i%5)/10}"/>`).join("")}</g>
+      <g stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7">${Array.from({length:14},(_,i)=>`<path d="M${(i*31)%400} ${(i*23)%180} l26 6"/>`).join("")}</g>
+    </svg></div>`,
+  size: ()=>`<div class="fig"><svg viewBox="0 0 420 230" role="img" aria-label="Un mammut alto circa tre metri accanto a una persona alta 1,75 metri.">
+      <rect x="0" y="200" width="420" height="30" fill="#eef5f9"/>
+      <g transform="translate(120 42)"><use href="#mammoth" width="240" height="170" color="#5b3d2b"/></g>
+      <g fill="#2f6f8a" transform="translate(52 113) scale(.83)">
+        <circle cx="14" cy="12" r="11"/>
+        <path d="M2 30 C2 24 26 24 26 30 L28 66 L20 66 L19 105 L9 105 L8 66 L0 66Z"/>
+      </g>
+      <g stroke="#7a6e64" stroke-width="1.5" fill="#7a6e64" font-family="Inter, sans-serif" font-size="13">
+        <path d="M384 51 V200"/><path d="M378 51 H390 M378 200 H390"/>
+        <text x="392" y="130" stroke="none">3 m</text>
+        <path d="M36 113 V200" stroke-dasharray="3 3"/><path d="M30 113 H42"/>
+        <text x="20" y="104" stroke="none" fill="#2f6f8a">1,75 m</text>
+      </g>
+    </svg></div>`,
+  tusks: ()=>`<div class="fig" style="background:linear-gradient(#e9f2f6,#fff)"><svg viewBox="0 0 400 200" aria-label="Il mammut sposta la neve con le zanne.">
+      <path d="M0 150 C120 132 260 160 400 140 L400 200 L0 200Z" fill="#fff"/>
+      <g transform="translate(90 12) scale(.92)"><use href="#mammoth" width="240" height="170" color="#5b3d2b"/></g>
+      <path d="M300 148 c10 -14 30 -14 44 -2 c8 -10 26 -10 36 2" fill="none" stroke="#7aa35a" stroke-width="5" stroke-linecap="round"/>
+      <path d="M310 150 v-12 M322 150 v-16 M334 150 v-10 M352 150 v-14 M364 150 v-9" stroke="#5f8a45" stroke-width="3" stroke-linecap="round"/>
+      <g fill="#fff">${Array.from({length:10},(_,i)=>`<circle cx="${270+i*9}" cy="${132-(i%3)*6}" r="${3+(i%2)}" />`).join("")}</g>
+    </svg></div>`,
+  lyuba: ()=>`<div class="fig" style="background:#e6eef2"><svg viewBox="0 0 400 210" role="img" aria-label="Un piccolo mammut nel ghiaccio.">
+      <defs><linearGradient id="icegr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d7eef7"/><stop offset="1" stop-color="#8fc0d6"/></linearGradient></defs>
+      <rect x="0" y="0" width="400" height="210" fill="#5a4636"/>
+      <path d="M0 0 H400 V40 C300 52 100 30 0 46Z" fill="#6d5644"/>
+      <rect x="90" y="40" width="220" height="140" rx="18" fill="url(#icegr)" opacity=".92"/>
+      <g transform="translate(142 70) scale(.5)" style="--tusk:transparent"><use href="#mammoth" width="240" height="170" color="#7b4f36"/></g>
+      <path d="M110 60 l30 22 l-8 18 M280 54 l-22 30 l12 20 M300 150 l-30 -12" stroke="#fff" stroke-width="2" fill="none" opacity=".7"/>
+      <rect x="90" y="40" width="220" height="140" rx="18" fill="none" stroke="#fff" stroke-width="3" opacity=".7"/>
+      <text x="200" y="200" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-size="14" fill="#f3e9db">Lyuba · 85 cm</text>
+    </svg></div>`,
+  timeline: ()=>`<div class="fig"><svg viewBox="0 0 400 200" role="img" aria-label="Linea del tempo: la Grande Piramide circa 4.500 anni fa, l'ultimo mammut circa 4.000 anni fa, oggi.">
+      <g font-family="Inter, sans-serif" font-size="12.5" fill="#7a6e64">
+        <path d="M40 100 H362" stroke="#cbbfae" stroke-width="4" stroke-linecap="round"/>
+        <path d="M52 86 L72 50 L92 86Z" fill="#d8a85a"/><path d="M72 50 L92 86 L80 86Z" fill="#b98a3e"/>
+        <circle cx="72" cy="100" r="7" fill="#d8a85a"/>
+        <text x="100" y="64" font-weight="600" fill="#231d19">Piramide di Giza</text><text x="100" y="80">circa 4.500 anni fa</text>
+        <circle cx="104" cy="100" r="9" fill="#b5532e"/>
+        <g transform="translate(86 116) scale(.26)"><use href="#mammoth" width="240" height="170" color="#5b3d2b"/></g>
+        <text x="158" y="138" font-weight="600" fill="#b5532e">Ultimo mammut</text><text x="158" y="154">circa 4.000 anni fa</text>
+        <circle cx="356" cy="100" r="7" fill="#231d19"/>
+        <text x="356" y="80" text-anchor="middle" font-weight="600" fill="#231d19">Oggi</text>
+        <text x="40" y="186" font-size="11">5.000 anni fa</text>
+      </g>
+    </svg></div>`
+};
+
+/* ============================================================
+   RENDER STEPS
+   ============================================================ */
+function renderStep(i){
+  const st = STEPS[i];
+  const el = document.createElement("section");
+  el.className = "step"; el.dataset.i = i;
+  if(st.type==="hero"){
+    el.className = "";
+    el.innerHTML = `<div class="hero" id="hero">
+      <div class="stars"></div><div class="moon"></div>
+      <div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+      <div class="land">${hills()}</div>
+      <div class="walker"><svg viewBox="0 0 240 170" aria-label="Un mammut lanoso cammina nella neve"><use href="#mammoth" color="#3a2a22"/></svg><span class="breath"></span></div>
+      <canvas id="snow"></canvas>
+      <div class="herotext">
+        <div class="kicker">Lezione 1 di 4 · Era glaciale</div>
+        <h1>Il mammut lanoso</h1>
+        <p class="sub">Un gigante di sei tonnellate… <em>con il cappotto.</em></p>
+        <p class="suben">A six-tonne giant… wearing a coat.</p>
+        <div class="meta"><span>⏱ 5 min</span><span>A1–A2</span><span>🎧 Audio</span></div>
+      </div>
+    </div>`;
+  }
+  else if(st.type==="question"){
+    el.innerHTML = `<div class="label">Prima di leggere</div>
+      <div class="q">
+        <p class="qit">${words("Secondo te, quando è morto l'ultimo mammut?")}</p>
+        <p class="qen">When do you think the last mammoth died?</p>
+        ${OPTIONS.map((o,k)=>`<button class="opt" data-k="${k}"><span class="dot"></span><span>${esc(o.it)}<small>${esc(o.en)}</small></span></button>`).join("")}
+        <div id="heldSlot"></div>
+      </div>`;
+  }
+  else if(st.type==="story"){
+    el.innerHTML = st.blocks.map(b=>{
+      if(b.k==="label") return `<div class="label">${esc(b.t)}</div>`;
+      if(b.k==="h") return `<h2>${esc(b.t)}</h2>`;
+      if(b.k==="p") return para(b.it,b.en);
+      if(b.k==="fig") return FIG[b.f]().replace("</div>", b.cap?`<div class="cap">${esc(b.cap)}</div></div>`:"</div>");
+      if(b.k==="photo") return photo(b.f);
+      if(b.k==="tiles") return `<div class="tiles">${b.items.map(t=>`<div class="tile"><div class="big">${esc(t.big)}</div><div><div class="t">${words(t.t)}</div><div class="d">${words(t.it)}</div><div class="en">${esc(t.en)}</div></div></div>`).join("")}</div>`;
+      if(b.k==="note") return `<div class="note">
+          <div class="nt">Nota bene</div>
+          <h3>era · aveva</h3>
+          <p>Per un animale che non c'è più usiamo <b>era</b> e <b>aveva</b>.<br><span style="font-size:14px;opacity:.75">For an animal that no longer exists we use “was” and “had”.</span></p>
+          <div class="pair"><b>era</b><div><span>was</span><span class="ex">${words("Il mammut era grande.")}</span></div></div>
+          <div class="pair"><b>aveva</b><div><span>had</span><span class="ex">${words("Il mammut aveva le orecchie piccole.")}</span></div></div>
+          <div class="tools" style="margin-top:8px">${canSpeak?`<button class="chip js-saytext" data-t="Il mammut era grande. Il mammut aveva le orecchie piccole.">${ICON.speak}Ascolta</button>`:""}</div>
+        </div>`;
+      return "";
+    }).join("");
+  }
+  else if(st.type==="reveal"){
+    const g = S.guess, right = g===RIGHT;
+    el.innerHTML = `<div class="label">La risposta</div>
+      <div class="reveal">
+        <p class="qit" style="font-family:var(--serif);font-size:20px;margin:0">${words("Quando è morto l'ultimo mammut?")}</p>
+        <div class="ans">4.000</div>
+        <div style="font-family:var(--serif);font-size:22px;font-weight:600">anni fa!</div>
+        ${g!=null?`<div class="youSaid">Hai detto: ${esc(OPTIONS[g].it)}</div>
+        <div class="verdict ${right?"ok":"wow"}">${right?"Esatto! Bravo/a!":"Sorpresa! Molto più tardi."}</div>`:""}
+      </div>
+      ${para("Gli ultimi mammut vivevano su un'isola fredda: l'isola di Wrangel.","The last mammoths lived on a cold island: Wrangel Island.")}
+      ${photo("wrangel")}
+      ${FIG.timeline()}
+      ${para("In Egitto, le piramidi c'erano già!","In Egypt, the pyramids were already there!")}
+      <div class="find" id="find">
+        <div class="shine"></div>
+        <div class="ft">Nuova scoperta · 1 di 4</div>
+        <h3>La zanna di mammut</h3>
+        <div class="fen">The mammoth tusk</div>
+        <svg viewBox="0 0 200 120" aria-hidden="true"><use href="#tusk"/></svg>
+        <div class="fd">Una zanna poteva essere lunga quattro metri. Ora è nelle tue scoperte.<br><span style="opacity:.65;font-style:italic">A tusk could be four metres long. It's now in your discoveries.</span></div>
+      </div>`;
+  }
+  else if(st.type==="end"){
+    el.innerHTML = `<div class="end">
+      <div style="font-size:54px;line-height:1">🦣</div>
+      <h2>Lezione completata!</h2>
+      <div class="stats">
+        <div class="stat"><b>5</b><span>parole nuove</span></div>
+        <div class="stat"><b>1</b><span>scoperta</span></div>
+        <div class="stat"><b>~5</b><span>minuti</span></div>
+      </div>
+      <div class="words">${WORDS.map(w=>`<div class="wrow"><b>${esc(w.it)}</b><span>${esc(w.en)}</span>${canSpeak?`<button class="js-saytext" data-t="${esc(w.it.replace(" · ",", "))}" aria-label="Ascolta ${esc(w.it)}">${ICON.speak}</button>`:""}</div>`).join("")}</div>
+      <div class="teaser">
+        <div class="tl">Prossima lezione · 2 di 4</div>
+        <p>Aveva denti lunghi come coltelli… ma era davvero una tigre?</p>
+        <div class="ten">It had teeth as long as knives… but was it really a tiger?</div>
+        <div class="soon">⏳ In arrivo</div>
+      </div>
+      <button class="go" id="doneToday">Fine per oggi</button>
+      <button class="ghost" id="restart">Rileggi la lezione</button>
+    </div>`;
+  }
+  return el;
+}
+
+/* ============================================================
+   LESSON FLOW
+   ============================================================ */
+let cta, goBtn;
+function lesson(){
+  S.view = "lesson"; save(); $(".bar").style.visibility = "visible";
+  view.innerHTML = `<div class="feed" id="feed"></div>`;
+  const feed = $("#feed");
+  for(let i=0;i<=S.step;i++) feed.appendChild(renderStep(i));
+  cta = document.createElement("div"); cta.className = "cta";
+  cta.innerHTML = `<button class="go" id="go"></button>`;
+  feed.appendChild(cta);
+  goBtn = $("#go");
+  goBtn.onclick = next;
+  restoreQuestion();
+  if(S.step >= STEPS.length-1) feed.classList.add("finished");
+  if(S.step >= STEPS.length-1) document.querySelectorAll(".find").forEach(f=>f.style.animation="none");
+  wire(feed);
+  updateChrome();
+  if(S.step===0) startSnow();
+}
+
+function restoreQuestion(){
+  if(S.guess==null) return;
+  document.querySelectorAll(".opt").forEach(b=>{ const k=+b.dataset.k; b.disabled=true; b.classList.toggle("sel",k===S.guess); b.classList.toggle("dim",k!==S.guess); });
+  const slot = $("#heldSlot"); if(slot) slot.innerHTML = heldHTML();
+}
+function heldHTML(){
+  return `<div class="held">${ICON.hourglass}<div><b>Interessante!</b> La risposta arriva alla fine.<br><span style="opacity:.75;font-style:italic">The answer comes at the end.</span></div></div>`;
+}
+
+function updateChrome(){
+  const last = STEPS.length-1;
+  const pct = Math.round((S.step / last) * 100);
+  $("#barFill").style.width = Math.max(pct, 3) + "%";
+  $(".bar").setAttribute("aria-valuenow", pct);
+  const st = STEPS[S.step];
+  const onHero = S.step===0;
+  $("#top").classList.toggle("dark", onHero);
+  if(!cta) return;
+  cta.classList.toggle("onhero", onHero);
+  goBtn.classList.toggle("ice", onHero);
+  const needsGuess = st.type==="question" && S.guess==null;
+  cta.classList.toggle("hidden", needsGuess || st.type==="end");
+  goBtn.innerHTML = (st.cta||"Continua") + ' <span aria-hidden="true">↓</span>';
+}
+
+function next(){
+  ac();
+  if(S.step >= STEPS.length-1) return;
+  S.step++; save();
+  const st = STEPS[S.step];
+  const node = renderStep(S.step);
+  $("#feed").insertBefore(node, cta);
+  wire(node);
+  updateChrome();
+  if(st.type==="reveal"){ SFX.reveal(); setTimeout(()=>SFX.find(), 1100); }
+  else if(st.type==="end"){ $("#feed").classList.add("finished"); S.done = true; if(!S.found.includes("zanna")) S.found.push("zanna"); save(); SFX.done(); confetti(); }
+  else SFX.next();
+  stopSnowSoon();
+  // the app scrolls for you
+  requestAnimationFrame(()=>{
+    const y = node.getBoundingClientRect().top + window.scrollY - $("#top").offsetHeight - 4;
+    window.scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+}
+
+function wire(root){
+  root.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(S.guess!=null) return;
+    S.guess = +b.dataset.k; save(); SFX.pick();
+    restoreQuestion(); updateChrome();
+  });
+  root.querySelectorAll(".js-say").forEach(b=>b.onclick=()=>{ const p=b.closest(".para").querySelector(".p"); say(p.dataset.say, p); });
+  root.querySelectorAll(".js-saytext").forEach(b=>b.onclick=()=>say(b.dataset.t));
+  root.querySelectorAll(".js-en").forEach(b=>b.onclick=()=>{ const p=b.closest(".para"); p.classList.toggle("show-en"); b.classList.toggle("on"); SFX.tap(); });
+  root.querySelectorAll(".tile").forEach(t=>t.addEventListener("click",e=>{ if(!e.target.closest(".w")) t.classList.toggle("show-en"); }));
+  const d = root.querySelector("#doneToday"); if(d) d.onclick = ()=>{ SFX.next(); course(); };
+  const r = root.querySelector("#restart"); if(r) r.onclick = ()=>{ S.step=0; S.guess=null; save(); lesson(); window.scrollTo(0,0); };
+}
+
+/* word popover */
+let popEl = null;
+function closePop(){ if(popEl){ popEl.remove(); popEl=null; } document.querySelectorAll(".w.hl").forEach(w=>w.classList.remove("hl")); }
+document.addEventListener("click", e=>{
+  const w = e.target.closest(".w");
+  if(!w){ if(!e.target.closest(".pop")) closePop(); return; }
+  closePop();
+  const key = w.dataset.w, en = GLOSS[key] || GLOSS[key.replace(/[’']$/,"'")] || "—";
+  w.classList.add("hl"); SFX.tap();
+  popEl = document.createElement("div"); popEl.className = "pop";
+  popEl.innerHTML = `<div><b>${esc(w.textContent)}</b><br>${esc(en)}</div>${canSpeak?`<button aria-label="Ascolta">${ICON.speak}</button>`:""}`;
+  document.body.appendChild(popEl);
+  const r = w.getBoundingClientRect(), pr = popEl.getBoundingClientRect();
+  let left = Math.min(Math.max(8, r.left + r.width/2 - pr.width/2), innerWidth - pr.width - 8);
+  let top = r.top - pr.height - 10;
+  if(top < 70){ top = r.bottom + 10; popEl.classList.add("below"); }
+  popEl.style.left = left+"px"; popEl.style.top = top+"px";
+  popEl.style.setProperty("--ax", (r.left + r.width/2 - left) + "px");
+  const sb = popEl.querySelector("button"); if(sb) sb.onclick = ev=>{ ev.stopPropagation(); say(w.textContent); };
+  say(w.textContent);
+});
+addEventListener("scroll", ()=>{ if(popEl) closePop(); }, {passive:true});
+
+/* ============================================================
+   SNOW (hero only)
+   ============================================================ */
+let snowRAF = null, snowOn = false;
+function startSnow(){
+  const cv = $("#snow"); if(!cv) return;
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const ctx = cv.getContext("2d"); const dpr = Math.min(devicePixelRatio||1, 2);
+  let W, H, flakes;
+  function size(){ W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+  size(); addEventListener("resize", size);
+  flakes = Array.from({length:110}, ()=>({ x:Math.random()*W, y:Math.random()*H, r:Math.random()*2.2+.6, v:Math.random()*.7+.35, d:Math.random()*Math.PI*2 }));
+  snowOn = true;
+  (function loop(t){
+    if(!snowOn) return;
+    ctx.clearRect(0,0,W,H); ctx.fillStyle = "rgba(255,255,255,.85)";
+    for(const f of flakes){
+      f.y += f.v; f.x += Math.sin(t/1400 + f.d)*.35;
+      if(f.y > H+4){ f.y = -4; f.x = Math.random()*W; }
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill();
+    }
+    snowRAF = requestAnimationFrame(loop);
+  })(0);
+}
+function stopSnowSoon(){ setTimeout(()=>{ const h=$("#hero"); if(!h) return; const r=h.getBoundingClientRect(); if(r.bottom<0){ snowOn=false; cancelAnimationFrame(snowRAF);} }, 1500); }
+addEventListener("scroll", ()=>{
+  const h = $("#hero"); if(!h) return;
+  const vis = h.getBoundingClientRect().bottom > 0;
+  if(vis && !snowOn && S.view==="lesson") startSnow(); else if(!vis && snowOn){ snowOn=false; cancelAnimationFrame(snowRAF); }
+  $("#top").classList.toggle("dark", h.getBoundingClientRect().bottom > 60);
+}, {passive:true});
+
+/* ============================================================
+   CONFETTI
+   ============================================================ */
+function confetti(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const cv = document.createElement("canvas"); cv.className = "confetti"; document.body.appendChild(cv);
+  const ctx = cv.getContext("2d"); cv.width = innerWidth; cv.height = innerHeight;
+  const cols = ["#b5532e","#e08a5a","#7fb8cf","#2f6f8a","#f2c14e","#4f7a3a"];
+  const P = Array.from({length:120}, ()=>({ x:innerWidth/2, y:innerHeight*.35, vx:(Math.random()-.5)*11, vy:Math.random()*-11-3, s:Math.random()*6+4, r:Math.random()*6, vr:(Math.random()-.5)*.3, c:cols[(Math.random()*cols.length)|0] }));
+  let n = 0;
+  (function loop(){
+    ctx.clearRect(0,0,cv.width,cv.height);
+    for(const p of P){ p.vy += .32; p.x += p.vx; p.y += p.vy; p.r += p.vr; ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.r); ctx.fillStyle=p.c; ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); ctx.restore(); }
+    if(++n < 140) requestAnimationFrame(loop); else cv.remove();
+  })();
+}
+
+/* ============================================================
+   COURSE PAGE (where ✕ leads)
+   ============================================================ */
+function course(){
+  S.view = "course"; save(); snowOn=false; closePop();
+  $(".bar").style.visibility = "hidden";
+  $("#top").classList.remove("dark");
+  view.innerHTML = `<div class="course">
+    <a class="backlink" href="../../">${ICON.back} Tutti i corsi</a>
+    <div class="chead">
+      <svg viewBox="0 0 240 170" aria-hidden="true"><use href="#mammoth" color="#fff"/></svg>
+      <div class="kicker">Natura · 4 lezioni</div>
+      <h1>${COURSE.title}</h1>
+      <p>${COURSE.en} · 5–6 min per lezione</p>
+    </div>
+    ${COURSE.lessons.map((l,i)=>`<button class="lrow ${l.ready?"":"locked"}" ${l.ready?'data-open="1"':"disabled"}>
+        <div class="n ${i===0&&S.done?"done":""}">${i===0&&S.done?"✓":i+1}</div>
+        <div><div class="lt">${esc(l.it)}</div><div class="ls">${esc(l.en)} · ${l.min} min</div></div>
+        <div class="go2">${l.ready?(S.done?"Rileggi":(S.step>0?"Continua":"Inizia")):"In arrivo"}</div>
+      </button>`).join("")}
+    <div class="h3">Le tue scoperte</div>
+    <div class="shelf">
+      <div class="slot ${S.found.includes("zanna")?"got":""}">${S.found.includes("zanna")?'<svg viewBox="0 0 200 120"><use href="#tusk"/></svg>':"?"}</div>
+      <div class="slot">?</div><div class="slot">?</div><div class="slot">?</div>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin-top:10px">Finisci ogni lezione per trovare una scoperta. <i>Finish each lesson to find a discovery.</i></p>
+    <div class="credits">Foto: ${Object.values(PHOTOS).map(p=>`<a href="${p.url}" target="_blank" rel="noopener">${esc(p.credit)}</a> (${esc(p.license)})`).join(" · ")}, via Wikimedia Commons.</div>
+  </div>`;
+  const o = view.querySelector("[data-open]");
+  o.onclick = ()=>{ SFX.next(); if(S.done){ S.step=0; S.guess=null; } lesson(); window.scrollTo(0,0); };
+  window.scrollTo(0,0);
+}
+
+/* ============================================================
+   TOP BAR BUTTONS + START
+   ============================================================ */
+function paintSound(){ $("#soundBtn").innerHTML = S.sound?ICON.soundOn:ICON.soundOff; $("#soundBtn").setAttribute("aria-pressed", S.sound); }
+$("#soundBtn").onclick = ()=>{ S.sound = !S.sound; save(); paintSound(); if(S.sound){ ac(); SFX.next(); } };
+$("#closeBtn").onclick = ()=>{ if(canSpeak) speechSynthesis.cancel(); if(S.view==="course") location.href = "../../"; else course(); };
+paintSound();
+if(S.view==="course") course(); else lesson();
+if(S.step>0) setTimeout(()=>{ const last=document.querySelector(`[data-i="${S.step}"]`); if(last) window.scrollTo(0, last.getBoundingClientRect().top + scrollY - 70); }, 60);
+
+/* ============================================================
+   FACT NOTES (for reviewers)
+   - Last woolly mammoths on Wrangel Island ~4,000 years ago, after the Giza pyramids (~4,500 years ago). National Geographic; EarthSky.
+   - Woolly mammoth ~African-elephant size; adapted with dense undercoat, small fur-lined ears, 2 cm hide, 8 cm fat. Australian Museum.
+   - Lyuba: found May 2007, Yamal Peninsula, by Nenets reindeer herder Yuri Khudi; ~42,000 years old; ~1 month old; 85 cm tall; mother's milk in stomach. NHM London; Australian Museum.
+   - Tusks up to ~4 m; used to clear snow to reach grass (common reconstruction).
+   ============================================================ */
+</script>
+</body>
+</html>
