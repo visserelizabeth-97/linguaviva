@@ -16,15 +16,17 @@ Lesson 1 lives in [`lessons/animali-era-glaciale/index.html`](../lessons/animali
 - Mobile-first, one column, vertical scroll. A sticky **Continua** button reveals the next part and scrolls to it.
 - Thin rounded progress bar at the top, ✕ back to the course page, sound toggle. (Readle's exact bar was not verified; adjust if it differs.)
 - **First 30 seconds:** full-screen scene (night sky, aurora, falling snow, the animal walking in), title and "6 min". No subtitle.
-- **Warm-up:** five word cards in Italian; tapping one shows the English and plays the Italian.
+- **Warm-up:** four colourful word cards; the next card to tap wiggles; tapping flips it to the English and plays the Italian.
 - **One prediction per lesson:** asked at the start, answer held back until the end.
 - **One "Ascolta" and one "EN" button per page** (a page = what shows before the next Continua). Ascolta reads the whole page; EN shows the translation of every sentence on it.
 - Tap any word: a bottom sheet with its meaning and pronunciation, **All tenses** for verbs (Presente, Passato prossimo, Imperfetto, Futuro, Condizionale, Congiuntivo, with the form from the text highlighted) and **+ Add to My Words**, which saves the word into the main app's My Words.
-- A real photo with three pulsing dots that name the parts in Italian and English (lesson 1: le zanne, la proboscide, il pelo lungo).
+- A real photo with three pulsing dots (staggered); each tap pins a label next to its dot in Italian and English (lesson 1: le zanne, la proboscide, il pelo lungo). Photo credit: name only, linked to its source page.
 - An animated map where it helps (lesson 1: a globe seen from the North Pole, showing the woolly mammoth's approximate range from Spain to Alaska, the ice sheets and Beringia).
+- The fox appears once during the lesson with a short, tappable Italian fact (lesson 1: "Lo sai? Il mammut cambiava i denti sei volte nella vita!").
 - One **Grammar Spotlight** per lesson. Lesson 1 uses *era · aveva*, which every lesson in this course reuses.
-- Plain text only for facts; no tiles that look tappable.
-- End of lesson: answer reveal → collectible find → recap of 5 words → next lesson with its title and a picture → "Fine per oggi".
+- Fact cards (lesson 1: the coat) are tappable: a tap shows the English and plays the Italian; the words on them still open the word sheet.
+- End of lesson: "Lezione completata!" → the fox introduces a mysterious card → **Reveal discovery** → **Add to Discoveries** (saved into the app's Discoveries page) → next lesson (small picture, title, gently moving "Inizia la lezione 2" button) → today's words → "Fine per oggi".
+- The app's "My Atlas" is now called **Discoveries** (Italian: "Le mie scoperte").
 - Accomplishment sounds from Web Audio (warm-up card, pick, reveal, find, lesson done) plus confetti. Everything respects reduced motion.
 - Progress is stored in `localStorage` under `lingualecta:iceage:v2`.
 
