@@ -77,15 +77,29 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .pagebar{display:flex;gap:8px;margin:2px 0 16px}
 .pagebar .chip{padding:6px 14px 6px 11px;font-size:14px}
 /* warm-up cards */
-.vhint{font-size:15px;color:var(--muted);margin:-6px 0 12px}
-.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 8px}
-.vcard{min-height:104px;border:2px solid var(--line);border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;text-align:center;transition:border-color .2s,background .2s,transform .15s}
-.vcard:active{transform:scale(.97)}
-.vcard:last-child{grid-column:1/-1}
-.vcard .vit{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.1}
-.vcard .ven{font-size:15px;color:var(--ice-deep);margin-top:6px;min-height:20px;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s}
-.vcard.on{border-color:var(--ice);background:#f1f8fb}
-.vcard.on .ven{opacity:1;transform:none}
+.vhint{font-size:15px;color:var(--muted);margin:-6px 0 14px}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
+.vcard{position:relative;height:136px;border:0;padding:0;background:none;perspective:900px;-webkit-tap-highlight-color:transparent}
+.vin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.vcard.on .vin{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;overflow:hidden}
+.vfront{background:linear-gradient(150deg,var(--c1),var(--c2));color:#fff;box-shadow:0 6px 0 var(--c3),0 12px 22px rgba(30,40,60,.18)}
+.vfront::before{content:"";position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12);top:-40px;right:-30px}
+.vfront svg.flake{position:absolute;width:26px;height:26px;left:12px;top:12px;opacity:.5}
+.vback{transform:rotateY(180deg);background:#fffdf9;border:2px solid var(--c1);box-shadow:0 6px 0 var(--c3)}
+.vit{font-family:var(--serif);font-size:25px;font-weight:600;line-height:1.1;position:relative}
+.vtap{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.85;display:flex;align-items:center;gap:5px;position:relative}
+.vtap svg{width:14px;height:14px}
+.ven{font-size:16px;color:var(--c3)}
+.vcard.wiggle{animation:wiggle 2.2s ease-in-out .6s infinite}
+@keyframes wiggle{0%,46%,100%{transform:rotate(0)}8%{transform:rotate(-4deg) scale(1.03)}16%{transform:rotate(4deg) scale(1.03)}24%{transform:rotate(-3deg)}32%{transform:rotate(2deg)}40%{transform:rotate(-1deg)}}
+/* the coat: four information cards (not buttons) */
+.coat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 18px}
+.ccard{border-radius:20px;padding:14px 14px 12px;background:var(--cb)}
+.ccard svg{width:38px;height:38px;display:block;margin-bottom:8px}
+.ccard .ct{font-family:var(--serif);font-size:19px;font-weight:600;line-height:1.15;margin-bottom:4px}
+.ccard .cd{font-size:15px;line-height:1.35;color:#5a4d42}
+.ccard .en{margin:6px 0 0;font-size:13px}
 /* photo with pulsing dots */
 .spots{position:relative;margin:10px -6px 6px;border-radius:20px;overflow:hidden;background:#222}
 .spots img{display:block;width:100%;height:auto}
@@ -379,9 +393,7 @@ const STEPS = [
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Il cappotto del mammut" },
       { k:"p", it:"Ma come stava al caldo? Il mammut aveva un cappotto speciale.", en:"But how did it stay warm? The mammoth had a special coat." },
-      { k:"p", it:"Aveva due strati di pelo: uno lungo e uno corto e morbido.", en:"It had two layers of fur: one long, and one short and soft." },
-      { k:"p", it:"Aveva le orecchie piccole: così perdeva poco calore.", en:"It had small ears: that way it lost little heat." },
-      { k:"p", it:"E sotto la pelle aveva otto centimetri di grasso.", en:"And under its skin it had eight centimetres of fat." }
+      { k:"coat" }
   ]},
   { type:"story", cta:"Continua", nobar:true, blocks:[
       { k:"note" }
@@ -405,12 +417,24 @@ const STEPS = [
 
 /* five warm-up words */
 const WARM = [
-  { it:"il mammut", en:"the mammoth" },
-  { it:"la neve", en:"the snow" },
-  { it:"il pelo", en:"the fur" },
-  { it:"le zanne", en:"the tusks" },
-  { it:"il ghiaccio", en:"the ice" }
+  { it:"il mammut", en:"the mammoth", c:["#3f7fa3","#1d4a6b","#163a55"] },
+  { it:"la neve", en:"the snow", c:["#6cb3cf","#3b84a6","#2b6a88"] },
+  { it:"il pelo", en:"the fur", c:["#c9774a","#9a4e2a","#7b3d20"] },
+  { it:"le zanne", en:"the tusks", c:["#d3a656","#a77a2c","#86601f"] }
 ];
+const COAT = [
+  { t:"Due strati di pelo", d:"uno lungo e uno corto e morbido", en:"Two layers of fur: one long, one short and soft", bg:"#f3e6d8", ic:"fur" },
+  { t:"Orecchie piccole", d:"così perdeva poco calore", en:"Small ears: so it lost little heat", bg:"#e6f0f4", ic:"ear" },
+  { t:"La pelle spessa", d:"due centimetri", en:"Thick skin: two centimetres", bg:"#f6e2d6", ic:"skin" },
+  { t:"Tanto grasso", d:"otto centimetri sotto la pelle", en:"Lots of fat: eight centimetres under the skin", bg:"#f2ecd9", ic:"fat" }
+];
+const COAT_ICON = {
+  fur:'<svg viewBox="0 0 40 40" fill="none" stroke="#8a4a26" stroke-width="2.4" stroke-linecap="round"><path d="M6 10c4 4 4 10 0 14M14 8c5 5 5 13 0 18M22 8c5 5 5 13 0 18M30 10c4 4 4 10 0 14"/><path d="M8 30c4 2 8 2 12 0s8-2 12 0" stroke-width="2"/></svg>',
+  ear:'<svg viewBox="0 0 40 40" fill="none" stroke="#2f6f8a" stroke-width="2.4" stroke-linecap="round"><path d="M27 9c-6-4-16-1-16 9 0 5 3 7 5 10s1 6 4 7 6-1 6-4 2-4 3-7c2-5 1-12-2-15z" fill="#d6e8f0"/><path d="M22 15c-3-1-6 1-6 4 0 2 2 3 3 5"/></svg>',
+  skin:'<svg viewBox="0 0 40 40" fill="none" stroke="#9a4e2a" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="9" width="28" height="7" rx="2" fill="#e9b796" stroke="none"/><path d="M6 9h28M6 16h28"/><path d="M38 9v7" stroke-width="1.6"/><path d="M6 24h28M6 31h28" opacity=".45"/></svg>',
+  fat:'<svg viewBox="0 0 40 40" fill="none" stroke="#a77a2c" stroke-width="2.4" stroke-linecap="round"><rect x="6" y="7" width="28" height="5" rx="2" fill="#c9774a" stroke="none"/><rect x="6" y="14" width="28" height="18" rx="3" fill="#f3d58f" stroke="none"/><path d="M38 14v18" stroke-width="1.6"/></svg>'
+};
+const FLAKE = '<svg class="flake" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>';
 
 /* the three dots on the mammoth photo (x, y in % of the photo) */
 const SPOTS = [
@@ -448,7 +472,7 @@ const GLOSS = {
   "allora":"so, then","sono":"are","morti":"died","quella":"that",
   "otto":"eight","centimetri":"centimetres","viveva":"lived","europa":"Europe","asia":"Asia","america":"America","nord":"north","dalla":"from (the)",
   "spagna":"Spain","all'":"to (the)","alaska":"Alaska","steppa":"steppe (a vast grassy plain)","pianura":"plain","secca":"dry","tanta":"lots of, much",
-  "tra":"between","ponte":"bridge","terra":"land, earth","beringia":"Beringia (the old land bridge between Asia and America)","c'era":"there was"
+  "tra":"between","spessa":"thick","tanto":"a lot of, much","ponte":"bridge","terra":"land, earth","beringia":"Beringia (the old land bridge between Asia and America)","c'era":"there was"
 };
 const PHRASES = ["si muove","si chiama","c'è più","c'è","c'erano","c'era","è morto","secondo te"];
 
@@ -545,7 +569,7 @@ function say(text, el){
 let sayQueue = 0;
 function sayAll(sec){
   if(!canSpeak) return;
-  const ps = [...sec.querySelectorAll(".p")];
+  const ps = [...sec.querySelectorAll("[data-say]")];
   const run = ++sayQueue;
   speechSynthesis.cancel();
   let i = 0;
@@ -733,9 +757,13 @@ function renderStep(i){
   }
   else if(st.type==="warmup"){
     el.innerHTML = `<div class="label">Prima di iniziare</div>
-      <h2>Cinque parole</h2>
-      <p class="vhint">Tocca una carta. <i>Tap a card to see and hear it.</i></p>
-      <div class="vgrid">${WARM.map((w,i)=>`<button class="vcard" data-v="${i}"><span class="vit">${esc(w.it)}</span><span class="ven">${esc(w.en)}</span></button>`).join("")}</div>`;
+      <h2>Quattro parole</h2>
+      <p class="vhint">Tocca le carte. <i>Tap the cards to see and hear the words.</i></p>
+      <div class="vgrid">${WARM.map((w,i)=>`<button class="vcard ${i===0?"wiggle":""}" data-v="${i}" style="--c1:${w.c[0]};--c2:${w.c[1]};--c3:${w.c[2]}" aria-label="${esc(w.it)}">
+        <span class="vin">
+          <span class="vface vfront">${FLAKE}<span class="vit">${esc(w.it)}</span><span class="vtap">${ICON.speak}Tocca</span></span>
+          <span class="vface vback"><span class="vit" style="color:var(--ink)">${esc(w.it)}</span><span class="ven">${esc(w.en)}</span></span>
+        </span></button>`).join("")}</div>`;
   }
   else if(st.type==="question"){
     el.innerHTML = `<div class="label">Prima di leggere</div>
@@ -767,6 +795,7 @@ function block(b){
       if(b.k==="photo") return photo(b.f);
       if(b.k==="spots") return spots();
       if(b.k==="map") return mapFig();
+      if(b.k==="coat") return `<div class="coat">${COAT.map(c=>`<div class="ccard" style="--cb:${c.bg}">${COAT_ICON[c.ic]}<div class="ct" data-say="${esc(c.t)}">${words(c.t)}</div><div class="cd" data-say="${esc(c.d)}">${words(c.d)}</div><div class="en">${esc(c.en)}</div></div>`).join("")}</div>`;
       if(b.k==="note") return `<div class="note">
           <div class="nt">Grammar Spotlight</div>
           <h3>era · aveva</h3>
@@ -900,7 +929,17 @@ function wire(root){
   });
   root.querySelectorAll(".js-sayall").forEach(b=>b.onclick=()=>sayAll(b.closest("section")));
   root.querySelectorAll(".js-enall").forEach(b=>b.onclick=()=>{ const sec=b.closest("section"); const on=sec.classList.toggle("show-en"); b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); SFX.tap(); });
-  root.querySelectorAll(".vcard").forEach(c=>c.onclick=()=>{ const w=WARM[+c.dataset.v]; c.classList.add("on"); say(w.it); if(!c.dataset.seen){ c.dataset.seen=1; SFX.pick(); } else SFX.tap(); });
+  root.querySelectorAll(".vcard").forEach(c=>c.onclick=()=>{
+    const w = WARM[+c.dataset.v];
+    say(w.it);
+    if(!c.classList.contains("on")){ c.classList.add("on"); SFX.pick(); }
+    else { c.classList.remove("on"); SFX.tap(); }
+    const all = [...c.parentNode.querySelectorAll(".vcard")];
+    all.forEach(x=>x.classList.remove("wiggle"));
+    const nextCard = all.find(x=>!x.classList.contains("on") && !x.dataset.seen && x!==c);
+    c.dataset.seen = 1;
+    if(nextCard) nextCard.classList.add("wiggle");
+  });
   root.querySelectorAll(".dotbtn").forEach(d=>d.onclick=e=>{
     e.stopPropagation();
     const box = d.closest(".spots"), sp = SPOTS[+d.dataset.s];
