@@ -51,3 +51,9 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - Library: option B, two columns of photo tiles with a white bar (Italian title + English). Search placeholder "Search a topic, e.g. gladiators"; "gladiator(s)", "gladiatore/i", "colosseum/colosseo" find the Rome courses.
 - Discoveries: option B, a sticker album. Top: one cover per series with a progress ring (found/total lessons); below: the chosen series, one row per course with a sticker for each find and a numbered empty spot for each lesson still to do. No count card, no "N more to complete" bar.
 - Until series exist in the data, a topic stands in for a series (Natura, Storia, …); the ring counts all lessons of its playable courses.
+
+## 13 Dec 2026: "For you" on Home
+- When nothing is in progress, the Continue spot is titled "For you" and shows a course card (no progress bar).
+- Never learned anything yet: the Ice Age course.
+- Otherwise: a course not started yet, similar to the course finished most recently: same topic first (most shared title words wins, new-format courses slightly preferred), then a related topic (e.g. History → Places, Culture, Geopolitics, Philosophy, Myths), then Trending.
+- The For you course is left out of the Trending rail.
