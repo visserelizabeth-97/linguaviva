@@ -30,9 +30,9 @@ Lesson 1 lives in [`lessons/animali-era-glaciale/index.html`](../lessons/animali
   - Head (small ears): crop of "Woolly mammoth model Royal BC Museum in Victoria" by Thomas Quine, CC BY 2.0.
   - Skin: "Мамонтёнок Юка" (Yuka) by Cyclonaut, CC BY-SA 4.0.
   - Fat: "Baby Mammoth Lyuba" by Thomas Quine, CC BY-SA 2.0.
-- End of lesson: "Lezione completata!" (no stats) → the fox introduces a wiggling **treasure chest** → tap to open → tap again to add the find to Discoveries (saved into the app's Discoveries page) → the large next-lesson card. Nothing after that.
+- End of lesson: "Lezione completata!" (no stats) → the fox introduces a wiggling **treasure chest** → tap the chest to open it → tap "+ Add to Discoveries" (the find flies into a Discoveries badge) (saved into the app's Discoveries page) → the large next-lesson card. Nothing after that.
 - The chest is one reusable drawing (`chestSVG(theme)`, a domed wooden chest with gold bands, rivets and a shield lock) with course-specific details; the course sets `COURSE.chest`. Ice Age (`"ice"`): a snow cap on the lid, icicles, snowflakes and a snowy base.
-- Ending in three taps: tap the chest (it opens, light shines out, the find rises out of it and its card appears), tap again (or the button) to add it to Discoveries, then the page moves on by itself to a large next-lesson card: photo, title, English title, and one teaser question in English (A2 learners): "Why did so many sabre-toothed cats end up in a lake of tar?"
+- Ending in three taps: tap the chest (it opens, light shines out, the find rises out of it and its card appears), tap "+ Add to Discoveries": the tusk flies into a Discoveries badge (count +1), then the page moves on by itself to a large next-lesson card: photo, title, English title, and one teaser question in English (A2 learners): "Why did so many sabre-toothed cats end up in a lake of tar?"
 - No lesson lengths in minutes anywhere.
 - The app's "My Atlas" is now called **Discoveries** (Italian: "Le mie scoperte").
 - Accomplishment sounds from Web Audio (warm-up card, pick, reveal, find, lesson done) plus confetti. Everything respects reduced motion.
