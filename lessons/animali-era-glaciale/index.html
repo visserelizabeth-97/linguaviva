@@ -704,6 +704,9 @@ function load(){
   return {};
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+/* learning days, shared with the app's streak on Home */
+function logDay(){ try{ const d = new Date(), k = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  const L = JSON.parse(localStorage.getItem("lingualecta:days") || "[]"); if(!L.includes(k)){ L.push(k); localStorage.setItem("lingualecta:days", JSON.stringify(L.slice(-400))); } }catch(e){} }
 let S = Object.assign({ step:0, guess:null, done:false, sound:true, found:[] , view:"lesson" }, load());
 
 /* ============================================================
@@ -1222,7 +1225,7 @@ function updateChrome(){
 function next(){
   ac();
   if(S.step >= STEPS.length-1) return;
-  S.step++; save();
+  S.step++; S.total = STEPS.length; save(); logDay();
   const st = STEPS[S.step];
   const node = renderStep(S.step);
   $("#feed").insertBefore(node, cta);
