@@ -438,6 +438,25 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+/* Grammar Spotlight, clean (13 Dec 2026) */
+.gs{margin:18px 0 20px}
+.gs-k{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#a0700f}
+.gs-k svg{width:17px;height:17px}
+.gs h3{font-family:var(--serif);font-size:32px;font-weight:600;margin:6px 0 10px;letter-spacing:-.01em;color:var(--ink)}
+.gs-rule{font-size:18px;line-height:1.5;margin:0;color:var(--ink)}
+.gs-en{font-size:14.5px;line-height:1.45;color:var(--muted);margin:4px 0 18px}
+.gs-card{background:#fff;border:1px solid #efe4cf;border-radius:18px;padding:14px 16px 14px;margin-top:12px;box-shadow:0 1px 2px rgba(60,40,20,.04),0 6px 16px rgba(60,40,20,.05)}
+.gs-v{display:flex;align-items:center;gap:9px}
+.gs-now{font-size:18px;color:#9a8c7c}
+.gs-ar{color:#cdb88f;font-size:16px}
+.gs-v b{font-family:var(--serif);font-size:26px;line-height:1;color:#a0620a;font-weight:600}
+.gs-m{margin-left:auto;font-size:13px;color:var(--muted)}
+.gs-ex{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid #f3ecdf}
+.gs-it{flex:1;font-size:18px;line-height:1.4;color:var(--ink)}
+.w.gs-t{background:#fff0c7;box-shadow:inset 0 -2px 0 #e8b54a;border-radius:3px;font-weight:600}
+.gs-say{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#f6efe3;color:#a0620a;display:grid;place-items:center;cursor:pointer}
+.gs-say svg{width:18px;height:18px}
+.gs-exen{font-size:14px;color:var(--muted);margin-top:3px}
 </style>
 </head>
 <body>
@@ -1022,14 +1041,21 @@ function block(b){
       if(b.k==="wrmap") return wrMap();
       if(b.k==="tl3") return tl3();
       if(b.k==="coat") return `<div class="ptiles">${COAT.map((c,i)=>`<div class="ptile ${i===0?"wiggle":""}" style="--cb:${c.bg}" role="button" tabindex="0" aria-expanded="false" aria-label="Foto ${i+1}: tocca per scoprire"><div class="pimg"><img src="${PHOTOS[c.img].src}" alt="${esc(PHOTOS[c.img].alt)}" style="object-position:${PHOTOS[c.img].pos||"50% 50%"}" loading="lazy" data-credit="${esc(PHOTOS[c.img].credit)} · ${esc(PHOTOS[c.img].license)}"><span class="pq" aria-hidden="true">?</span></div><div class="pt"><div class="ct" data-say="${esc(c.t)}">${words(c.t)}</div><div class="cd" data-say="${esc(c.d)}">${words(c.d)}</div><div class="en">${esc(c.en)}</div></div></div>`).join("")}</div>`;
-      if(b.k==="note") return `<div class="note">
-          <div class="nt">Grammar Spotlight</div>
+      if(b.k==="note"){
+        const hi = (h, ws)=>ws.reduce((a,w)=>a.split(`class="w" data-w="${w}"`).join(`class="w gs-t" data-w="${w}"`), h);
+        const ROWS = [["è","era","is","was","Il mammut era grande.","The mammoth was big."],["ha","aveva","has","had","Il mammut aveva le orecchie piccole.","The mammoth had small ears."]];
+        return `<div class="gs">
+          <div class="gs-k"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg>Grammar Spotlight</div>
           <h3>era · aveva</h3>
-          <p>Per un animale che non c'è più usiamo <b>era</b> e <b>aveva</b>.<br><span style="font-size:14px;opacity:.75">For an animal that no longer exists we use “was” and “had”.</span></p>
-          <div class="pair"><b>era</b><div><span>was</span><span class="ex">${words("Il mammut era grande.")}</span></div></div>
-          <div class="pair"><b>aveva</b><div><span>had</span><span class="ex">${words("Il mammut aveva le orecchie piccole.")}</span></div></div>
-          <div class="tools" style="margin-top:8px">${canSpeak?`<button class="chip js-saytext" data-t="Il mammut era grande. Il mammut aveva le orecchie piccole.">${ICON.speak}Ascolta</button>`:""}</div>
+          <p class="gs-rule">${hi(words("Per un animale che non c'è più usiamo era e aveva."),["era","aveva"])}</p>
+          <p class="gs-en">For an animal that no longer exists, we use “was” and “had”.</p>
+          ${ROWS.map(([now,then,nowEn,thenEn,ex,exEn])=>`<div class="gs-card">
+            <div class="gs-v"><span class="gs-now">${now}</span><span class="gs-ar" aria-hidden="true">→</span><b>${then}</b><span class="gs-m">${nowEn} → ${thenEn}</span></div>
+            <div class="gs-ex"><span class="gs-it">${hi(words(ex),[then])}</span>${canSpeak?`<button class="gs-say js-saytext" data-t="${esc(ex)}" aria-label="Ascolta">${ICON.speak}</button>`:""}</div>
+            <div class="gs-exen">${esc(exEn)}</div>
+          </div>`).join("")}
         </div>`;
+      }
       return "";
 }
 function renderStepRest(st, el){
