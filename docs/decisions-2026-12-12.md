@@ -37,3 +37,17 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - The header shows only the logo; the profile button (fox) sits top-right on Home only and opens Account / Sign in.
 - The Pattern page is no longer in the app: /grammar and /notebook open Practice. Its code and grammar data are kept in the bundle for later.
 - Links to the course gallery go to /library#courses. Pages outside the app can open a tab with ?go=… (the Ice Age lesson links back with ../../?go=library).
+
+## 13 Dec 2026: Home, Library, Discoveries
+- **Home**: streak card (flame, number of days, this week Monday–Sunday), **Continue** (the lesson in progress: the Ice Age lesson, or the next module of the most recent app course; otherwise "Start" with the mammoth lesson), **Trending** (one playable course per topic, photo covers first, order changes daily). Profile fox top-right.
+- Streak = consecutive learning days up to today (or up to yesterday if today isn't done yet). Learning days come from finished lessons, discoveries saved, and the lesson pages (`lingualecta:days` in localStorage, written when a lesson page moves to its next step).
+- **Library**: only the search bar and the topic gallery (removed: "Italian for curious minds", headline, fox quote, progress card, insult of the day; their code stays).
+- **Discoveries**: summary card (discoveries, collections), the cookbook and bookshelf as tiles, then one **collection per course** with found finds and locked "?" slots (one slot per lesson), tap a find for its card. The Ice Age collection is always shown. Tabs "Collections" and "Stories".
+- The fourth tab is called **Italian**, with a small Italian flag.
+- Research basis: Apple Books (Reading Now: one current item first), Headway (collections, streak; reviewers dislike a "carnival of prompts", so Home stays minimal), Duolingo (streak with week view), collection apps showing locked items with counts.
+
+## 13 Dec 2026: choices from the layout canvas
+- Home: option A (as built), with one type scale taken from the Ice Age lesson: page titles Fraunces 600 30px, section titles Fraunces 600 22px, card titles Fraunces 600, English lines Inter italic in muted colour, numbers in Inter.
+- Library: option B, two columns of photo tiles with a white bar (Italian title + English). Search placeholder "Search a topic, e.g. gladiators"; "gladiator(s)", "gladiatore/i", "colosseum/colosseo" find the Rome courses.
+- Discoveries: option B, a sticker album. Top: one cover per series with a progress ring (found/total lessons); below: the chosen series, one row per course with a sticker for each find and a numbered empty spot for each lesson still to do. No count card, no "N more to complete" bar.
+- Until series exist in the data, a topic stands in for a series (Natura, Storia, …); the ring counts all lessons of its playable courses.
