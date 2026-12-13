@@ -96,3 +96,6 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - Discoveries: full outfit, the head overlaps the body slightly.
 - Home: only the headwear changes (no body).
 - Italian page: the full outfit next to the phrase of the day.
+
+## Ice Age lesson (13 Dec 2026)
+- The course page heading "Le tue Scoperte" is now "Your discoveries".
