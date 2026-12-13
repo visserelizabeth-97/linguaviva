@@ -80,3 +80,4 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 ## 13 Dec 2026: a livelier fox
 - New fox expression "sly" (half-closed eyes glancing sideways, one brow raised, crooked grin).
 - On Home (Continue / For you) and on the Italian page (phrase of the day) the fox gently bobs and tilts (4 s loop) and winks about every 6 seconds. No motion when the device asks for reduced motion.
+- Trending row: scroll snapping now keeps the 20 px page margin (scroll-padding), so tiles never touch the left edge of the phone.
