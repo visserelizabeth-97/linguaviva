@@ -595,7 +595,7 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom));padding-top:6px}
 .ll-say-fox{width:64px;height:64px;flex:none;display:grid;place-items:center;filter:drop-shadow(0 4px 6px rgba(60,30,10,.16))}
 .ll-say-b{position:relative;margin-top:-14px;padding:9px 16px 10px;border-radius:14px;background:#fff;border:1px solid #ece1cf;box-shadow:0 1px 2px rgba(60,40,20,.05),0 8px 20px rgba(60,40,20,.08);font-weight:650;font-size:15px;letter-spacing:-.01em;color:#1f1a15;line-height:1.2}
 .ll-say-b i{position:absolute;left:-6px;top:50%;width:10px;height:10px;margin-top:-5px;background:#fff;border-left:1px solid #ece1cf;border-bottom:1px solid #ece1cf;transform:rotate(45deg)}
-.ll-home>.ll-sec:first-child{margin-top:-14px}
+.ll-home>.ll-sec:first-child{margin-top:-22px}
 /* fox alive */
 .fox-alive{display:inline-grid;transform-origin:50% 90%;animation:foxBob 4.2s ease-in-out infinite}
 @keyframes foxBob{0%,100%{transform:translateY(0) rotate(0)}22%{transform:translateY(-3px) rotate(-5deg)}48%{transform:translateY(0) rotate(2deg)}70%{transform:translateY(-2px) rotate(4deg)}}
@@ -16002,9 +16002,12 @@ function llTrending(){let pool=da.filter(llPlayable),by={};pool.forEach(c=>{(by[
  tops.sort((a,b)=>((a.charCodeAt(0)*31+seed)%97)-((b.charCodeAt(0)*31+seed)%97));
  tops.forEach(t=>{let L=by[t].slice().sort((a,b)=>(+!!b.photo)-(+!!a.photo)||(+!!b.externalHref)-(+!!a.externalHref));out.push(L[seed%Math.min(2,L.length)]||L[0])});return out.slice(0,8)}
 function llName(e,u){let n=e.profile&&e.profile.displayName;if(n&&n.trim())return n.trim().split(/\s+/)[0];let m=u&&u.email;if(m){let f=m.split("@")[0].split(/[._-]/)[0];if(f&&/^[a-z]+$/i.test(f))return f[0].toUpperCase()+f.slice(1).toLowerCase()}return""}
+/* LinguaLecta: fox line on Home. Italian; a tap shows the English (looks the same). Rotates each time the app opens. */
+var LLSAY=[["Ciao! Iniziamo?","Hi! Shall we start?"],["Ciao! Una storia?","Hi! A story?"],["Vediamo!","Let's see!"],["Ciao! Ci sei?","Hi! Are you in?"],["Si va?","Shall we go?"]],LLSAYMID=["Dove eravamo?","Where were we?"],llSayN=null;
+function LFoxSay({mid}){let[en,setEn]=(0,vn.useState)(!1);if(llSayN===null){let n=0;try{n=+(localStorage.getItem("lingualecta:foxsay")||0)||0;localStorage.setItem("lingualecta:foxsay",String(n+1))}catch{n=Math.floor(Math.random()*LLSAY.length)}llSayN=n%LLSAY.length}let l=mid?LLSAYMID:LLSAY[llSayN];return LLh("span",{className:"ll-say-b",lang:en?"en":"it",onClick:()=>setEn(v=>!v),style:{WebkitTapHighlightColor:"transparent",userSelect:"none",WebkitUserSelect:"none"}},LLh("i",{"aria-hidden":"true"}),en?l[1]:l[0])}
 function LHome(){let{state:e,ready:a,user:u}=oe();if(!a)return LLh("div",{className:"wrap section muted"},"Loading…");let k=llContinue(e),T=llTrending().filter(c=>!(k&&k.forYou&&c.id===k.c.id));
  let nm=llName(e,u);return LLh("div",{className:"wrap ll-home"},
-  k&&LLh("section",{className:"ll-sec"},LLh("div",{className:"ll-say"},LLh("span",{className:"ll-say-fox"},(0,pi.jsx)(LFoxAlive,{size:64})),LLh("span",{className:"ll-say-b"},LLh("i",{"aria-hidden":"true"}),k.forYou?"For you!":"Continue!")),
+  k&&LLh("section",{className:"ll-sec"},LLh("div",{className:"ll-say"},LLh("span",{className:"ll-say-fox"},(0,pi.jsx)(LFoxAlive,{size:64})),(0,pi.jsx)(LFoxSay,{mid:!k.forYou})),
    (0,pi.jsx)(LLink,{c:k.c,href:k.href,className:"ll-cont",children:[(0,pi.jsx)(LCover,{c:k.c,src:k.src,className:"ll-cont-img"},"i"),LLh("span",{key:"g",className:"ll-cont-shade"}),LLh("span",{key:"t",className:"ll-cont-text"},LLh("span",{className:"ll-cont-title"},k.title),LLh("span",{className:"ll-cont-en"},k.en),!k.forYou&&LLh("span",{className:"ll-bar"},LLh("i",{style:{width:`${Math.round(100*k.p)}%`}}))),LLh("span",{key:"p",className:"ll-play","aria-hidden":"true"},LLh("svg",{viewBox:"0 0 24 24",width:22,height:22},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"})))]})),
   LLh("section",{className:"ll-sec"},LLh("div",{className:"ll-h-row"},LLh("h2",{className:"ll-h"},"Trending"),(0,pi.jsx)(ae,{href:"/library",className:"ll-more",children:"All"})),
    LLh("div",{className:"ll-rail"},T.map(c=>(0,pi.jsx)(LLink,{c,className:"ll-tcard",children:[(0,pi.jsx)(LCover,{c,className:"ll-tcard-img"},"i"),LLh("span",{key:"g",className:"ll-tcard-shade"}),LLh("span",{key:"n",className:"ll-tcard-text"},LLh("span",{className:"ll-tcard-title"},c.titleIt),LLh("span",{className:"ll-tcard-en"},c.title))]},c.id)))),
