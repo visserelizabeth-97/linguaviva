@@ -20,10 +20,16 @@ Lesson 1 lives in [`lessons/animali-era-glaciale/index.html`](../lessons/animali
 - **One "Ascolta" and one "EN" button per page** (a page = what shows before the next Continua). Ascolta reads the whole page; EN shows the translation of every sentence on it.
 - Tap any word: a bottom sheet with its meaning and pronunciation, **All tenses** for verbs (Presente, Passato prossimo, Imperfetto, Futuro, Condizionale, Congiuntivo, with the form from the text highlighted) and **+ Add to My Words**, which saves the word into the main app's My Words.
 - A real photo with three pulsing dots (staggered); each tap pins a label next to its dot in Italian and English (lesson 1: le zanne, la proboscide, il pelo lungo). Photo credit: name only, linked to its source page.
-- An animated map where it helps (lesson 1: a normal flat world map with the woolly mammoth's approximate range from Spain to Alaska and the ice sheets; later a close-up map of Wrangel Island next to a simple three-point timeline: the pyramids, the last mammoth, today; the mammoth sits close to the pyramids, today far away).
+- An animated map where it helps (lesson 1: a photo of real mammoth tusks on "Le zanne"; a normal flat world map with the woolly mammoth's approximate range from Spain to Alaska and the ice sheets; later a close-up map of Wrangel Island next to a simple three-point timeline: the pyramids, the last mammoth, today; the mammoth sits close to the pyramids, today far away).
 - The fox (no name label) appears once during the lesson with a short, tappable Italian fact (lesson 1: "Lo sai? Il mammut cambiava i denti sei volte nella vita!").
 - One **Grammar Spotlight** per lesson. Lesson 1 uses *era · aveva*, which every lesson in this course reuses.
-- Fact cards (lesson 1: the coat) are tappable: a tap shows the English and plays the Italian; the words on them still open the word sheet.
+- Photo tiles (lesson 1: "Scopri come il mammut sopravviveva al freddo!"): four Wikimedia Commons photos; tapping one reveals a short Italian title and sentence (what it is and how it helped the mammoth), read aloud; the words open the word sheet; the page EN button shows the English. The next tile to tap wiggles.
+- Some photos are shown without a credit line at the user's request; their credits are stored in `PHOTOS` in the lesson (and as `data-credit` on the image):
+  - Tusks: "Mammoth tusks - Rybinsk museum-reserve" by Лапоть, CC0 (cropped).
+  - Fur: "Mammuthus primigenius mammoth hair … (15460859952)" by James St. John, CC BY 2.0.
+  - Head (small ears): crop of "Woolly mammoth model Royal BC Museum in Victoria" by Thomas Quine, CC BY 2.0.
+  - Skin: "Мамонтёнок Юка" (Yuka) by Cyclonaut, CC BY-SA 4.0.
+  - Fat: "Baby Mammoth Lyuba" by Thomas Quine, CC BY-SA 2.0.
 - End of lesson: "Lezione completata!" (no stats) → the fox introduces a wiggling **treasure chest** → tap to open → tap again to add the find to Discoveries (saved into the app's Discoveries page) → the large next-lesson card. Nothing after that.
 - The chest is one reusable drawing (`chestSVG(theme)`, a domed wooden chest with gold bands, rivets and a shield lock) with course-specific details; the course sets `COURSE.chest`. Ice Age (`"ice"`): a snow cap on the lid, icicles, snowflakes and a snowy base.
 - Ending in three taps: tap the chest (it opens, light shines out, the find rises out of it and its card appears), tap again (or the button) to add it to Discoveries, then the page moves on by itself to a large next-lesson card: photo, title, English title, and one teaser question in English (A2 learners): "Why did so many sabre-toothed cats end up in a lake of tar?"
