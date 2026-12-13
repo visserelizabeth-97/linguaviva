@@ -45,3 +45,9 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - **Discoveries**: summary card (discoveries, collections), the cookbook and bookshelf as tiles, then one **collection per course** with found finds and locked "?" slots (one slot per lesson), tap a find for its card. The Ice Age collection is always shown. Tabs "Collections" and "Stories".
 - The fourth tab is called **Italian**, with a small Italian flag.
 - Research basis: Apple Books (Reading Now: one current item first), Headway (collections, streak; reviewers dislike a "carnival of prompts", so Home stays minimal), Duolingo (streak with week view), collection apps showing locked items with counts.
+
+## 13 Dec 2026: choices from the layout canvas
+- Home: option A (as built), with one type scale taken from the Ice Age lesson: page titles Fraunces 600 30px, section titles Fraunces 600 22px, card titles Fraunces 600, English lines Inter italic in muted colour, numbers in Inter.
+- Library: option B, two columns of photo tiles with a white bar (Italian title + English). Search placeholder "Search a topic, e.g. gladiators"; "gladiator(s)", "gladiatore/i", "colosseum/colosseo" find the Rome courses.
+- Discoveries: option B, a sticker album. Top: one cover per series with a progress ring (found/total lessons); below: the chosen series, one row per course with a sticker for each find and a numbered empty spot for each lesson still to do. No count card, no "N more to complete" bar.
+- Until series exist in the data, a topic stands in for a series (Natura, Storia, …); the ring counts all lessons of its playable courses.
