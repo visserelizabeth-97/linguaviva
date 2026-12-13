@@ -15817,18 +15817,30 @@ function llContinue(e){let ia=llIce(),ice=da.find(c=>c.id==="animali-glaciali");
  let done=(c,m)=>Object.keys(e.results).some(k=>k.startsWith(`${c.id}/${m.id}@`)),last=c=>Math.max(0,...Object.values(e.results).filter(r=>r.lessonKey&&r.lessonKey.startsWith(c.id+"/")).map(r=>+new Date(r.completedAt)||0));
  let cand=da.filter(c=>!c.adventure&&!c.externalHref&&(e.enrollments[c.id]||c.modules.some(m=>done(c,m)))).map(c=>({c,m:c.modules.find(m=>!m.comingSoon&&!done(c,m)),t:last(c)})).filter(x=>x.m).sort((a,b)=>b.t-a.t)[0];
  if(cand){let pl=cand.c.modules.filter(m=>!m.comingSoon),dn=pl.filter(m=>done(cand.c,m)).length,img=typeof hI=="function"?hI(cand.m):null;return{c:cand.c,href:`/courses/${cand.c.id}/${cand.m.id}`,src:img&&img.src,title:cand.m.title,en:cand.m.titleEn,p:dn/Math.max(1,pl.length)}}
- if(ice&&!(ia&&ia.done))return{c:ice,src:"images/ig-mammut-909a3b.jpg",title:"Il mammut lanoso",en:"The woolly mammoth",p:0,start:!0};
- return null}
+ let fy=llForYou(e,ia,done,last);return fy?{c:fy,title:fy.titleIt,en:fy.title,p:0,forYou:!0}:null}
+/* "For you": nothing in progress. Recommend a course like the one finished most recently (same topic first), else the Ice Age course. */
+function llForYou(e,ia,done,last){let ice=da.find(c=>c.id==="animali-glaciali"),iceT=ia&&ia.done?Math.max(1,...(e.atlas||[]).filter(x=>String(x.id).startsWith("animali-glaciali/")).map(x=>+new Date(x.savedAt)||0)):0;
+ let started=c=>c.id==="animali-glaciali"?!!(ia&&ia.step>0):!!e.enrollments[c.id]||c.modules.some(m=>done(c,m));
+ let ok=c=>!c.adventure&&llPlayable(c)&&!started(c);
+ let past=da.filter(c=>!c.adventure&&started(c)).map(c=>({c,t:c.id==="animali-glaciali"?iceT:last(c)})).sort((a,b)=>b.t-a.t);
+ if(!past.length)return ice&&ok(ice)?ice:da.find(ok)||null;
+ let words=c=>new Set(`${c.title} ${c.titleIt}`.toLowerCase().match(/[a-zà-ù]{4,}/g)||[]);
+ let near={luoghi:["storia","cultura"],storia:["luoghi","cultura","geopolitica","filosofia","miti"],scienza:["natura","business"],business:["scienza","geopolitica"],cultura:["luoghi","storia","letteratura"],natura:["scienza","luoghi"],filosofia:["storia","letteratura"],miti:["fantasy","storia","letteratura"],letteratura:["filosofia","miti","cultura"],fantasy:["miti","letteratura"],sport:["cultura","business"],geopolitica:["storia","business"]};
+ let pick=(p,inTopic)=>{let w=words(p);return da.filter(c=>ok(c)&&inTopic(c)).map(c=>({c,s:[...words(c)].filter(x=>w.has(x)).length+(c.externalHref?.5:0)})).sort((a,b)=>b.s-a.s).map(x=>x.c)[0]};
+ let inT=t=>c=>c.topicId===t||(c.alsoIn||[]).includes(t);
+ for(let{c:p}of past){let r=pick(p,inT(p.topicId));if(r)return r}
+ for(let{c:p}of past)for(let t of near[p.topicId]||[]){let r=pick(p,inT(t));if(r)return r}
+ return llTrending().find(ok)||da.find(ok)||null}
 function llTrending(){let pool=da.filter(llPlayable),by={};pool.forEach(c=>{(by[c.topicId]=by[c.topicId]||[]).push(c)});let tops=Object.keys(by),seed=Math.floor(Date.now()/864e5),out=[];
  tops.sort((a,b)=>((a.charCodeAt(0)*31+seed)%97)-((b.charCodeAt(0)*31+seed)%97));
  tops.forEach(t=>{let L=by[t].slice().sort((a,b)=>(+!!b.photo)-(+!!a.photo)||(+!!b.externalHref)-(+!!a.externalHref));out.push(L[seed%Math.min(2,L.length)]||L[0])});return out.slice(0,8)}
 function llName(e,u){let n=e.profile&&e.profile.displayName;if(n&&n.trim())return n.trim().split(/\s+/)[0];let m=u&&u.email;if(m){let f=m.split("@")[0].split(/[._-]/)[0];if(f&&/^[a-z]+$/i.test(f))return f[0].toUpperCase()+f.slice(1).toLowerCase()}return""}
-function LHome(){let{state:e,ready:a,user:u}=oe();if(!a)return LLh("div",{className:"wrap section muted"},"Loading…");let k=llContinue(e),T=llTrending();
+function LHome(){let{state:e,ready:a,user:u}=oe();if(!a)return LLh("div",{className:"wrap section muted"},"Loading…");let k=llContinue(e),T=llTrending().filter(c=>!(k&&k.forYou&&c.id===k.c.id));
  let nm=llName(e,u);return LLh("div",{className:"wrap ll-home"},
   LLh("h1",{className:"ll-hello"},nm?`Hello, ${nm}!`:"Hello!"),
   (0,pi.jsx)(LStreak,{e}),
-  k&&LLh("section",{className:"ll-sec"},LLh("h2",{className:"ll-h"},k.start?"Start":"Continue"),
-   (0,pi.jsx)(LLink,{c:k.c,href:k.href,className:"ll-cont",children:[(0,pi.jsx)(LCover,{c:k.c,src:k.src,className:"ll-cont-img"},"i"),LLh("span",{key:"g",className:"ll-cont-shade"}),LLh("span",{key:"t",className:"ll-cont-text"},LLh("span",{className:"ll-cont-title"},k.title),LLh("span",{className:"ll-cont-en"},k.en),LLh("span",{className:"ll-bar"},LLh("i",{style:{width:`${Math.round(100*k.p)}%`}}))),LLh("span",{key:"p",className:"ll-play","aria-hidden":"true"},LLh("svg",{viewBox:"0 0 24 24",width:22,height:22},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"})))]})),
+  k&&LLh("section",{className:"ll-sec"},LLh("h2",{className:"ll-h"},k.forYou?"For you":"Continue"),
+   (0,pi.jsx)(LLink,{c:k.c,href:k.href,className:"ll-cont",children:[(0,pi.jsx)(LCover,{c:k.c,src:k.src,className:"ll-cont-img"},"i"),LLh("span",{key:"g",className:"ll-cont-shade"}),LLh("span",{key:"t",className:"ll-cont-text"},LLh("span",{className:"ll-cont-title"},k.title),LLh("span",{className:"ll-cont-en"},k.en),!k.forYou&&LLh("span",{className:"ll-bar"},LLh("i",{style:{width:`${Math.round(100*k.p)}%`}}))),LLh("span",{key:"p",className:"ll-play","aria-hidden":"true"},LLh("svg",{viewBox:"0 0 24 24",width:22,height:22},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"})))]})),
   LLh("section",{className:"ll-sec"},LLh("div",{className:"ll-h-row"},LLh("h2",{className:"ll-h"},"Trending"),(0,pi.jsx)(ae,{href:"/library",className:"ll-more",children:"All"})),
    LLh("div",{className:"ll-rail"},T.map(c=>(0,pi.jsx)(LLink,{c,className:"ll-tcard",children:[(0,pi.jsx)(LCover,{c,className:"ll-tcard-img"},"i"),LLh("span",{key:"g",className:"ll-tcard-shade"}),LLh("span",{key:"n",className:"ll-tcard-text"},LLh("span",{className:"ll-tcard-title"},c.titleIt),LLh("span",{className:"ll-tcard-en"},c.title))]},c.id)))))}
 
