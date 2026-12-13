@@ -65,3 +65,10 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - Subpages: /mywords (saved words, old My Words page without the basic lists), /grammar (the old Pattern page, renamed Grammar), /phrases (saved phrases + everyday phrases, practise button).
 - Practice engine (hand-written): words = spaced word quiz (Bv); grammar = K_ items for patterns met (or the next pattern); phrases = fill-the-gap from 24 everyday phrases (localStorage `lingualecta:phrases` for saved ones); mistakes = grammar items from saved mistakes; Everything interleaves them (max 12).
 - Discoveries (option G): Collections rail (Cookbook with real 0/11 progress and opens the cookbook; Atlas, Bestiary, Planetarium, Laboratorium, Wardrobe show an empty sheet until courses fill them), Fox Looks rail (Adventurer open; Explorer after the first finished lesson; Scholar at 10 saved words; the rest locked), Objects = pinned cards on a cork board (the tusk drawn as an illustration) with "?" placeholders; tapping an object shows it large, the fact, and "Trovata in" with the lesson.
+
+## 13 Dec 2026: topic page
+- /topics/:id is a new page (LTopic): photo header that fades into the page, back button to the Library, topic name (Italian) with "English · N courses".
+- New-format courses (externalHref) as big cover cards like Home: lessons count chip, progress bar when started, play button. Tapping starts the course.
+- "Coming soon" (not playable courses, adventures in preparation, topic-level soon items) as small grey tiles with a Soon chip; drawn covers put the motif top-right.
+- "Archivio" (older playable courses and adventures) as small colour tiles at the bottom, still playable. Classics shelf kept when a topic has one.
+- Course pages are left as they are for now (most courses are archived).
