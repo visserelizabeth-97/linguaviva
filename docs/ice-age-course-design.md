@@ -93,3 +93,7 @@ For now the Home "Continue!" / "For you!" card always opens this course (`llCont
 
 ## 13 Dec 2026: Continua after reading
 - Continua appears only once the end of the current page has been scrolled into view (an IntersectionObserver on a 1px marker right above the button, 96px margin for the button itself). On questions it also waits for the answer, as before. The opening scene is not affected.
+
+## 13 Dec 2026: doing a lesson again
+- A finished lesson opens fresh: when the page is opened after the end was reached (or "Ricomincia" is tapped on the course page), the step, the answers (`S.qa`) and the old guess are reset. Done, finds and sound settings are kept, so Discoveries and the Home card stay as they were.
+- The course page button for a finished lesson says "Ricomincia" (was "Rileggi").
