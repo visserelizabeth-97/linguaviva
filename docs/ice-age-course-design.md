@@ -24,8 +24,9 @@ Lesson 1 lives in [`lessons/animali-era-glaciale/index.html`](../lessons/animali
 - The fox (no name label) appears once during the lesson with a short, tappable Italian fact (lesson 1: "Lo sai? Il mammut cambiava i denti sei volte nella vita!").
 - One **Grammar Spotlight** per lesson. Lesson 1 uses *era · aveva*, which every lesson in this course reuses.
 - Fact cards (lesson 1: the coat) are tappable: a tap shows the English and plays the Italian; the words on them still open the word sheet.
-- End of lesson: "Lezione completata!" (no stats) → the fox introduces a wiggling **treasure chest** → tap it: the lid flies open with light and sparkles and the discovery card rises → **Add to Discoveries** (saved into the app's Discoveries page) → next lesson (small picture, title, gently moving "Inizia la lezione 2" button). Nothing after that.
-- The chest is one reusable drawing (`chestSVG(theme)`) with lesson-specific details. Lesson 1 (`"ice"`): a snow cap on the lid, icicles, frost and a snowy base.
+- End of lesson: "Lezione completata!" (no stats) → the fox introduces a wiggling **treasure chest** → tap to open → tap again to add the find to Discoveries (saved into the app's Discoveries page) → the large next-lesson card. Nothing after that.
+- The chest is one reusable drawing (`chestSVG(theme)`, a domed wooden chest with gold bands, rivets and a shield lock) with course-specific details; the course sets `COURSE.chest`. Ice Age (`"ice"`): a snow cap on the lid, icicles, snowflakes and a snowy base.
+- Ending in three taps: tap the chest (it opens, light shines out, the find rises out of it and its card appears), tap again (or the button) to add it to Discoveries, then the page moves on by itself to a large next-lesson card: photo, title, English title, and one teaser question in Italian (tap for English).
 - No lesson lengths in minutes anywhere.
 - The app's "My Atlas" is now called **Discoveries** (Italian: "Le mie scoperte").
 - Accomplishment sounds from Web Audio (warm-up card, pick, reveal, find, lesson done) plus confetti. Everything respects reduced motion.
