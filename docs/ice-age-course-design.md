@@ -15,20 +15,21 @@ Lesson 1 lives in [`lessons/animali-era-glaciale/index.html`](../lessons/animali
 
 - Mobile-first, one column, vertical scroll. A sticky **Continua** button reveals the next part and scrolls to it.
 - Thin rounded progress bar at the top, ✕ back to the course page, sound toggle. (Readle's exact bar was not verified; adjust if it differs.)
-- **First 30 seconds:** full-screen scene (night sky, aurora, falling snow, the animal walking in), title and "6 min". No subtitle.
+- **First 30 seconds:** full-screen scene (night sky, aurora, falling snow, the animal walking in), title and its English translation. No minutes, no subtitle.
 - **Warm-up:** four colourful word cards; the next card to tap wiggles; tapping flips it to the English and plays the Italian.
-- **One prediction per lesson:** asked at the start, answer held back until the end.
 - **One "Ascolta" and one "EN" button per page** (a page = what shows before the next Continua). Ascolta reads the whole page; EN shows the translation of every sentence on it.
 - Tap any word: a bottom sheet with its meaning and pronunciation, **All tenses** for verbs (Presente, Passato prossimo, Imperfetto, Futuro, Condizionale, Congiuntivo, with the form from the text highlighted) and **+ Add to My Words**, which saves the word into the main app's My Words.
 - A real photo with three pulsing dots (staggered); each tap pins a label next to its dot in Italian and English (lesson 1: le zanne, la proboscide, il pelo lungo). Photo credit: name only, linked to its source page.
-- An animated map where it helps (lesson 1: a globe seen from the North Pole, showing the woolly mammoth's approximate range from Spain to Alaska, the ice sheets and Beringia).
-- The fox appears once during the lesson with a short, tappable Italian fact (lesson 1: "Lo sai? Il mammut cambiava i denti sei volte nella vita!").
+- An animated map where it helps (lesson 1: a normal flat world map with the woolly mammoth's approximate range from Spain to Alaska and the ice sheets; later a close-up map of Wrangel Island next to a simple three-point timeline: the pyramids, the last mammoth, today).
+- The fox (no name label) appears once during the lesson with a short, tappable Italian fact (lesson 1: "Lo sai? Il mammut cambiava i denti sei volte nella vita!").
 - One **Grammar Spotlight** per lesson. Lesson 1 uses *era · aveva*, which every lesson in this course reuses.
 - Fact cards (lesson 1: the coat) are tappable: a tap shows the English and plays the Italian; the words on them still open the word sheet.
-- End of lesson: "Lezione completata!" → the fox introduces a mysterious card → **Reveal discovery** → **Add to Discoveries** (saved into the app's Discoveries page) → next lesson (small picture, title, gently moving "Inizia la lezione 2" button) → today's words → "Fine per oggi".
+- End of lesson: "Lezione completata!" (no stats) → the fox introduces a wiggling **treasure chest** → tap it: the lid flies open with light and sparkles and the discovery card rises → **Add to Discoveries** (saved into the app's Discoveries page) → next lesson (small picture, title, gently moving "Inizia la lezione 2" button). Nothing after that.
+- The chest is one reusable drawing (`chestSVG(theme)`) with lesson-specific details. Lesson 1 (`"ice"`): a snow cap on the lid, icicles, frost and a snowy base.
+- No lesson lengths in minutes anywhere.
 - The app's "My Atlas" is now called **Discoveries** (Italian: "Le mie scoperte").
 - Accomplishment sounds from Web Audio (warm-up card, pick, reveal, find, lesson done) plus confetti. Everything respects reduced motion.
-- Progress is stored in `localStorage` under `lingualecta:iceage:v2`.
+- Progress is stored in `localStorage` under `lingualecta:iceage:v3` (older v2/v1 progress is carried over).
 
 ## Lesson 1 facts (checked)
 
