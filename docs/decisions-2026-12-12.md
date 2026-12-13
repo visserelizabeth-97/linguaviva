@@ -91,3 +91,8 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 
 ## Phrase of the day only in Italian (13 Dec 2026)
 - On the Italian page the English translation under the phrase is removed; tap a word to see what it means.
+
+## How the outfits show (13 Dec 2026)
+- Discoveries: full outfit, the head overlaps the body slightly.
+- Home: only the headwear changes (no body).
+- Italian page: the full outfit next to the phrase of the day.
