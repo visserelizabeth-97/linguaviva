@@ -1044,17 +1044,17 @@ function renderStepRest(st, el){
       <h2>Lezione completata!</h2>
       ${fox("Ho trovato qualcosa nella neve… Che cos'è?", "I found something in the snow… What is it?")}
       <div class="chestwrap">
-        <button class="chest ${got?"open collected":"wiggle"}" id="chest" aria-label="${got?"Lo scrigno è aperto":"Apri lo scrigno"}">${chestSVG(COURSE.chest)}</button>
+        <button class="chest wiggle" id="chest" aria-label="Apri lo scrigno">${chestSVG(COURSE.chest)}</button>
       </div>
-      <div class="disc ${got?"show":""}" id="disc">
+      <div class="disc" id="disc">
         <div class="ft">Scoperta · Discovery</div>
         <h3>${esc(DISCOVERY.it)}</h3>
         <div class="fen">${esc(DISCOVERY.en)}</div>
         <div class="fd" data-say="${esc(DISCOVERY.fact)}">${words(DISCOVERY.fact)}</div>
         <div class="fden">${esc(DISCOVERY.factEn)}</div>
-        <button class="mbtn add" id="addDisc" ${got?"disabled":""}>${got?"✓ In your Discoveries":"+ Add to Discoveries"}</button>
+        <button class="mbtn add" id="addDisc">${got?"✓ In your Discoveries":"+ Add to Discoveries"}</button>
       </div>
-      <div class="after" id="after" ${got?"":"hidden"}>
+      <div class="after" id="after" hidden>
         <div class="nextbig">
           <div class="nxcard">
             <img src="${NEXT.img}" alt="${esc(NEXT.alt)}">
@@ -1287,8 +1287,10 @@ function wire(root){
   const ch = root.querySelector("#chest");
   const collect = ()=>{
     const ad = $("#addDisc");
-    if(!ad || ad.disabled) return;
-    if(!S.found.includes("zanna")) S.found.push("zanna"); save(); addToAppDiscoveries();
+    if(!ad || ad.dataset.done) return;
+    ad.dataset.done = "1";
+    if(!S.found.includes("zanna")){ S.found.push("zanna"); save(); }
+    addToAppDiscoveries();
     ad.disabled = true; ad.textContent = "✓ In your Discoveries";
     ch.classList.remove("pulse"); ch.classList.add("collected"); ch.setAttribute("aria-label","Lo scrigno è aperto");
     SFX.done(); confetti();
