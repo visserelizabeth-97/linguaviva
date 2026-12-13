@@ -278,6 +278,15 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 @keyframes cpulse{50%{transform:scale(1.035)}}
 .chest.collected .loot{transition:transform .7s cubic-bezier(.5,-.3,.7,.4),opacity .5s ease .25s;transform:translateY(-150px) scale(.4);opacity:0}
 .chest.collected .rays{opacity:.25}
+.chest.collected .loot{transition:opacity .15s;transform:translateY(-46px) scale(1.08);opacity:0}
+.discbadge{position:fixed;top:66px;right:14px;z-index:70;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:999px;background:#12263a;color:#fff;font-weight:600;font-size:14px;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;transform:translateY(-14px) scale(.85);transition:opacity .3s ease,transform .35s cubic-bezier(.2,1.4,.4,1)}
+.discbadge.show{opacity:1;transform:none}
+.discbadge .dbi{width:32px;height:32px;border-radius:50%;background:#f7d98a;display:grid;place-items:center}
+.discbadge .cnt{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#c4612f;font-size:12px;display:grid;place-items:center}
+.discbadge.bump .dbi{animation:dbump .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes dbump{40%{transform:scale(1.35) rotate(-12deg)}}
+.flytusk{position:fixed;z-index:75;width:120px;height:72px;pointer-events:none;filter:drop-shadow(0 0 8px #fff3c4) drop-shadow(0 0 16px rgba(255,214,110,.85))}
+.flytusk svg{width:100%;height:100%}
 @keyframes spin{to{transform:rotate(360deg)}}
 .chest .twk{animation:twinkle 1.6s ease-in-out infinite alternate}
 .chest.shake{animation:cshake .35s ease-in-out}
@@ -1285,27 +1294,57 @@ function wire(root){
     const f = b.parentNode.querySelector(".foximg"); f.classList.remove("talk"); void f.offsetWidth; f.classList.add("talk");
   });
   const ch = root.querySelector("#chest");
+  // second step: "+ Add to Discoveries" sends the tusk flying into Discoveries, then on to the next lesson
   const collect = ()=>{
     const ad = $("#addDisc");
     if(!ad || ad.dataset.done) return;
-    ad.dataset.done = "1";
+    ad.dataset.done = "1"; ad.disabled = true;
     if(!S.found.includes("zanna")){ S.found.push("zanna"); save(); }
     addToAppDiscoveries();
-    ad.disabled = true; ad.textContent = "✓ In your Discoveries";
-    ch.classList.remove("pulse"); ch.classList.add("collected"); ch.setAttribute("aria-label","Lo scrigno è aperto");
-    SFX.done(); confetti();
-    const after = $("#after");
+    const count = ((appData().atlas)||[]).length || 1;
+    // the Discoveries badge
+    let badge = $("#discBadge");
+    if(!badge){
+      badge = document.createElement("div"); badge.id = "discBadge"; badge.className = "discbadge"; badge.setAttribute("aria-live","polite");
+      badge.innerHTML = `<span class="dbi"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l2.6 6.4L21 9l-5 4.3L17.6 20 12 16.4 6.4 20 8 13.3 3 9l6.4-.6z" fill="#12263a"/></svg></span>Discoveries <span class="cnt">${Math.max(0,count-1)}</span>`;
+      document.body.appendChild(badge);
+    }
+    requestAnimationFrame(()=>badge.classList.add("show"));
+    const land = ()=>{
+      badge.querySelector(".cnt").textContent = count;
+      badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump");
+      ad.textContent = "✓ In your Discoveries";
+      SFX.done(); confetti(); say("Aggiunta alle tue scoperte!");
+      setTimeout(()=>{
+        badge.classList.remove("show");
+        const after = $("#after"); after.hidden = false;
+        const y = after.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6;
+        scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      }, 1400);
+    };
+    const loot = ch.querySelector(".loot");
+    if(matchMedia("(prefers-reduced-motion: reduce)").matches || !loot || !badge.animate){ ch.classList.add("collected"); setTimeout(land, 350); return; }
     setTimeout(()=>{
-      after.hidden = false;
-      const y = after.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6;
-      scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-    }, 1100);
+      const a = loot.getBoundingClientRect(), b = badge.querySelector(".dbi").getBoundingClientRect();
+      const fly = document.createElement("div"); fly.className = "flytusk";
+      fly.innerHTML = `<svg viewBox="0 0 200 120" aria-hidden="true"><use href="#tusk"/></svg>`;
+      const w = 120, h = 72, x0 = a.left + a.width/2 - w/2, y0 = a.top + a.height/2 - h/2;
+      fly.style.left = x0 + "px"; fly.style.top = y0 + "px";
+      document.body.appendChild(fly);
+      ch.classList.add("collected"); SFX.reveal();
+      const dx = b.left + b.width/2 - (x0 + w/2), dy = b.top + b.height/2 - (y0 + h/2);
+      const anim = fly.animate([
+        { transform:"translate(0,0) scale(1) rotate(0deg)", opacity:1 },
+        { transform:`translate(${dx*0.45}px, ${dy*0.45 - 90}px) scale(.85) rotate(-25deg)`, opacity:1, offset:.45 },
+        { transform:`translate(${dx}px, ${dy}px) scale(.18) rotate(-60deg)`, opacity:.85 }
+      ], { duration:950, easing:"cubic-bezier(.45,0,.35,1)", fill:"forwards" });
+      anim.onfinish = ()=>{ fly.remove(); land(); };
+    }, 380);
   };
   if(ch) ch.onclick = ()=>{
-    if(ch.classList.contains("collected")) return;
-    if(ch.classList.contains("open")){ collect(); return; }
+    if(ch.classList.contains("open")) return;
     ch.classList.remove("wiggle"); ch.classList.add("shake"); SFX.tap();
-    setTimeout(()=>{ ch.classList.remove("shake"); ch.classList.add("open","pulse"); ch.setAttribute("aria-label","Aggiungi alle Scoperte"); SFX.reveal(); sparkle(ch); }, 360);
+    setTimeout(()=>{ ch.classList.remove("shake"); ch.classList.add("open"); ch.setAttribute("aria-label","Lo scrigno è aperto"); SFX.reveal(); sparkle(ch); }, 360);
     setTimeout(()=>{
       $("#disc").classList.add("show"); SFX.find(); say(DISCOVERY.it);
       const y = ch.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 40;
