@@ -81,3 +81,10 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - New fox expression "sly" (half-closed eyes glancing sideways, one brow raised, crooked grin).
 - On Home (Continue / For you) and on the Italian page (phrase of the day) the fox gently bobs and tilts (4 s loop) and winks about every 6 seconds. No motion when the device asks for reduced motion.
 - Trending row: scroll snapping now keeps the 20 px page margin (scroll-padding), so tiles never touch the left edge of the phone.
+
+## Fox outfits you can wear (13 Dec 2026)
+- The eight Fox Looks are redrawn with more detail (goggles, feathers, trims, ermine, laurel, etc.).
+- Tap an unlocked look in Discoveries → "Wear this look". The fox on Home and on the Italian page then wears it (still winks and bobs). "Take it off" goes back to the plain fox. Saved in `lingualecta:foxlook`; a locked look is never shown.
+
+## Simpler cookbook (13 Dec 2026)
+- Inside the cookbook only "N di 11 ricette" and the list of recipes. No "Indice / Contents" heading, no help text, no regions, no course/module names, no "Go" buttons.
