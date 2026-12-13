@@ -144,10 +144,12 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 @keyframes zoomin{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
 .wrmap .islglow{transform-box:fill-box;transform-origin:center;opacity:0;animation:fadein .8s ease .9s forwards,glowp 2.4s ease-in-out 1.7s infinite}
 @keyframes glowp{50%{transform:scale(1.25)}}
-.tl3{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin:6px 0 18px;text-align:center}
-.tl3::before{content:"";position:absolute;left:16%;right:16%;top:21px;height:3px;border-radius:3px;background:#e2d6c1}
-.tli{position:relative}
-.tld{width:44px;height:44px;margin:0 auto 6px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center}
+.tl3{position:relative;height:156px;margin:6px 0 18px}
+.tl3::before{content:"";position:absolute;left:13%;right:11%;top:78px;height:3px;border-radius:3px;background:#e2d6c1}
+.tli{position:absolute;top:56px;width:112px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;text-align:center}
+.tli.up{top:auto;bottom:56px;flex-direction:column-reverse}
+.tld{width:44px;height:44px;margin:0 0 6px;border-radius:50%;background:var(--card);border:2px solid var(--line);display:grid;place-items:center;flex:none}
+.tli.up .tld{margin:6px 0 0}
 .tld svg{width:26px;height:26px}
 .tli.hot .tld{border-color:var(--accent);background:#fff3ec}
 .tli.hot .tld svg{width:32px;height:24px}
@@ -280,9 +282,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .nxbody .tl{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#f0a77f;font-weight:600}
 .nxbody .nx-t{font-family:var(--serif);font-size:30px;font-weight:600;line-height:1.12;margin:4px 0 2px}
 .nxbody .ten{font-size:15px;opacity:.65;font-style:italic}
-.nxq{display:block;width:100%;margin:16px 0 18px;padding:14px 16px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(255,255,255,.06);color:#fff;text-align:left;font-family:var(--serif);font-size:21px;line-height:1.35;cursor:pointer}
-.nxq .qen{display:none;margin-top:6px;font-family:var(--sans);font-size:14px;font-style:italic;opacity:.7}
-.nxq.on .qen{display:block}
+.nxq{display:block;box-sizing:border-box;width:100%;margin:16px 0 18px;padding:14px 16px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(255,255,255,.06);color:#fff;text-align:left;font-family:var(--serif);font-size:21px;line-height:1.35}
 .nxbody .credit{font-size:11px;opacity:.55;margin-top:10px}
 /* hero */
 .hero{position:relative;margin-top:-60px;height:100svh;min-height:560px;max-height:860px;overflow:hidden;color:#fff;
@@ -582,9 +582,9 @@ const SPOTS = [
 ];
 const SIDE = { t:"translate(-50%, calc(-100% - 16px))", b:"translate(-50%, 16px)", l:"translate(calc(-100% - 16px), -50%)", r:"translate(16px, -50%)" };
 const FOX_SRC = "../../images/48a74b311806.svg";
-const NEXT_LESSON_URL = null;
+const NEXT_LESSON_URL = null;   /* set to the lesson 2 address when it exists */
 const NEXT = { it:"La tigre dai denti a sciabola", en:"The sabre-toothed cat", img:"../../images/ig-smilo-87baa0.jpg", alt:"Lo scheletro di uno Smilodonte", credit:"TheUltimateGrass",
-  q:"Perché tante tigri dai denti a sciabola sono finite in un lago di catrame?", qEn:"Why did so many sabre-toothed cats end up in a lake of tar?" };   /* set to the lesson 2 address when it exists */
+  qEn:"Why did so many sabre-toothed cats end up in a lake of tar?" };
 const DISCOVERY = {
   id:"animali-glaciali/mammut-lanoso:fact", it:"La zanna di mammut", en:"The mammoth tusk",
   fact:"Una zanna poteva essere lunga quattro metri.", factEn:"A tusk could be four metres long."
@@ -839,11 +839,12 @@ function wrMap(){
 }
 /* the simple timeline */
 function tl3(){
-  const item = (ic, it, sub, cls) => `<div class="tli ${cls}"><div class="tld">${ic}</div><div class="tlt">${it}</div><div class="tls">${sub}</div></div>`;
+  // positions on the line: 4,500 and 4,000 years ago sit close together, today far away
+  const item = (ic, it, sub, cls, left) => `<div class="tli ${cls}" style="left:${left}%"><div class="tld">${ic}</div><div><div class="tlt">${it}</div><div class="tls">${sub}</div></div></div>`;
   return `<div class="tl3">
-    ${item('<svg viewBox="0 0 24 24"><path d="M3 19 L12 5 L21 19Z" fill="#d8a85a"/><path d="M12 5 L21 19 L15 19Z" fill="#b98a3e"/></svg>', "Le piramidi", "4.500 anni fa", "")}
-    ${item('<svg viewBox="0 0 240 170"><use href="#mammoth" width="240" height="170" color="#5b3d2b"/></svg>', "L'ultimo mammut", "4.000 anni fa", "hot")}
-    ${item('<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#231d19"/></svg>', "Oggi", "", "")}
+    ${item('<svg viewBox="0 0 24 24"><path d="M3 19 L12 5 L21 19Z" fill="#d8a85a"/><path d="M12 5 L21 19 L15 19Z" fill="#b98a3e"/></svg>', "Le piramidi", "4.500 anni fa", "", 16)}
+    ${item('<svg viewBox="0 0 240 170"><use href="#mammoth" width="240" height="170" color="#5b3d2b"/></svg>', "L'ultimo mammut", "4.000 anni fa", "hot up", 29)}
+    ${item('<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="#231d19"/></svg>', "Oggi", "", "", 87)}
   </div>`;
 }
 
@@ -1035,7 +1036,7 @@ function renderStepRest(st, el){
               <div class="tl">Prossima lezione</div>
               <div class="nx-t">${esc(NEXT.it)}</div>
               <div class="ten">${esc(NEXT.en)}</div>
-              <button class="nxq" id="nxq">${esc(NEXT.q)}<span class="qen">${esc(NEXT.qEn)}</span></button>
+              <p class="nxq">${esc(NEXT.qEn)}</p>
               <button class="go nudge" id="nextLesson">Inizia la lezione 2 <span class="arr" aria-hidden="true">→</span></button>
               <div class="credit">Foto: ${esc(NEXT.credit)}</div>
             </div>
@@ -1271,8 +1272,6 @@ function wire(root){
   };
   const ad = root.querySelector("#addDisc");
   if(ad) ad.onclick = collect;
-  const q = root.querySelector("#nxq");
-  if(q) q.onclick = ()=>{ q.classList.toggle("on"); if(q.classList.contains("on")) say(NEXT.q); SFX.tap(); };
   const nl = root.querySelector("#nextLesson");
   if(nl) nl.onclick = ()=>{ SFX.next(); if(NEXT_LESSON_URL) location.href = NEXT_LESSON_URL; else toast("La lezione 2 arriva presto! · Coming soon"); };
   root.querySelectorAll(".js-saytext").forEach(b=>b.onclick=()=>say(b.dataset.t));
