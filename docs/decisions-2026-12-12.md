@@ -72,3 +72,7 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - "Coming soon" (not playable courses, adventures in preparation, topic-level soon items) as small grey tiles with a Soon chip; drawn covers put the motif top-right.
 - "Archivio" (older playable courses and adventures) as small colour tiles at the bottom, still playable. Classics shelf kept when a topic has one.
 - Course pages are left as they are for now (most courses are archived).
+
+## 13 Dec 2026: Home C replaces Home F
+- Header: only the streak pill (flame + number) and the profile icon on the right; no logo, no phrase of the day on Home (the phrase of the day stays on the Italian page).
+- The fox (64 px) sits on the top-left corner of the Continue card with a speech bubble: "Continue!" or "For you!" (white bubble, thin warm border, small pointer, soft shadow).
