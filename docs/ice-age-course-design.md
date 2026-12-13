@@ -45,3 +45,7 @@ Lesson 1 lives in [`lessons/animali-era-glaciale/index.html`](../lessons/animali
 - Lyuba: found in 2007 on the Yamal Peninsula by a Nenets reindeer herder; about 42,000 years old; about one month old; 85 cm tall; her mother's milk still in her stomach (Natural History Museum, London).
 
 The Italian should be checked by a native speaker before wider release. Photos come from the repo's `images/` folder with their Wikimedia Commons credits shown in the lesson.
+
+## 13 Dec 2026: the tusk stays on the chest
+- Opening the chest raises a big, curved ivory tusk (tapered, growth rings, highlight, glow) out of the chest; it floats gently and stays there.
+- "+ Add to Discoveries" saves it (confetti, sparkles, "✓ In your Discoveries"), then the next-lesson card appears. No Discoveries badge and no flying tusk any more.
