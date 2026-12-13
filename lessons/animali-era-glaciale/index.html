@@ -440,6 +440,9 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .go:active{transform:translateY(4px);box-shadow:0 1px 0 #8c3c1f,0 4px 10px rgba(181,83,46,.2)}
 .go.ice{background:#fff;color:var(--night1);box-shadow:0 5px 0 #b9cfdb,0 10px 24px rgba(0,0,0,.25)}
 .cta.hidden{display:none}
+.cta:not(.hidden):not(.onhero) .go{animation:ctain .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ctain{from{opacity:0;transform:translateY(10px)}}
+.endmark{height:1px}
 .cta.onhero{background:none;position:fixed;left:0;right:0;bottom:0;max-width:480px;margin:0 auto}
 
 /* course page */
@@ -1338,6 +1341,17 @@ function sparkle(el){
    LESSON FLOW
    ============================================================ */
 let cta, goBtn;
+/* Continua appears only once the end of the current page has been scrolled into view */
+let seenStep = -1, endMark = null, endIO = null;
+function watchEnd(){
+  if(!endMark){ endMark = document.createElement("div"); endMark.className = "endmark"; endMark.setAttribute("aria-hidden","true"); }
+  if(cta && cta.parentNode) cta.parentNode.insertBefore(endMark, cta);
+  if(!("IntersectionObserver" in window)){ seenStep = S.step; return; }
+  if(!endIO) endIO = new IntersectionObserver(es=>{
+    if(es.some(e=>e.isIntersecting) && seenStep < S.step){ seenStep = S.step; updateChrome(); }
+  }, { rootMargin:"0px 0px -96px 0px" });
+  endIO.unobserve(endMark); endIO.observe(endMark);
+}
 function lesson(){
   S.view = "lesson"; save(); $(".bar").style.visibility = "visible";
   view.innerHTML = `<div class="feed" id="feed"></div>`;
@@ -1351,6 +1365,7 @@ function lesson(){
   restoreQuestion();
   if(S.step >= STEPS.length-1) feed.classList.add("finished");
   wire(feed);
+  watchEnd();
   updateChrome();
   if(S.step===0) startSnow();
 }
@@ -1376,7 +1391,8 @@ function updateChrome(){
   cta.classList.toggle("onhero", onHero);
   goBtn.classList.toggle("ice", onHero);
   const needsGuess = (st.type==="question" && S.guess==null) || (st.type==="quiz" && !quizDone(st, S.qa[S.step]));
-  cta.classList.toggle("hidden", needsGuess || st.type==="end");
+  const notRead = S.step > 0 && seenStep < S.step;
+  cta.classList.toggle("hidden", needsGuess || notRead || st.type==="end");
   goBtn.innerHTML = (st.cta||"Continua") + ' <span aria-hidden="true">↓</span>';
 }
 
@@ -1388,6 +1404,7 @@ function next(){
   const node = renderStep(S.step);
   $("#feed").insertBefore(node, cta);
   wire(node);
+  watchEnd();
   updateChrome();
   if(st.type==="reveal"){ SFX.reveal(); }
   else if(st.type==="end"){ $("#feed").classList.add("finished"); S.done = true; save(); SFX.done(); confetti(); }
