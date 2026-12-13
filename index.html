@@ -616,6 +616,8 @@ main{padding-bottom:calc(84px + env(safe-area-inset-bottom));padding-top:6px}
 .cookbook-index .ci-name b,.cookbook-count{font-family:var(--sans)!important;font-weight:700}
 .cookbook-index .ci-row.locked{opacity:.6}
 /* phrase of the day: tap to translate */
+.it2-card.pd{position:relative;gap:8px;padding:14px 16px;border-radius:18px;background:#fff;border:1px solid #ece1cf;box-shadow:0 1px 2px rgba(60,40,20,.05),0 8px 20px rgba(60,40,20,.08)}
+.pd-tail{position:absolute;left:-6px;bottom:26px;width:10px;height:10px;background:#fff;border-left:1px solid #ece1cf;border-bottom:1px solid #ece1cf;transform:rotate(45deg)}
 .pd-top{display:flex;align-items:center;gap:8px;min-height:16px}
 .pd-wave{display:inline-flex;align-items:center;gap:2px;height:12px}
 .pd-wave i{display:block;width:2.5px;height:12px;border-radius:2px;background:#c4561f;transform-origin:50% 50%;animation:pdw .9s ease-in-out infinite}
@@ -16202,7 +16204,7 @@ function LFoxLook({look,expression,size,hat}){let L=LLLOOK[look],head=Pe({size:7
 /* ===== LinguaLecta: phrase of the day, tap to translate (13 Dec 2026) ===== */
 function LPhraseDay({p}){let[open,setOpen]=(0,vn.useState)(!1),[play,setPlay]=(0,vn.useState)(!1),[saved,setSaved]=(0,vn.useState)(()=>llPhrasesSaved().includes(p.it)),tm=(0,vn.useRef)(0);(0,vn.useEffect)(()=>()=>clearTimeout(tm.current),[]);
  let tap=()=>{setOpen(!0);setPlay(!0);xe(p.it,.85);clearTimeout(tm.current);tm.current=setTimeout(()=>setPlay(!1),900+p.it.length*75)};
- return LLh("div",{className:"it2-card pd"+(open?" open":"")},
+ return LLh("div",{className:"it2-card pd"+(open?" open":"")},LLh("i",{className:"pd-tail","aria-hidden":"true"}),
   LLh("span",{className:"pd-top"},LLh("span",{className:"it2-k"},"Phrase of the day"),play&&LLh("span",{className:"pd-wave","aria-hidden":"true"},LLh("i",null),LLh("i",null),LLh("i",null),LLh("i",null),LLh("i",null))),
   LLh("button",{type:"button",className:"pd-ph",lang:"it",onClick:tap,"aria-expanded":open},open?p.w.map(([t,g],i)=>LLh("span",{key:i,className:"pd-w"},LLh("b",null,t),LLh("span",{lang:"en"},g))):p.it),
   open&&LLh("p",{className:"pd-en"},p.en),

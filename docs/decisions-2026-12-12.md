@@ -103,3 +103,4 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 
 ## Phrase of the day: tap to translate (13 Dec 2026)
 - Italian page (design "Phrase 3 cleaner"): no Ascolta. Tap the phrase: it plays (sound bars by the label), each word shows its meaning underneath, the whole meaning appears in orange. "Tap to translate" hint before; Save button kept.
+- The phrase card is styled like the Home speech bubble (white, thin border, soft shadow, little tail pointing at the fox).
