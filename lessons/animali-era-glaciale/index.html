@@ -582,11 +582,8 @@ const STEPS = [
       { k:"p", it:"Viveva nella steppa: una grande pianura fredda e secca, con tanta erba.", en:"It lived on the steppe: a big, cold, dry plain with lots of grass." },
       { k:"p", it:"Tra l'Asia e l'America c'era un ponte di terra: la Beringia.", en:"Between Asia and America there was a land bridge: Beringia." }
   ]},
-  { type:"story", cta:"Continua", nobar:true, blocks:[
-      { k:"note" }
-  ]},
-  /* question 2 · grammar, always right after the Grammar Spotlight (format F "Era o aveva?") */
-  { type:"quiz", q:"grammar", cta:"Continua", title:"Era o aveva?", choices:["era","aveva"],
+  /* Grammar Spotlight + question 2 on one page: the "Era o aveva?" rows sit right under the spotlight (format F) */
+  { type:"quiz", q:"grammar", pre:"note", cta:"Continua", title:"Era o aveva?", choices:["era","aveva"],
     rows:[
       { a:"Il mammut", b:"alto tre metri.", ok:"era", en:"The mammoth was three metres tall." },
       { a:"Il mammut", b:"due zanne lunghe.", ok:"aveva", en:"The mammoth had two long tusks." }
@@ -1043,7 +1040,7 @@ function renderStep(i){
         <div id="heldSlot"></div>
       </div>`;
   }
-  else if(st.type==="quiz"){ el.classList.add("qz"); el.innerHTML = quizHTML(st, i); }
+  else if(st.type==="quiz"){ el.classList.add("qz"); el.innerHTML = (st.pre==="note" ? noteHTML() : "") + `<div class="qbody">${quizHTML(st, i)}</div>`; }
   else if(st.type==="reveal" || st.type==="end"){ renderStepRest(st, el); }
   else if(st.type==="story"){
     const hasText = st.blocks.some(b=>b.k==="p");
@@ -1106,7 +1103,7 @@ function quizHTML(st, i){
   if(st.q==="grammar"){
     const arr = Array.isArray(a) ? a : [];
     const done = quizDone(st, arr), score = st.rows.filter((r,k)=>arr[k]===r.ok).length;
-    return pagebar() + `<h3 class="qtitle">${esc(st.title)}</h3>` + st.rows.map((r,k)=>{
+    return (st.pre ? "" : pagebar()) + `<h3 class="qtitle">${esc(st.title)}</h3>` + st.rows.map((r,k)=>{
       const p = arr[k], has = p!=null;
       return `<div class="grow">
         <p class="qsent" data-say="${esc(has ? r.a+" "+r.ok+" "+r.b : r.a+"… "+r.b)}">${words(r.a)} <span class="blank ${has?"ok":""}" style="min-width:70px">${has?esc(r.ok):"&nbsp;"}</span> ${words(r.b)}</p>
@@ -1153,7 +1150,7 @@ function answer(i, val, row){
   save();
   const sec = document.querySelector(`section.step[data-i="${i}"]`);
   if(sec){
-    sec.innerHTML = quizHTML(st, i); wire(sec);
+    (sec.querySelector(".qbody") || sec).innerHTML = quizHTML(st, i); wire(sec);
     if(sec.classList.contains("show-en")){ const b = sec.querySelector(".js-enall"); if(b){ b.classList.add("on"); b.setAttribute("aria-pressed", true); } }
   }
   updateChrome();
