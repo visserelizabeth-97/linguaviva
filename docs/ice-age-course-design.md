@@ -82,3 +82,11 @@ The Grammar Spotlight example changed from "Il mammut aveva le orecchie piccole.
 
 ## 13 Dec 2026: the Home card
 For now the Home "Continue!" / "For you!" card always opens this course (`llContinue` in index.html), not older courses such as "The Ice Age" (`era-glaciale`). Later it will depend on what the learner uses.
+
+## 13 Dec 2026: polish and My Words
+- Listening question: no "Cosa hai sentito?" line; the play and slow buttons use the accent colour (brown/orange) like the other speak buttons; "piano" is now "slow".
+- End of lesson: the "Scoperta · Discovery" and "Prossima lezione" labels are gone.
+- Next-lesson card: photo of the sabre-toothed cat model at the Natural History Museum, London ("Saber-toothed cat (Smilodon fatalis) reconstruction, Natural History Museum, London, Mammals Gallery" by John Cummings, CC BY-SA 3.0, cropped), credit linked on the card. File: `images/ig-smilo-model-nhm.jpg`.
+- Grammar Spotlight: a soft card in the lesson's colours with clean type (Inter, bold title), a small "Grammar Spotlight" pill, the rule with era/aveva highlighted, two tiles (era · was, aveva · had) with an example each, and one listen + one EN button. The English is hidden until EN.
+- My Words: every word can be added except articles (il, lo, la, i, gli, le, l', un, uno, una, un') and names (`FUNC`). Small words whose meaning depends on the sentence (come, per, che, di, ma, più…, `CTX`) are saved with `ctx:true` and their sentence. The sentence now comes from any element with `data-say`, so it also works in questions and the Spotlight.
+- In the app's Words practice (`Z_` in index.html), context words are only asked inside their sentence. The steps are: meaning in this sentence → complete the sentence → complete the sentence with its English → type the missing word. Words like come/per are recognised by name too, because `ctx` is not synced to the cloud.

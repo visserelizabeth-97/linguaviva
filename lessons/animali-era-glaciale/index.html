@@ -277,6 +277,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .nxbody .ten{font-size:15px;opacity:.65;font-style:italic}
 .nxq{display:block;box-sizing:border-box;width:100%;margin:16px 0 18px;padding:14px 16px;border:1px solid rgba(255,255,255,.16);border-radius:16px;background:rgba(255,255,255,.06);color:#fff;text-align:left;font-family:var(--serif);font-size:21px;line-height:1.35}
 .nxbody .credit{font-size:11px;opacity:.55;margin-top:10px}
+.nxbody .credit a{color:inherit}
 /* hero */
 .hero{position:relative;margin-top:-60px;height:100svh;min-height:560px;max-height:860px;overflow:hidden;color:#fff;
   background:radial-gradient(120% 80% at 50% 0%,#244a66 0%,var(--night2) 40%,var(--night1) 100%);display:flex;flex-direction:column;justify-content:flex-end}
@@ -366,24 +367,30 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .qtag.good{background:#e3f0e3;color:#2f6b3f}
 .qtag.bad{background:#fbe9df;color:#9a3412}
 .playrow{display:flex;align-items:center;justify-content:center;gap:18px;margin:22px 0 10px}
-.playbig{width:104px;height:104px;border-radius:50%;border:0;background:var(--night2);color:#fff;display:grid;place-items:center;cursor:pointer}
+.playbig{width:104px;height:104px;border-radius:50%;border:0;background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(181,83,46,.28);display:grid;place-items:center;cursor:pointer}
 .playbig svg{width:46px;height:46px}
-.playslow{width:60px;height:60px;border-radius:50%;border:2px solid var(--night2);background:#fff;color:var(--night2);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.playslow{width:60px;height:60px;border-radius:50%;border:2px solid var(--accent);background:#fff;color:var(--accent);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
 .playbig:active,.playslow:active{transform:scale(.95)}
-.qsub{text-align:center;font-size:15px;color:var(--muted);margin:2px 0 0}
 .qskip{display:block;margin:14px auto 0;border:0;background:none;font:inherit;font-size:15px;font-weight:600;color:var(--muted);padding:10px 16px;cursor:pointer}
 .qscore{font-weight:600;margin:12px 0 0}
 .pagebar .chip.icon{padding:7px 10px}
 
-/* note */
-.note{background:#fff8e6;border:1px solid #f0dfb3;border-radius:20px;padding:16px 18px;margin:16px 0 18px}
-.note .nt{font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#a07514;margin-bottom:6px}
-.note h3{font-family:var(--serif);font-size:26px;margin:0 0 4px;font-weight:600}
-.note p{margin:0 0 10px;font-size:16px;color:#5b4b2f}
-.pair{display:flex;align-items:baseline;gap:10px;padding:8px 0;border-top:1px dashed #ecd9a8;font-size:18px}
-.pair b{font-family:var(--serif);font-size:24px;color:#8a5a00;min-width:70px}
-.pair span{color:var(--muted);font-size:14px}
-.pair .ex{display:block;color:var(--ink);font-size:17px}
+/* Grammar Spotlight: clean type like the app (Inter), soft card in the lesson's colours */
+.note{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 18px 16px;margin:14px 0 18px;box-shadow:0 6px 22px rgba(60,40,20,.06)}
+.note .nt{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--accent);background:#fbeee6;border-radius:99px;padding:4px 11px 4px 8px;margin-bottom:12px}
+.note .nt svg{width:14px;height:14px}
+.note h3{font-family:var(--sans);font-weight:700;font-size:28px;letter-spacing:-.02em;line-height:1.1;margin:0 0 8px}
+.note .rule{font-size:17px;line-height:1.5;margin:0}
+.note .rule .hlw,.npair .hlw{font-weight:700;color:var(--accent)}
+.note .en{margin:4px 0 0;font-size:14px}
+.npairs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0 0}
+.npair{background:var(--paper);border-radius:16px;padding:12px 12px 14px}
+.npair .nw{font-weight:700;font-size:24px;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
+.npair .nm{font-size:13px;color:var(--muted);margin:2px 0 10px}
+.npair .nex{font-size:16px;line-height:1.45}
+.note .ntools{display:flex;gap:6px;margin-top:14px}
+.note .ntools .chip{padding:6px 12px;font-size:14px}
+.note .ntools .chip.icon{padding:7px 10px}
 
 /* reveal */
 .reveal{text-align:center;padding:22px 16px 6px}
@@ -636,7 +643,7 @@ const SPOTS = [
 const SIDE = { t:"translate(-50%, calc(-100% - 16px))", b:"translate(-50%, 16px)", l:"translate(calc(-100% - 16px), -50%)", r:"translate(16px, -50%)" };
 const FOX_SRC = "../../images/48a74b311806.svg";
 const NEXT_LESSON_URL = null;   /* set to the lesson 2 address when it exists */
-const NEXT = { it:"La tigre dai denti a sciabola", en:"The sabre-toothed cat", img:"../../images/ig-smilo-87baa0.jpg", alt:"Lo scheletro di uno Smilodonte", credit:"TheUltimateGrass",
+const NEXT = { it:"La tigre dai denti a sciabola", en:"The sabre-toothed cat", img:"../../images/ig-smilo-model-nhm.jpg", pos:"35% 42%", alt:"Una tigre dai denti a sciabola ruggisce: un modello al Natural History Museum di Londra", credit:"John Cummings · CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_(Smilodon_fatalis)_reconstruction,_Natural_History_Museum,_London,_Mammals_Gallery.JPG",
   qEn:"Why did so many sabre-toothed cats end up in a lake of tar?" };
 const DISCOVERY = {
   id:"animali-glaciali/mammut-lanoso:fact", it:"La zanna di mammut", en:"The mammoth tusk",
@@ -679,7 +686,10 @@ const GLOSS = {
 const PHRASES = ["lo sai","che cos'è","si muove","si chiama","c'è più","c'è","c'erano","c'era","è morto","secondo te"];
 
 /* words that can't be added to My Words (articles, prepositions, names…) */
-const FUNC = new Set(["i","lo","ho","cos'","che cos'è","in","e","ma","nella","nel","a","al","il","la","le","l'","un","una","uno","un'","di","con","del","della","dell'","gli","su","per","che","non","così","si","c'","dai","dalla","all'","tra","come","siberia","lyuba","wrangel","egitto","europa","asia","america","nord","spagna","alaska","beringia","te","secondo","più","sua"]);
+/* Words that can't be added to My Words: articles (un, il, la…) and names. Everything else can be added. */
+const FUNC = new Set(["il", "lo", "la", "i", "gli", "le", "l'", "un", "uno", "una", "un'", "siberia", "lyuba", "wrangel", "egitto", "europa", "asia", "america", "spagna", "alaska", "beringia"]);
+/* Small words whose meaning depends on the sentence (come, per, che…): saved with their sentence and practised only inside it. */
+const CTX = new Set(["cos'", "che cos'è", "in", "e", "ma", "nella", "nel", "a", "al", "di", "con", "del", "della", "dell'", "su", "per", "che", "non", "così", "si", "c'", "dai", "dalla", "all'", "tra", "come", "te", "secondo", "più", "sua", "o", "ogni", "solo", "sempre", "già", "ancora", "molto", "poi", "quando", "dove", "anche"]);
 
 /* verbs: which verb each word form belongs to */
 const LEMMA = { "camminava":"camminare","cercava":"cercare","scopri":"scoprire","sopravviveva":"sopravvivere","entrava":"entrare","siamo":"essere","è":"essere","era":"essere","erano":"essere","c'erano":"essere","c'era":"essere","c'è":"essere","c'è più":"essere","sono":"essere",
@@ -1055,14 +1065,7 @@ function block(b){
       if(b.k==="fox") return fox(b.it, b.en);
       if(b.k==="wrmap") return wrMap();
       if(b.k==="tl3") return tl3();
-      if(b.k==="note") return `<div class="note">
-          <div class="nt">Grammar Spotlight</div>
-          <h3>era · aveva</h3>
-          <p>Per un animale che non c'è più usiamo <b>era</b> e <b>aveva</b>.<br><span style="font-size:14px;opacity:.75">For an animal that no longer exists we use “was” and “had”.</span></p>
-          <div class="pair"><b>era</b><div><span>was</span><span class="ex">${words("Il mammut era grande.")}</span></div></div>
-          <div class="pair"><b>aveva</b><div><span>had</span><span class="ex">${words("Il mammut aveva il pelo lungo.")}</span></div></div>
-          <div class="tools" style="margin-top:8px">${canSpeak?`<button class="chip icon js-saytext" data-t="Il mammut era grande. Il mammut aveva il pelo lungo." aria-label="Ascolta">${ICON.speak}</button>`:""}</div>
-        </div>`;
+      if(b.k==="note") return noteHTML();
       return "";
 }
 /* ---------- questions ---------- */
@@ -1114,10 +1117,9 @@ function quizHTML(st, i){
     return pagebar() + `
       <div class="playrow">
         <button class="playbig js-play" data-t="${esc(st.line)}" aria-label="Ascolta la frase"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7M19 6a8.5 8.5 0 010 12"/></svg></button>
-        <button class="playslow js-play" data-t="${esc(st.line)}" data-slow="1" aria-label="Ascolta piano">piano</button>
+        <button class="playslow js-play" data-t="${esc(st.line)}" data-slow="1" aria-label="Ascolta piano">slow</button>
       </div>
       <p class="qsent c" data-say="${esc(st.line)}">${words(st.before)} <span class="blank ${done?"ok":""}">${done ? esc(st.opts[st.ok]) : "&nbsp;"}</span>${esc(st.after)}</p>
-      <p class="qsub">Cosa hai sentito?</p>
       <p class="en" style="text-align:center">${esc(st.en)}</p>
       <div class="choices col">${st.opts.map((o,k)=>`<button class="qopt ${skipped ? (k===st.ok?"right":"dim") : optCls(k,st.ok,a)}" data-q="${i}" data-o="${k}" ${dis}>${esc(o)}</button>`).join("")}</div>
       ${done ? `<div class="qfb ${skipped?"skip":(right?"good":"bad")}"><b>${esc(skipped?st.skipped:(right?st.good:st.bad))}</b></div>`
@@ -1154,6 +1156,23 @@ function answer(i, val, row){
   updateChrome();
 }
 
+/* Grammar Spotlight card */
+function hl(html, forms){ forms.forEach(f=>{ html = html.split(`data-w="${f}">`).join(`data-w="${f}" data-hl="1">`); }); return html.replace(/<span class="w" (data-w="[^"]+") data-hl="1">/g,'<span class="w hlw" $1>'); }
+function noteHTML(){
+  const rule = "Per un animale che non c'è più usiamo era e aveva.";
+  const ex1 = "Il mammut era grande.", ex2 = "Il mammut aveva il pelo lungo.";
+  return `<div class="note">
+    <div class="nt"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>Grammar Spotlight</div>
+    <h3>era · aveva</h3>
+    <p class="rule" data-say="${esc(rule)}">${hl(words(rule),["era","aveva"])}</p>
+    <p class="en">For an animal that no longer exists we use “was” (era) and “had” (aveva).</p>
+    <div class="npairs">
+      <div class="npair"><div class="nw">era</div><div class="nm">was</div><div class="nex" data-say="${esc(ex1)}">${hl(words(ex1),["era"])}</div><p class="en">The mammoth was big.</p></div>
+      <div class="npair"><div class="nw">aveva</div><div class="nm">had</div><div class="nex" data-say="${esc(ex2)}">${hl(words(ex2),["aveva"])}</div><p class="en">The mammoth had long fur.</p></div>
+    </div>
+    <div class="ntools">${canSpeak?`<button class="chip icon js-sayall" aria-label="Ascolta">${ICON.speak}</button>`:""}<button class="chip js-enall" aria-pressed="false">EN</button></div>
+  </div>`;
+}
 function renderStepRest(st, el){
   if(st.type==="reveal"){
     const g = S.guess, right = g===RIGHT;
@@ -1181,7 +1200,6 @@ function renderStepRest(st, el){
         <button class="chest wiggle" id="chest" aria-label="Apri lo scrigno">${chestSVG(COURSE.chest)}</button>
       </div>
       <div class="disc" id="disc">
-        <div class="ft">Scoperta · Discovery</div>
         <h3>${esc(DISCOVERY.it)}</h3>
         <div class="fen">${esc(DISCOVERY.en)}</div>
         <div class="fd" data-say="${esc(DISCOVERY.fact)}">${words(DISCOVERY.fact)}</div>
@@ -1191,14 +1209,13 @@ function renderStepRest(st, el){
       <div class="after" id="after" hidden>
         <div class="nextbig">
           <div class="nxcard">
-            <img src="${NEXT.img}" alt="${esc(NEXT.alt)}">
+            <img src="${NEXT.img}" alt="${esc(NEXT.alt)}" style="object-position:${NEXT.pos||"50% 50%"}">
             <div class="nxbody">
-              <div class="tl">Prossima lezione</div>
               <div class="nx-t">${esc(NEXT.it)}</div>
               <div class="ten">${esc(NEXT.en)}</div>
               <p class="nxq">${esc(NEXT.qEn)}</p>
               <button class="go nudge" id="nextLesson">Inizia la lezione 2 <span class="arr" aria-hidden="true">→</span></button>
-              <div class="credit">Foto: ${esc(NEXT.credit)}</div>
+              <div class="credit">Foto: ${NEXT.url?`<a href="${NEXT.url}" target="_blank" rel="noopener">${esc(NEXT.credit)}</a>`:esc(NEXT.credit)}</div>
             </div>
           </div>
         </div>
@@ -1488,8 +1505,10 @@ function openSheet(html){
 function wordSheet(w){
   const key = w.dataset.w, form = w.textContent, en = GLOSS[key] || "—";
   const lemma = LEMMA[key], verb = lemma && VERBS[lemma];
-  const sentence = (w.closest(".p") && w.closest(".p").dataset.say) || "";
-  const sentEn = (w.closest(".para") && w.closest(".para").querySelector(".en") || {}).textContent || "";
+  const sayEl = w.closest("[data-say]");
+  const sentence = (sayEl && sayEl.dataset.say) || "";
+  const enEl = (w.closest(".para") && w.closest(".para").querySelector(".en")) || (sayEl && sayEl.nextElementSibling && sayEl.nextElementSibling.classList.contains("en") ? sayEl.nextElementSibling : null);
+  const sentEn = (enEl && enEl.textContent) || "";
   const canAdd = !FUNC.has(key);
   const saved = canAdd && inMyWords(key);
   const sh = openSheet(`
@@ -1502,7 +1521,7 @@ function wordSheet(w){
     </div>`);
   const sw = sh.querySelector(".js-sw"); if(sw) sw.onclick = ()=>say(form);
   const add = sh.querySelector(".js-add");
-  if(add) add.onclick = ()=>{ if(addToMyWords(key, en, { lemma: lemma || key, example: sentence, sentenceEn: sentEn })){ add.disabled = true; add.textContent = "In My Words ✓"; SFX.pick(); } };
+  if(add) add.onclick = ()=>{ if(addToMyWords(key, en, Object.assign({ lemma: lemma || key, example: sentence, sentenceEn: sentEn }, CTX.has(key) && sentence ? { ctx:true } : {}))){ add.disabled = true; add.textContent = "In My Words ✓"; SFX.pick(); } };
   const tb = sh.querySelector(".js-tenses"); if(tb) tb.onclick = ()=>tenseSheet(lemma, key.replace(/^c'/,""));
 }
 function tenseSheet(lemma, form){
