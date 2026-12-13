@@ -16113,7 +16113,7 @@ function LHomeHead(){let{state:e,user:i,ready:t}=oe(),p=llPhraseToday(),n=t?llSt
 function LItalian(){let{state:e,ready:a}=oe(),p=llPhraseToday(),[saved,setSaved]=(0,vn.useState)(()=>llPhrasesSaved().includes(p.it));if(!a)return LLh("div",{className:"wrap section muted"},"Loading…");let lvl=Ki(e),cards=Object.values(e.cards||{}),recent=cards.slice(-3).reverse();
  return LLh("div",{className:"wrap it2"},
   LLh("div",{className:"it2-head"},LLh("h1",null,"Italian"),LLh("span",{className:"it2-lvl"},lvl)),
-  LLh("section",{className:"it2-fox","aria-label":"Phrase of the day"},(0,pi.jsx)(LFoxAlive,{size:64}),LLh("div",{className:"it2-card"},LLh("span",{className:"it2-k"},"Phrase of the day"),(0,pi.jsx)(LPhrase,{p,className:"lg"}),LLh("span",{className:"it2-en"},p.en),
+  LLh("section",{className:"it2-fox","aria-label":"Phrase of the day"},(0,pi.jsx)(LFoxAlive,{size:64}),LLh("div",{className:"it2-card"},LLh("span",{className:"it2-k"},"Phrase of the day"),(0,pi.jsx)(LPhrase,{p,className:"lg"}),
    LLh("span",{className:"it2-btns"},LLh("button",{type:"button",className:"it2-pill",onClick:()=>xe(p.it,.85)},LLic("sound",16,2),"Ascolta"),LLh("button",{type:"button",className:"it2-pill"+(saved?" on":""),onClick:()=>{llSavePhrase(p.it);setSaved(!0)}},LLic(saved?"check":"plus",16,2.2),saved?"Saved":"Save")))),
   (0,pi.jsx)(LPractise,{e,mode:"sheet"}),
   (0,pi.jsx)(LPTilesBig,{e}),

@@ -88,3 +88,6 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 
 ## Simpler cookbook (13 Dec 2026)
 - Inside the cookbook only "N di 11 ricette" and the list of recipes. No "Indice / Contents" heading, no help text, no regions, no course/module names, no "Go" buttons.
+
+## Phrase of the day only in Italian (13 Dec 2026)
+- On the Italian page the English translation under the phrase is removed; tap a word to see what it means.
