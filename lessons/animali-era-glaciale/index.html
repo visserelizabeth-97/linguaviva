@@ -1635,7 +1635,7 @@ function course(){
     ${COURSE.lessons.map((l,i)=>`<button class="lrow ${l.ready?"":"locked"}" ${l.ready?'data-open="1"':"disabled"}>
         <div class="n ${i===0&&S.done?"done":""}">${i===0&&S.done?"✓":i+1}</div>
         <div><div class="lt">${esc(l.it)}</div><div class="ls">${esc(l.en)}</div></div>
-        <div class="go2">${l.ready?(S.done?"Rileggi":(S.step>0?"Continua":"Inizia")):"In arrivo"}</div>
+        <div class="go2">${l.ready?(S.done && S.step >= STEPS.length-1?"Ricomincia":(S.step>0?"Continua":"Inizia")):"In arrivo"}</div>
       </button>`).join("")}
     <div class="h3">Your discoveries</div>
     <div class="shelf">
@@ -1645,7 +1645,7 @@ function course(){
     <p style="font-size:14px;color:var(--muted);margin-top:10px">Finisci ogni lezione per trovare una scoperta. <i>Finish each lesson to find a discovery.</i></p>
   </div>`;
   const o = view.querySelector("[data-open]");
-  o.onclick = ()=>{ SFX.next(); if(S.done){ S.step=0; S.guess=null; } lesson(); window.scrollTo(0,0); };
+  o.onclick = ()=>{ SFX.next(); if(S.done && S.step >= STEPS.length-1) restartLesson(); lesson(); window.scrollTo(0,0); };
   window.scrollTo(0,0);
 }
 
@@ -1656,6 +1656,9 @@ function paintSound(){ $("#soundBtn").innerHTML = S.sound?ICON.soundOn:ICON.soun
 $("#soundBtn").onclick = ()=>{ S.sound = !S.sound; save(); paintSound(); if(S.sound){ ac(); SFX.next(); } };
 $("#closeBtn").onclick = ()=>{ if(canSpeak) speechSynthesis.cancel(); if(S.view==="course") location.href = "../../?go=library"; else course(); };
 paintSound();
+/* a finished lesson opens fresh: questions reset, so it can be done again (finds and "done" are kept) */
+function restartLesson(){ S.step = 0; S.guess = null; S.qa = {}; seenStep = -1; save(); }
+if(S.done && S.step >= STEPS.length-1 && S.view!=="course") restartLesson();
 if(S.view==="course") course(); else lesson();
 if(S.step>0) setTimeout(()=>{ const last=document.querySelector(`[data-i="${S.step}"]`); if(last) window.scrollTo(0, last.getBoundingClientRect().top + scrollY - 70); }, 60);
 
