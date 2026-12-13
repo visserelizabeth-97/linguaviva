@@ -1483,7 +1483,7 @@ function course(){
   $(".bar").style.visibility = "hidden";
   $("#top").classList.remove("dark");
   view.innerHTML = `<div class="course">
-    <a class="backlink" href="../../">${ICON.back} Tutti i corsi</a>
+    <a class="backlink" href="../../?go=library">${ICON.back} Tutti i corsi</a>
     <div class="chead">
       <svg viewBox="0 0 240 170" aria-hidden="true"><use href="#mammoth" color="#fff"/></svg>
       <div class="kicker">Natura · 4 lezioni</div>
@@ -1512,7 +1512,7 @@ function course(){
    ============================================================ */
 function paintSound(){ $("#soundBtn").innerHTML = S.sound?ICON.soundOn:ICON.soundOff; $("#soundBtn").setAttribute("aria-pressed", S.sound); }
 $("#soundBtn").onclick = ()=>{ S.sound = !S.sound; save(); paintSound(); if(S.sound){ ac(); SFX.next(); } };
-$("#closeBtn").onclick = ()=>{ if(canSpeak) speechSynthesis.cancel(); if(S.view==="course") location.href = "../../"; else course(); };
+$("#closeBtn").onclick = ()=>{ if(canSpeak) speechSynthesis.cancel(); if(S.view==="course") location.href = "../../?go=library"; else course(); };
 paintSound();
 if(S.view==="course") course(); else lesson();
 if(S.step>0) setTimeout(()=>{ const last=document.querySelector(`[data-i="${S.step}"]`); if(last) window.scrollTo(0, last.getBoundingClientRect().top + scrollY - 70); }, 60);

@@ -31,3 +31,9 @@ So:
 ## New lesson format
 
 From now on new courses use the simpler scroll format in `lessons/animali-era-glaciale/` (see [ice-age-course-design.md](ice-age-course-design.md)): 4–8 minute lessons, 4–5 per course, one interaction per lesson.
+
+## 13 Dec 2026: bottom tabs
+- The app has four tabs at the bottom (phone style, like LinguaJourney): **Home** (empty for now, to be designed), **Library** (the former home page with "What are you curious about?" and the course gallery), **Discoveries**, **Practice** (My Words; grammar practice will join it).
+- The header shows only the logo; the profile button (fox) sits top-right on Home only and opens Account / Sign in.
+- The Pattern page is no longer in the app: /grammar and /notebook open Practice. Its code and grammar data are kept in the bundle for later.
+- Links to the course gallery go to /library#courses. Pages outside the app can open a tab with ?go=… (the Ice Age lesson links back with ../../?go=library).
