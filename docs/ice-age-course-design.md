@@ -17,13 +17,13 @@ Lesson 1 lives in [`lessons/animali-era-glaciale/index.html`](../lessons/animali
 - Thin rounded progress bar at the top, ✕ back to the course page, sound toggle. (Readle's exact bar was not verified; adjust if it differs.)
 - **First 30 seconds:** full-screen scene (night sky, aurora, falling snow, the animal walking in), title and its English translation. No minutes, no subtitle.
 - **Warm-up:** four colourful word cards; the next card to tap wiggles; tapping flips it to the English and plays the Italian.
-- **One "Ascolta" and one "EN" button per page** (a page = what shows before the next Continua). Ascolta reads the whole page; EN shows the translation of every sentence on it.
+- **One listen button (sound icon only, no word "Ascolta") and one "EN" button per page** (a page = what shows before the next Continua). Ascolta reads the whole page; EN shows the translation of every sentence on it.
 - Tap any word: a bottom sheet with its meaning and pronunciation, **All tenses** for verbs (Presente, Passato prossimo, Imperfetto, Futuro, Condizionale, Congiuntivo, with the form from the text highlighted) and **+ Add to My Words**, which saves the word into the main app's My Words.
 - A real photo with three pulsing dots (staggered); each tap pins a label next to its dot in Italian and English (lesson 1: le zanne, la proboscide, il pelo lungo). Photo credit: name only, linked to its source page.
 - An animated map where it helps (lesson 1: a photo of real mammoth tusks on "Le zanne"; a normal flat world map with the woolly mammoth's approximate range from Spain to Alaska and the ice sheets; later a close-up map of Wrangel Island next to a simple three-point timeline: the pyramids, the last mammoth, today; the mammoth sits close to the pyramids, today far away).
 - The fox (no name label) appears once during the lesson with a short, tappable Italian fact (lesson 1: "Lo sai? Il mammut cambiava i denti sei volte nella vita!").
 - One **Grammar Spotlight** per lesson. Lesson 1 uses *era · aveva*, which every lesson in this course reuses.
-- Photo tiles (lesson 1: "Scopri come il mammut sopravviveva al freddo!"): four Wikimedia Commons photos; tapping one reveals a short Italian title and sentence (what it is and how it helped the mammoth), read aloud; the words open the word sheet; the page EN button shows the English. The next tile to tap wiggles.
+- The photo tiles page ("Il cappotto del mammut", four tap-to-reveal photos) was removed on 13 Dec 2026. Its photos stay in `PHOTOS` for later use.
 - Some photos are shown without a credit line at the user's request; their credits are stored in `PHOTOS` in the lesson (and as `data-credit` on the image):
   - Tusks: "Mammoth tusks - Rybinsk museum-reserve" by Лапоть, CC0 (cropped).
   - Fur: "Mammuthus primigenius mammoth hair … (15460859952)" by James St. John, CC BY 2.0.
@@ -36,7 +36,7 @@ Lesson 1 lives in [`lessons/animali-era-glaciale/index.html`](../lessons/animali
 - No lesson lengths in minutes anywhere.
 - The app's "My Atlas" is now called **Discoveries** (Italian: "Le mie scoperte").
 - Accomplishment sounds from Web Audio (warm-up card, pick, reveal, find, lesson done) plus confetti. Everything respects reduced motion.
-- Progress is stored in `localStorage` under `lingualecta:iceage:v3` (older v2/v1 progress is carried over).
+- Progress is stored in `localStorage` under `lingualecta:iceage:v4` (v4 came with the question steps; older v3/v2/v1 progress keeps done, finds and sound). Answers are stored in `S.qa` by step number. The app reads v4 (then v3) for the Home card.
 
 ## Lesson 1 facts (checked)
 
@@ -49,3 +49,36 @@ The Italian should be checked by a native speaker before wider release. Photos c
 ## 13 Dec 2026: the tusk stays on the chest
 - Opening the chest raises a big, curved ivory tusk (tapered, growth rings, highlight, glow) out of the chest; it floats gently and stays there.
 - "+ Add to Discoveries" saves it (confetti, sparkles, "✓ In your Discoveries"), then the next-lesson card appears. No Discoveries badge and no flying tusk any more.
+
+
+## 13 Dec 2026: questions in every lesson
+Formats come from the board "Question formats for LinguaLecta lessons" (https://claude.ai/artifact/EXrptsmoTGMR1BY1TCENua), which also holds the rules.
+
+Rules:
+- After the warm-up (not counted), every lesson has exactly 4 questions, each between story pages.
+- With a Grammar Spotlight: 1 grammar question directly under it (from the Grammar row) + 3 mix questions. Without one: 4 mix questions.
+- Mix questions come from the "mix pool" rows. Every format has weight 1, except 3 Completa la frase and 4 Abbina le coppie, which have 1.5. A lesson's mix questions come from at least 2 rows, with at most 1 listening/speaking question and no format twice.
+- Across a course: chance = weight ÷ (1 + times used in the course). Any format at most 2× per course (3 and 4: 3×). A format is not used in the same place in two lessons in a row. Unused formats get priority in the next course.
+
+The lesson engine has a `quiz` step type (`{ type:"quiz", q:… }`); Continua stays hidden until the question is answered:
+- `completa`: sentence with a blank + 3 options (format 3).
+- `grammar`: rows with a blank and two choices, e.g. era / aveva (format F).
+- `numero`: guess a number; the answer is a new fact (format A).
+- `ascolta`: big play and "piano" buttons, sentence with a blank, 3 options, "I can't listen right now" skips and shows the answer (format 6).
+
+Lesson 1 (Il mammut lanoso):
+1. After "Un gigante": 3 · Completa: "Il mammut era grande come ___." (un gatto · un elefante · un cavallo)
+2. After the Grammar Spotlight: F · Era o aveva?: "Il mammut ___ alto tre metri." / "Il mammut ___ due zanne lunghe."
+3. After "Le zanne": A · Indovina il numero: "Quanta erba mangiava in un giorno?" 2 / 20 / 180 chili → about 180 kg a day (new fact).
+4. After Lyuba: 6 · Ascolta e scegli: "Lyuba aveva solo ___." (un mare · un paese · un mese)
+
+Plan for lessons 2–4 (follows the rules; * = grammar question after the Spotlight):
+- L2 La tigre dai denti a sciabola: 4 Abbina · 1 Scegli la risposta · K Il, la o le?* · I Quale foto
+- L3 L'orso delle caverne: 2 Vero o falso · C Chi sono? · N Metti in ordine* · 3 Completa
+- L4 Il cervo gigante: 7 Tocca la parola · D Fai una stima · O La volpe chiede* · 4 Abbina
+- Not used in this course, so first in line for the next one: 9, B, E, G, H, J.
+
+The Grammar Spotlight example changed from "Il mammut aveva le orecchie piccole." to "Il mammut aveva il pelo lungo.", because the ears came from the removed page.
+
+## 13 Dec 2026: the Home card
+For now the Home "Continue!" / "For you!" card always opens this course (`llContinue` in index.html), not older courses such as "The Ice Age" (`era-glaciale`). Later it will depend on what the learner uses.
