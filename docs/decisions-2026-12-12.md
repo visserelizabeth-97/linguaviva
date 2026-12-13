@@ -57,3 +57,11 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - Never learned anything yet: the Ice Age course.
 - Otherwise: a course not started yet, similar to the course finished most recently: same topic first (most shared title words wins, new-format courses slightly preferred), then a related topic (e.g. History → Places, Culture, Geopolitics, Philosophy, Myths), then Trending.
 - The For you course is left out of the Trending rail.
+
+## 13 Dec 2026: Home F, Italian page, Discoveries G, clean type
+- Clean type: Home, Library, Discoveries and Italian use Inter for titles and labels; only the logo keeps the serif.
+- Home (option F): header = fox + phrase of the day in a bubble (every word tappable: tooltip with meaning, spoken aloud) on the left; streak pill (flame + number) and profile on the right. No greeting, no streak card. "Continue" / "For you" as a plain heading over the cover card, then Trending, then "Practise Italian": Review (mixed session) + Words / Grammar / Phrases tiles.
+- Italian tab (/words): title + level pill; fox with phrase of the day (Ascolta, Save); Practise button opens a sheet: Everything, Words, Grammar, Phrases, Your mistakes (each with a count); counters for Words / Grammar / Phrases; three most recently saved words. Basic A1/A2 word lists are no longer shown; they come up inside practice.
+- Subpages: /mywords (saved words, old My Words page without the basic lists), /grammar (the old Pattern page, renamed Grammar), /phrases (saved phrases + everyday phrases, practise button).
+- Practice engine (hand-written): words = spaced word quiz (Bv); grammar = K_ items for patterns met (or the next pattern); phrases = fill-the-gap from 24 everyday phrases (localStorage `lingualecta:phrases` for saved ones); mistakes = grammar items from saved mistakes; Everything interleaves them (max 12).
+- Discoveries (option G): Collections rail (Cookbook with real 0/11 progress and opens the cookbook; Atlas, Bestiary, Planetarium, Laboratorium, Wardrobe show an empty sheet until courses fill them), Fox Looks rail (Adventurer open; Explorer after the first finished lesson; Scholar at 10 saved words; the rest locked), Objects = pinned cards on a cork board (the tusk drawn as an illustration) with "?" placeholders; tapping an object shows it large, the fact, and "Trovata in" with the lesson.
