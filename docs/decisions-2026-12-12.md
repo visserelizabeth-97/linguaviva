@@ -99,3 +99,4 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 
 ## Ice Age lesson (13 Dec 2026)
 - The course page heading "Le tue Scoperte" is now "Your discoveries".
+- The Discoveries tab icon is a diamond (was a star). Alternatives on the canvas: treasure chest, compass.
