@@ -272,21 +272,13 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .chest.open .lid{transform:translate(-22px,-30px) rotate(-22deg)}
 .chest.open .rays{opacity:.55;animation:spin 9s linear infinite}
 .chest.open .innerglow,.chest.open .halo,.chest.open .burst{opacity:1}
-.chest.open .loot{opacity:1;transform:translateY(-46px) scale(1.08)}
-.chest .loot{filter:drop-shadow(0 0 6px #fff3c4) drop-shadow(0 0 14px rgba(255,214,110,.8))}
+.chest.open .loot{opacity:1;transform:translateY(-22px)}
+.chest .loot{filter:drop-shadow(0 0 5px #fff6d6) drop-shadow(0 0 16px rgba(255,214,110,.75)) drop-shadow(0 6px 6px rgba(90,50,10,.25))}
 .chest.open.pulse{animation:cpulse 1.8s ease-in-out 1.4s infinite}
 @keyframes cpulse{50%{transform:scale(1.035)}}
-.chest.collected .loot{transition:transform .7s cubic-bezier(.5,-.3,.7,.4),opacity .5s ease .25s;transform:translateY(-150px) scale(.4);opacity:0}
-.chest.collected .rays{opacity:.25}
-.chest.collected .loot{transition:opacity .15s;transform:translateY(-46px) scale(1.08);opacity:0}
-.discbadge{position:fixed;top:66px;right:14px;z-index:70;display:flex;align-items:center;gap:8px;padding:6px 10px 6px 6px;border-radius:999px;background:#12263a;color:#fff;font-weight:600;font-size:14px;box-shadow:0 8px 22px rgba(0,0,0,.28);opacity:0;transform:translateY(-14px) scale(.85);transition:opacity .3s ease,transform .35s cubic-bezier(.2,1.4,.4,1)}
-.discbadge.show{opacity:1;transform:none}
-.discbadge .dbi{width:32px;height:32px;border-radius:50%;background:#f7d98a;display:grid;place-items:center}
-.discbadge .cnt{min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:#c4612f;font-size:12px;display:grid;place-items:center}
-.discbadge.bump .dbi{animation:dbump .55s cubic-bezier(.2,1.6,.4,1)}
-@keyframes dbump{40%{transform:scale(1.35) rotate(-12deg)}}
-.flytusk{position:fixed;z-index:75;width:120px;height:72px;pointer-events:none;filter:drop-shadow(0 0 8px #fff3c4) drop-shadow(0 0 16px rgba(255,214,110,.85))}
-.flytusk svg{width:100%;height:100%}
+.chest.open .loot{animation:tfloat 3.2s ease-in-out 1.3s infinite alternate}
+@keyframes tfloat{from{transform:translateY(-22px)}to{transform:translateY(-29px)}}
+.chestwrap{padding-top:34px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .chest .twk{animation:twinkle 1.6s ease-in-out infinite alternate}
 .chest.shake{animation:cshake .35s ease-in-out}
@@ -1097,6 +1089,23 @@ function chestSVG(theme){
     const yl = 64 + (134-64)*t, xl = 60 + (80-60)*Math.pow(t,0.55);
     return `<path d="M${xl.toFixed(1)} ${yl.toFixed(1)} L${(xl+148).toFixed(1)} ${(yl-8).toFixed(1)}" stroke="#5a2f16" stroke-width="1.4" opacity=".4"/>`;
   }).join("");
+  // the tusk: a tapered, curving ivory horn built along a curve, root inside the chest
+  const B = (t,a,b,c,d)=>{const u=1-t;return u*u*u*a+3*u*u*t*b+3*u*t*t*c+t*t*t*d;};
+  const P0=[102,152],P1=[14,34],P2=[168,-52],P3=[240,26];
+  const pt = t=>[B(t,P0[0],P1[0],P2[0],P3[0]),B(t,P0[1],P1[1],P2[1],P3[1])];
+  const nrm = t=>{const a=pt(Math.max(0,t-.002)),b=pt(Math.min(1,t+.002));const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;return[-dy/l,dx/l];};
+  const wd = t=>2.4+36*Math.pow(1-t,.8);
+  const N=60, side=(k)=>Array.from({length:N+1},(_,i)=>{const t=i/N,c=pt(t),n=nrm(t),w=wd(t)/2*k;return[c[0]+n[0]*w,c[1]+n[1]*w];});
+  const L=side(1),R=side(-1).reverse(), f=a=>a.map(p=>p[0].toFixed(1)+" "+p[1].toFixed(1));
+  const tip=pt(1),tn=nrm(1),tg=[tn[1],-tn[0]];
+  const tuskD = "M"+f(L).join(" L")+` Q${(tip[0]-tg[0]*-3.5).toFixed(1)} ${(tip[1]-tg[1]*-3.5).toFixed(1)} `+f(R)[0]+" L"+f(R).slice(1).join(" L")+"Z";
+  const rings = [.12,.2,.28,.37,.46,.55,.64,.73,.81].map(t=>{const c=pt(t),n=nrm(t),w=wd(t)/2*.92,a=pt(t+.012);return `<path d="M${(c[0]+n[0]*w).toFixed(1)} ${(c[1]+n[1]*w).toFixed(1)} Q${(a[0]).toFixed(1)} ${(a[1]).toFixed(1)} ${(c[0]-n[0]*w).toFixed(1)} ${(c[1]-n[1]*w).toFixed(1)}"/>`;}).join("");
+  const hl = Array.from({length:31},(_,i)=>{const t=.06+i*.026,c=pt(t),n=nrm(t),w=wd(t)/2*.5;return (c[0]+n[0]*w).toFixed(1)+" "+(c[1]+n[1]*w).toFixed(1);});
+  const shade = Array.from({length:31},(_,i)=>{const t=.04+i*.028,c=pt(t),n=nrm(t),w=wd(t)/2*.62;return (c[0]-n[0]*w).toFixed(1)+" "+(c[1]-n[1]*w).toFixed(1);});
+  const tusk = `<path d="${tuskD}" fill="url(#cw-ivory)" stroke="#8f6c38" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M${shade.join(" L")}" stroke="#c9ad78" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45"/>
+    <g stroke="#a98652" stroke-width="1.1" fill="none" opacity=".42">${rings}</g>
+    <path d="M${hl.join(" L")}" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/>`;
   const rivet = (x,y)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#fff1c2"/><circle cx="${x}" cy="${y}" r="2.6" fill="url(#cw-gold)" stroke="#a8742a" stroke-width=".8"/>`;
   return `<svg viewBox="0 0 260 240" aria-hidden="true">
   <defs>
@@ -1105,6 +1114,8 @@ function chestSVG(theme){
     <linearGradient id="cw-lid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8703f"/><stop offset="1" stop-color="#8a4b2a"/></linearGradient>
     <linearGradient id="cw-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd877"/><stop offset=".55" stop-color="#eab24a"/><stop offset="1" stop-color="#c98a2c"/></linearGradient>
     <radialGradient id="cw-glow" cx="50%" cy="60%" r="60%"><stop offset="0" stop-color="#fffbe6"/><stop offset=".45" stop-color="#ffd877"/><stop offset="1" stop-color="#f5a742" stop-opacity="0"/></radialGradient>
+    <linearGradient id="cw-ivory" gradientUnits="userSpaceOnUse" x1="102" y1="152" x2="240" y2="26"><stop offset="0" stop-color="#d8bd8a"/><stop offset=".16" stop-color="#ecdab4"/><stop offset=".45" stop-color="#f8eed6"/><stop offset=".8" stop-color="#fffaf0"/><stop offset="1" stop-color="#f3e3c2"/></linearGradient>
+    <clipPath id="cw-out"><path d="M-80 -160 L340 -160 L340 123 L227 123 L78 131 L33 119 L-80 119Z"/></clipPath>
     <linearGradient id="cw-ice" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe8f5"/></linearGradient>
   </defs>
   ${ice?`<ellipse cx="132" cy="210" rx="116" ry="16" fill="#e4f1f8"/><ellipse cx="128" cy="206" rx="96" ry="10" fill="#fff"/>`
@@ -1146,7 +1157,7 @@ function chestSVG(theme){
       <g fill="#cfe8f5"><path d="M92 136 l4 16 l4 -16z"/><path d="M118 134 l3 11 l3 -11z"/><path d="M174 131 l4 15 l4 -15z"/><path d="M200 130 l3 10 l3 -10z"/><path d="M66 130 l3 12 l3 -12z"/></g>`:""}
   </g>
   <!-- loot rises out of the chest -->
-  <g class="loot"><path d="M110 116 C 108 84, 136 66, 164 76" stroke="#c9b48a" stroke-width="14" fill="none" stroke-linecap="round"/><path d="M110 116 C 108 84, 136 66, 164 76" stroke="#f7efdd" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M114 108 C 114 88, 134 74, 156 78" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/></g>
+  <g clip-path="url(#cw-out)"><g class="loot">${tusk}</g></g>
   <!-- sparkles -->
   <g class="twk" fill="#f3c55a"><path d="M24 48 l3.5 9 l9 3.5 l-9 3.5 l-3.5 9 l-3.5 -9 l-9 -3.5 l9 -3.5z"/><path d="M236 40 l2.5 6.5 l6.5 2.5 l-6.5 2.5 l-2.5 6.5 l-2.5 -6.5 l-6.5 -2.5 l6.5 -2.5z"/><path d="M46 20 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z"/></g>
 </svg>`;
@@ -1297,52 +1308,20 @@ function wire(root){
     const f = b.parentNode.querySelector(".foximg"); f.classList.remove("talk"); void f.offsetWidth; f.classList.add("talk");
   });
   const ch = root.querySelector("#chest");
-  // second step: "+ Add to Discoveries" sends the tusk flying into Discoveries, then on to the next lesson
+  // second step: "+ Add to Discoveries" saves it; the tusk stays on the chest, then on to the next lesson
   const collect = ()=>{
     const ad = $("#addDisc");
     if(!ad || ad.dataset.done) return;
     ad.dataset.done = "1"; ad.disabled = true;
     if(!S.found.includes("zanna")){ S.found.push("zanna"); save(); }
     addToAppDiscoveries();
-    const count = ((appData().atlas)||[]).length || 1;
-    // the Discoveries badge
-    let badge = $("#discBadge");
-    if(!badge){
-      badge = document.createElement("div"); badge.id = "discBadge"; badge.className = "discbadge"; badge.setAttribute("aria-live","polite");
-      badge.innerHTML = `<span class="dbi"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2l2.6 6.4L21 9l-5 4.3L17.6 20 12 16.4 6.4 20 8 13.3 3 9l6.4-.6z" fill="#12263a"/></svg></span>Discoveries <span class="cnt">${Math.max(0,count-1)}</span>`;
-      document.body.appendChild(badge);
-    }
-    requestAnimationFrame(()=>badge.classList.add("show"));
-    const land = ()=>{
-      badge.querySelector(".cnt").textContent = count;
-      badge.classList.remove("bump"); void badge.offsetWidth; badge.classList.add("bump");
-      ad.textContent = "✓ In your Discoveries";
-      SFX.done(); confetti(); say("Aggiunta alle tue scoperte!");
-      setTimeout(()=>{
-        badge.classList.remove("show");
-        const after = $("#after"); after.hidden = false;
-        const y = after.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6;
-        scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-      }, 1400);
-    };
-    const loot = ch.querySelector(".loot");
-    if(matchMedia("(prefers-reduced-motion: reduce)").matches || !loot || !badge.animate){ ch.classList.add("collected"); setTimeout(land, 350); return; }
+    ad.textContent = "✓ In your Discoveries";
+    SFX.done(); confetti(); sparkle(ch); say("Aggiunta alle tue scoperte!");
     setTimeout(()=>{
-      const a = loot.getBoundingClientRect(), b = badge.querySelector(".dbi").getBoundingClientRect();
-      const fly = document.createElement("div"); fly.className = "flytusk";
-      fly.innerHTML = `<svg viewBox="0 0 200 120" aria-hidden="true"><use href="#tusk"/></svg>`;
-      const w = 120, h = 72, x0 = a.left + a.width/2 - w/2, y0 = a.top + a.height/2 - h/2;
-      fly.style.left = x0 + "px"; fly.style.top = y0 + "px";
-      document.body.appendChild(fly);
-      ch.classList.add("collected"); SFX.reveal();
-      const dx = b.left + b.width/2 - (x0 + w/2), dy = b.top + b.height/2 - (y0 + h/2);
-      const anim = fly.animate([
-        { transform:"translate(0,0) scale(1) rotate(0deg)", opacity:1 },
-        { transform:`translate(${dx*0.45}px, ${dy*0.45 - 90}px) scale(.85) rotate(-25deg)`, opacity:1, offset:.45 },
-        { transform:`translate(${dx}px, ${dy}px) scale(.18) rotate(-60deg)`, opacity:.85 }
-      ], { duration:950, easing:"cubic-bezier(.45,0,.35,1)", fill:"forwards" });
-      anim.onfinish = ()=>{ fly.remove(); land(); };
-    }, 380);
+      const after = $("#after"); after.hidden = false;
+      const y = after.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6;
+      scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    }, 1400);
   };
   if(ch) ch.onclick = ()=>{
     if(ch.classList.contains("open")) return;
