@@ -1,7 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* ===== LinguaLecta practice with the new formats (14 Dec 2026): same look as the lesson questions ===== */
 .pq{font-family:Inter,system-ui,sans-serif;color:#1f1a15;padding:4px 2px 8px;display:flex;flex-direction:column;min-height:60vh}
-.pq-top{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7a6d60}
+.pq-top{display:flex;align-items:center;gap:8px;padding-right:40px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7a6d60}
 .pq-top .pq-k{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pq-bar{height:8px;border-radius:8px;background:#e2d7c4;overflow:hidden;margin:8px 0 12px}.pq-bar i{display:block;height:100%;background:#c4612f;border-radius:8px;transition:width .4s}
 .pq-tools{display:flex;gap:8px;margin-bottom:6px}
@@ -43,7 +43,7 @@
 .pq-cb{max-width:82%;text-align:left;padding:10px 14px;font-size:17px;line-height:1.4;color:#1f1a15}
 .pq-cb.fox{background:#fffcf6;border:1.5px solid #e2d7c4;border-radius:18px 18px 18px 6px}.pq-cb.me{background:#f1e8d8;border:1.5px solid #e6d9c2;border-radius:18px 18px 6px 18px}
 .pq-cen{display:block;margin-top:4px;font-size:14px;color:#7a6d60}
-.pq-copts{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:4px}
+.pq-copts{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:8px;padding-top:12px;border-top:1.5px dashed #e2d7c4}.pq-copts:before{content:"Rispondi";align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7a6d60}
 .pq-copt{max-width:88%;text-align:left;padding:11px 15px;border-radius:18px 18px 6px 18px;border:1.5px solid #e2d7c4;background:#fffcf6;font-size:17px;color:#1f1a15}
 .pq-copt.no{background:#fbe9df;border-color:#9a3412;color:#9a3412}.pq-copt.no .pq-cen{color:#9a3412}
 .pq-cta{margin-top:auto;height:56px;border:0;border-radius:18px;background:#ad4c20;color:#fff;font-weight:600;font-size:17px;width:100%;margin-top:18px}
@@ -16155,7 +16155,7 @@ function PQChoice({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null),lis=it.fmt
   (en||x)&&it.en&&LLh("p",{className:"pq-en2"},it.en),
   LLh("div",{className:"pq-opts"+(it.fmt==="scegli"?" col":"")},it.options.map((o,k)=>LLh("button",{key:o+k,type:"button",className:"pq-opt "+st(o),disabled:!!x,onClick:()=>pick(o)},it.fmt==="scegli"&&LLh("span",{className:"pq-mk"},x&&st(o)==="right"?"✓":x&&st(o)==="wrong"?"✕":"ABC"[k]),o))),
   lis&&!x&&LLh("button",{type:"button",className:"pq-skip",onClick:()=>{done(!1,null,!0);pqSay(it.line)}},"I can't listen right now"),
-  (0,pi.jsx)(PQFb,{x,it,line:x&&!x.ok&&!full?it.answer:null}))}
+  (0,pi.jsx)(PQFb,{x,it}))}
 /* 4: Abbina le coppie */
 function PQMatch({it,x,done}){let[sel,setSel]=(0,vn.useState)(null),[ok,setOk]=(0,vn.useState)([]),[bad,setBad]=(0,vn.useState)(null),[miss,setMiss]=(0,vn.useState)({});
  let tap=(side,k)=>{if(x||ok.includes(k))return;setBad(null);if(!sel||sel.side===side){setSel({side,k});side==="it"&&pqSay(it.pairs[k][0]);return}
