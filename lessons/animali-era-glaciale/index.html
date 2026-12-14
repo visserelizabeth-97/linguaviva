@@ -1624,7 +1624,7 @@ function quizHTML(st, i){
         <div class="qask"><span class="qm" aria-hidden="true">?</span><div><span data-say="${esc(st.ask)}">${words(st.ask)}</span><p class="en">${esc(st.askEn)}</p></div></div>
         <div class="choices">${st.opts.map((o,k)=>`<button class="qopt num ${optCls(k,st.ok,a)}" data-q="${i}" data-o="${k}" ${dis}><b>${esc(o)}</b><span>${esc(st.unit)}</span></button>`).join("")}</div>
       </div>
-      ${done ? `<span class="qtag ${right?"good":"bad"}">${esc(right?st.good:st.bad)}</span>${para(st.fact, st.factEn)}` : ""}`;
+      ${done ? `${right?`<span class="qtag good">${esc(st.good)}</span>`:`<div style="height:10px"></div>`}${para(st.fact, st.factEn)}` : ""}`;
   }
   if(st.q==="grammar"){
     const arr = Array.isArray(a) ? a : [];

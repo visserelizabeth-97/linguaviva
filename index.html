@@ -16228,7 +16228,7 @@ function LFoxLook({look,expression,size,hat}){let L=LLLOOK[look],head=Pe({size:7
 
 /* ===== LinguaLecta: phrase of the day, tap to translate (13 Dec 2026) ===== */
 function LPhraseDay({p}){let[open,setOpen]=(0,vn.useState)(!1),[play,setPlay]=(0,vn.useState)(!1),[saved,setSaved]=(0,vn.useState)(()=>llPhrasesSaved().includes(p.it)),tm=(0,vn.useRef)(0);(0,vn.useEffect)(()=>()=>clearTimeout(tm.current),[]);
- let tap=()=>{setOpen(!0);setPlay(!0);xe(p.it,.85);clearTimeout(tm.current);tm.current=setTimeout(()=>setPlay(!1),900+p.it.length*75)};
+ let tap=()=>{if(open){setOpen(!1);setPlay(!1);clearTimeout(tm.current);return}setOpen(!0);setPlay(!0);xe(p.it,.85);clearTimeout(tm.current);tm.current=setTimeout(()=>setPlay(!1),900+p.it.length*75)};
  return LLh("div",{className:"it2-card pd"+(open?" open":"")},LLh("i",{className:"pd-tail","aria-hidden":"true"}),
   LLh("span",{className:"pd-top"},LLh("span",{className:"it2-k"},"Phrase of the day"),play&&LLh("span",{className:"pd-wave","aria-hidden":"true"},LLh("i",null),LLh("i",null),LLh("i",null),LLh("i",null),LLh("i",null))),
   LLh("button",{type:"button",className:"pd-ph",lang:"it",onClick:tap,"aria-expanded":open},open?p.w.map(([t,g],i)=>LLh("span",{key:i,className:"pd-w"},LLh("b",null,t),LLh("span",{lang:"en"},g))):p.it),
