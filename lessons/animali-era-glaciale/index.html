@@ -173,7 +173,17 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .vrow span:first-child{width:72px;color:var(--muted);font-size:14px;padding-top:2px}
 .vrow .vf{font-family:var(--serif);font-weight:600}
 .vrow.hit{background:#fff3c9;border-radius:8px}
-.tense-en{font-size:13px;color:var(--muted);margin:0 0 8px}
+.tense-en{font-size:14px;color:var(--muted);margin:0 0 10px}
+.sheet .sw b.vlemma{font-family:var(--sans);font-weight:700;letter-spacing:-.02em;font-size:28px}
+.tseg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:#f1ead9;border-radius:14px;padding:4px;margin:16px 0 8px}
+.tseg button{border:0;background:none;border-radius:11px;padding:10px 4px;font-size:14px;font-weight:600;color:var(--muted)}
+.tseg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(60,40,20,.16)}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.vcell{display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:10px 12px;border:0;border-radius:14px;background:var(--paper);text-align:left}
+.vcell small{font-size:12px;color:var(--muted)}
+.vcell b{font-size:17px;font-weight:600;line-height:1.3}
+.vcell.hit{background:#fbeee6;box-shadow:inset 0 0 0 1.5px var(--accent)}
+.vcell.hit b{color:var(--accent)}
 /* teaser with picture */
 .teaser img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;margin:12px 0 10px}
 .teaser h3{font-family:var(--serif);font-size:26px;font-weight:600;margin:6px 0 2px;line-height:1.15}
@@ -831,10 +841,6 @@ const LEMMA = { "camminava":"camminare","cercava":"cercare","scopri":"scoprire",
   "trovava":"trovare","trova":"trovare","mangiava":"mangiare","si chiama":"chiamarsi","chiama":"chiamarsi","vivevano":"vivere","viveva":"vivere",
   "è morto":"morire","morto":"morire","morti":"morire",
   "lo sai":"sapere","sai":"sapere","cambiava":"cambiare","ho trovato":"trovare","trovato":"trovare","poteva":"potere","essere":"essere" };
-const TENSES = [
-  ["Presente","present"],["Passato prossimo","present perfect: has done, did"],["Imperfetto","imperfect: was doing, used to"],
-  ["Futuro","future: will"],["Condizionale","conditional: would"],["Congiuntivo","subjunctive (after che…)"]
-];
 const PERS = ["io","tu","lui, lei","noi","voi","loro"];
 const L = s => s.split(",").map(x=>x.trim());
 function are(st){ return [L(`${st}o,${st}i,${st}a,${st}iamo,${st}ate,${st}ano`), L(`ho ${st}ato,hai ${st}ato,ha ${st}ato,abbiamo ${st}ato,avete ${st}ato,hanno ${st}ato`),
@@ -2250,7 +2256,7 @@ function wordSheet(w){
     <div class="sen">${esc(en)}</div>
     ${verb?`<div class="slem">Verbo: <b>${esc(lemma)}</b> · ${esc(verb.en)}</div>`:""}
     <div class="sbtns">
-      ${verb?`<button class="sbtn js-tenses">All tenses</button>`:""}
+      ${verb?`<button class="sbtn js-tenses">Verb forms</button>`:""}
       ${canAdd?`<button class="sbtn primary js-add" ${saved?"disabled":""}>${saved?"In My Words ✓":"+ Add to My Words"}</button>`:""}
     </div>`);
   const sw = sh.querySelector(".js-sw"); if(sw) sw.onclick = ()=>say(form);
@@ -2258,22 +2264,27 @@ function wordSheet(w){
   if(add) add.onclick = ()=>{ if(addToMyWords(key, en, Object.assign({ lemma: lemma || key, example: sentence, sentenceEn: sentEn }, CTX.has(key) && sentence ? { ctx:true } : {}))){ add.disabled = true; add.textContent = "In My Words ✓"; SFX.pick(); } };
   const tb = sh.querySelector(".js-tenses"); if(tb) tb.onclick = ()=>tenseSheet(lemma, key.replace(/^c'/,""));
 }
+/* verb forms: only the three tenses an A2 learner needs (14 Dec 2026) */
+const TENSE3 = [ { k:0, it:"Presente", en:"now" }, { k:1, it:"Passato", en:"what happened" }, { k:2, it:"Imperfetto", en:"how it was, what used to happen" } ];
 function tenseSheet(lemma, form){
   const v = VERBS[lemma];
   const has = f => (" " + f.replace(/\//g," ") + " ").includes(" " + form + " ");
-  let k = Math.max(0, v.t.findIndex(rows=>rows.some(has)));
+  let k = Math.max(0, TENSE3.findIndex(t=>v.t[t.k].some(has)));
   const sh = openSheet(`
-    <div class="sw"><b>${esc(lemma)}</b>${canSpeak?`<button class="round js-sw" aria-label="Ascolta">${ICON.speak}</button>`:""}</div>
-    <div class="slem">${esc(v.en)} · All tenses</div>
-    <div class="tchips">${TENSES.map((t,i)=>`<button class="tchip" data-k="${i}">${t[0]}</button>`).join("")}</div>
+    <div class="sw"><b class="vlemma">${esc(lemma)}</b>${canSpeak?`<button class="round js-sw" aria-label="Ascolta">${ICON.speak}</button>`:""}</div>
+    <div class="slem">${esc(v.en)}</div>
+    <div class="tseg" role="tablist">${TENSE3.map((t,i)=>`<button role="tab" data-k="${i}">${t.it}</button>`).join("")}</div>
     <p class="tense-en"></p>
-    <div class="vrows"></div>`);
+    <div class="vgrid"></div>`);
+  const order = [0,3,1,4,2,5];
   const draw = ()=>{
-    sh.querySelectorAll(".tchip").forEach(c=>c.classList.toggle("on", +c.dataset.k===k));
-    sh.querySelector(".tense-en").textContent = TENSES[k][1];
-    sh.querySelector(".vrows").innerHTML = v.t[k].map((f,i)=>`<div class="vrow ${has(f)?"hit":""}"><span>${PERS[i]}</span><span class="vf">${esc(f)}</span></div>`).join("");
+    const t = TENSE3[k];
+    sh.querySelectorAll(".tseg button").forEach(c=>{ const on = +c.dataset.k===k; c.classList.toggle("on", on); c.setAttribute("aria-selected", on); });
+    sh.querySelector(".tense-en").textContent = t.en.charAt(0).toUpperCase() + t.en.slice(1);
+    sh.querySelector(".vgrid").innerHTML = order.map(i=>{ const f = v.t[t.k][i]; return `<button class="vcell ${has(f)?"hit":""}" data-say="${esc(f)}"><small>${PERS[i]}</small><b>${esc(f)}</b></button>`; }).join("");
+    sh.querySelectorAll(".vcell").forEach(c=>c.onclick=()=>say(c.dataset.say));
   };
-  sh.querySelectorAll(".tchip").forEach(c=>c.onclick=()=>{ k = +c.dataset.k; draw(); SFX.tap(); });
+  sh.querySelectorAll(".tseg button").forEach(c=>c.onclick=()=>{ k = +c.dataset.k; draw(); SFX.tap(); });
   sh.querySelector(".js-sw") && (sh.querySelector(".js-sw").onclick = ()=>say(lemma));
   draw();
 }
