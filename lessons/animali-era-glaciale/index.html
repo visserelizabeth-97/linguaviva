@@ -508,7 +508,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .foxrow.rid{margin:14px 0 4px}
 .bubble.plain{cursor:default;font-weight:600}
 .clues{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px}
-.clue{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:18px;line-height:1.4;animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+.clue{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:18px;line-height:1.4}
 .clue .cn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:1px}
 .clue .en{margin:3px 0 0}
 .qopt.out{opacity:.35;text-decoration:line-through}
@@ -531,7 +531,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .tw.no{background:#fbe9df;color:#9a3412;text-decoration:line-through}
 /* D · Fai una stima */
 .stima{margin:12px 0 4px;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
-.sgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.sgrid{display:grid;grid-template-columns:repeat(10,16px);justify-content:center;gap:8px 10px}
 .sgrid i{aspect-ratio:1;border-radius:50%;background:#efe7da;transition:background .2s,transform .2s}
 .sgrid i.on{background:#7d6b5c;transform:scale(1.06)}
 .slegend{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin:8px 0 0}
@@ -547,7 +547,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .chat{display:flex;flex-direction:column;gap:10px;margin:6px 0 12px}
 .cfox{display:flex;align-items:flex-end;gap:8px}
 .cfox .foximg{width:44px;height:44px}
-.cb{display:block;max-width:82%;text-align:left;padding:10px 14px;font-size:17px;line-height:1.4;animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+.cb{display:block;max-width:82%;text-align:left;padding:10px 14px;font-size:17px;line-height:1.4}
 .cb.fox{background:#fffcf6;border:1.5px solid #e2d7c4;border-radius:18px 18px 18px 6px}
 .cb.me{align-self:flex-end;background:#f1e8d8;border:1.5px solid #e6d9c2;border-radius:18px 18px 6px 18px}
 .cb .en{margin:4px 0 0;font-size:14px}
@@ -578,6 +578,9 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .cdone .go.small{display:block;width:100%;margin:12px 0 0}
 .backlink2{display:inline-block;margin-top:16px;color:#fff;opacity:.75;font-size:15px;font-weight:600;text-decoration:none}
 .lrow.here{border-color:var(--accent)}
+.qbody .foxrow{animation:none}
+/* question titles in the clean type of the board (Inter, bold) */
+.qtitle{font-family:var(--sans);font-weight:700;letter-spacing:-.02em;font-size:24px}
 
 </style>
 </head>
@@ -973,8 +976,8 @@ bradipo: {
     { it:"gli artigli", en:"the claws", c:["#c9a46a","#9a7740","#7a5c30"] }
   ],
   spots: [
-    { x:39, y:19, side:"r", it:"la bocca", en:"the mouth" },
-    { x:66, y:34, side:"t", it:"il pelo", en:"the fur" },
+    { x:39, y:19, side:"l", it:"la bocca", en:"the mouth" },
+    { x:66, y:34, side:"r", it:"il pelo", en:"the fur" },
     { x:52, y:62, side:"t", it:"gli artigli", en:"the claws" }
   ],
   steps: [
@@ -1499,7 +1502,7 @@ Object.assign(FIG, {
       <g font-family="Inter, sans-serif" font-size="15">${wedge(40, 65, "#7a6e64", "Il leone", "65°")}${wedge(230, 120, "#b5532e", "Lo smilodonte", "120°")}</g></svg></div>`;
   },
   claw: ()=>`<div class="fig" style="background:radial-gradient(90% 90% at 50% 40%,#fffaf0,#efe4d0)"><svg viewBox="0 0 400 210" role="img" aria-label="Un artiglio di bradipo gigante, lungo e curvo">
-      <g transform="translate(120 10) scale(1.9)"><use href="#claw" width="100" height="100"/></g></svg></div>`,
+      <g transform="translate(102 -4) scale(2.15)"><use href="#claw" width="100" height="100"/></g></svg></div>`,
   pack: ()=>`<div class="fig" style="background:linear-gradient(#0b1626,#16324a)"><svg viewBox="0 0 400 210" role="img" aria-label="Di notte, un branco di metalupi cammina vicino al lago nero.">
       <circle cx="330" cy="46" r="20" fill="#f3ead2"/><circle cx="338" cy="40" r="20" fill="#0f1f33"/>
       <g fill="#fff">${Array.from({length:26},(_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*29)%110}" r="${i%4?.8:1.4}" opacity="${.4+(i%5)/10}"/>`).join("")}</g>
@@ -1589,6 +1592,7 @@ function quizDone(st, a){
   return true;
 }
 const MARK = ["A","B","C","D"];
+const num = v => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ".");   /* 3600 → 3.600 */
 let ABB = null, ABW = null;            /* Abbina: the tile you picked first, and a wrong pair that flashes red */
 const STV = {}, STT = {};             /* Stima: slider value, and whether you moved it */
 function qhead(t, en){ return `<h3 class="qtitle" data-say="${esc(t)}">${words(t)}</h3>${en?`<p class="en">${esc(en)}</p>`:""}`; }
@@ -1630,7 +1634,7 @@ function quizHTML(st, i){
       return `<div class="grow">
         <p class="qsent" data-say="${esc((has ? r.a+" "+r.ok+" "+r.b : r.a+"… "+r.b).trim())}">${words(r.a)} <span class="blank ${has?"ok":""}" style="min-width:70px">${has?esc(r.ok):"&nbsp;"}</span> ${words(r.b)}</p>
         <p class="en">${esc(r.en)}</p>
-        <div class="choices two">${st.choices.map(c=>`<button class="qopt ${has?(c===r.ok?"right":(c===p?"wrong":"dim")):""}" data-q="${i}" data-row="${k}" data-c="${esc(c)}" ${has?"disabled":""}>${esc(c)}</button>`).join("")}</div>
+        <div class="choices ${st.choices.length>2?"":"two"}">${st.choices.map(c=>`<button class="qopt ${has?(c===r.ok?"right":(c===p?"wrong":"dim")):""}" data-q="${i}" data-row="${k}" data-c="${esc(c)}" ${has?"disabled":""}>${esc(c)}</button>`).join("")}</div>
       </div>`;
     }).join("") + (done ? `<p class="qscore" style="color:${score===st.rows.length?"#2f6b3f":"#9a3412"}">${score} su ${st.rows.length}${score===st.rows.length?" – perfetto!":""}</p>` : "");
   }
@@ -1710,11 +1714,11 @@ function quizHTML(st, i){
     return pagebar() + qhead(st.ask, st.askEn) + `
       <div class="stima">
         <div class="sgrid" aria-hidden="true">${Array.from({length:st.max/100},(_,k)=>`<i class="${k<n?"on":""}"></i>`).join("")}</div>
-        <div class="slegend"><i></i> = 100</div>
-        <div class="sval">${done?"più di ":""}${v.toLocaleString("it-IT")}</div>
+        <div class="slegend"><i></i> = 100 metalupi</div>
+        <div class="sval">${done?"più di ":""}${num(v)}</div>
         <div class="srange"><input type="range" min="${st.min}" max="${st.max}" step="${st.step}" value="${v}" data-st="${i}" aria-label="Quanti metalupi?" ${done?"disabled":""}>${!done && !moved ? `<span class="shand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0-.5V4.5a1.5 1.5 0 013 0V10m0-1a1.5 1.5 0 013 0v4.5a6.5 6.5 0 01-6.5 6.5H11a6 6 0 01-4.8-2.4L3.6 14a1.6 1.6 0 012.4-2.1L9 14.5" fill="#fff" stroke="#231d19" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : ""}</div>
       </div>
-      ${done ? `<span class="qtag ${good?"good":"bad"}">${good?"Bravissimo!":"Tu: "+a.g.toLocaleString("it-IT")}</span>${para(st.fact, st.factEn)}`
+      ${done ? `<span class="qtag ${good?"good":"bad"}">${good?"Bravissimo!":"Tu: "+num(a.g)}</span>${para(st.fact, st.factEn)}`
              : `<button class="go small js-check" data-q="${i}" ${moved?"":"disabled"}>Controlla</button>`}`;
   }
   if(st.q==="chat"){
@@ -1815,7 +1819,7 @@ function stimaMove(i, v, input){
   STV[i] = v; const first = !STT[i]; STT[i] = true;
   const sec = input.closest(".qbody"), n = Math.round(v/100);
   sec.querySelectorAll(".sgrid i").forEach((x,k)=>x.classList.toggle("on", k<n));
-  sec.querySelector(".sval").textContent = v.toLocaleString("it-IT");
+  sec.querySelector(".sval").textContent = num(v);
   if(first){ const h = sec.querySelector(".shand"); if(h) h.remove(); const b = sec.querySelector(".js-check"); if(b) b.disabled = false; }
 }
 function checkStima(i){
@@ -2162,7 +2166,7 @@ function wire(root){
     SFX.done(); confetti(); sparkle(ch); say(LESSON.addSay || "Aggiunta alle tue scoperte!");
     setTimeout(()=>{
       const after = $("#after"); after.hidden = false;
-      if(LESSON.last && allDone()){ setTimeout(()=>{ SFX.reveal(); confetti(); say("Corso completato! Congratulazioni!"); }, 700); }
+      if(LESSON.last){ after.innerHTML = completeHTML(); wire(after); if(allDone()) setTimeout(()=>{ SFX.reveal(); confetti(); say("Corso completato! Congratulazioni!"); }, 700); }
       const y = after.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6;
       scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }, 1400);
