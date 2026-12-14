@@ -97,3 +97,4 @@ For now the Home "Continue!" / "For you!" card always opens this course (`llCont
 ## 13 Dec 2026: doing a lesson again
 - A finished lesson opens fresh: when the page is opened after the end was reached (or "Ricomincia" is tapped on the course page), the step, the answers (`S.qa`) and the old guess are reset. Done, finds and sound settings are kept, so Discoveries and the Home card stay as they were.
 - The course page button for a finished lesson says "Ricomincia" (was "Rileggi").
+- A lesson in progress can also be restarted any time: the course page shows "↺ Ricomincia da capo · Start again" under the lesson row (it calls `restartLesson()`).

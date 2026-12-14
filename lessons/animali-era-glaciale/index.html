@@ -440,6 +440,8 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .go:active{transform:translateY(4px);box-shadow:0 1px 0 #8c3c1f,0 4px 10px rgba(181,83,46,.2)}
 .go.ice{background:#fff;color:var(--night1);box-shadow:0 5px 0 #b9cfdb,0 10px 24px rgba(0,0,0,.25)}
 .cta.hidden{display:none}
+.restart{display:block;margin:2px 0 6px auto;border:0;background:none;font:inherit;font-size:14px;font-weight:600;color:var(--accent);padding:8px 2px;cursor:pointer}
+.restart span{font-weight:400;color:var(--muted)}
 .cta:not(.hidden):not(.onhero) .go{animation:ctain .35s cubic-bezier(.2,.8,.2,1) both}
 @keyframes ctain{from{opacity:0;transform:translateY(10px)}}
 .endmark{height:1px}
@@ -1634,6 +1636,7 @@ function course(){
         <div><div class="lt">${esc(l.it)}</div><div class="ls">${esc(l.en)}</div></div>
         <div class="go2">${l.ready?(S.done && S.step >= STEPS.length-1?"Ricomincia":(S.step>0?"Continua":"Inizia")):"In arrivo"}</div>
       </button>`).join("")}
+    ${S.step>0 && !(S.done && S.step>=STEPS.length-1) ? `<button class="restart" data-restart>↺ Ricomincia da capo <span>· Start again</span></button>` : ""}
     <div class="h3">Your discoveries</div>
     <div class="shelf">
       <div class="slot ${S.found.includes("zanna")?"got":""}">${S.found.includes("zanna")?'<svg viewBox="0 0 200 120"><use href="#tusk"/></svg>':"?"}</div>
@@ -1641,6 +1644,8 @@ function course(){
     </div>
     <p style="font-size:14px;color:var(--muted);margin-top:10px">Finisci ogni lezione per trovare una scoperta. <i>Finish each lesson to find a discovery.</i></p>
   </div>`;
+  const rs = view.querySelector("[data-restart]");
+  if(rs) rs.onclick = ()=>{ SFX.next(); restartLesson(); lesson(); window.scrollTo(0,0); };
   const o = view.querySelector("[data-open]");
   o.onclick = ()=>{ SFX.next(); if(S.done && S.step >= STEPS.length-1) restartLesson(); lesson(); window.scrollTo(0,0); };
   window.scrollTo(0,0);
