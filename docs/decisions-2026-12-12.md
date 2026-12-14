@@ -110,3 +110,11 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 
 ## Grammar Spotlight + questions on one page (13 Dec 2026)
 - The Grammar Spotlight from PR #25 stays (PR #22 closed). The "Era o aveva?" questions sit right under it on the same page; Continua appears only after both are answered. The quiz toolbar is dropped there (the spotlight has listen + EN).
+
+## Words: your words + core words (14 Dec 2026)
+- /mywords is now the Words page (`LWords`): a Practise words button, "Your words" (saved from lessons) and "Core words" (200 words in 10 groups of 20, the learner's level first; tap a group to see its words).
+- Practise words (Words page, or Italian › Practise › Words) asks which words: Mix (half your words, half core words; the default), Your words, or Core words (`LWordPick`). Review (Everything) uses the mix.
+- Core words are `LLCORE` (from the app's A1/A2 lists). A core word practised for the first time is stored as a card with `core:true`; it doesn't count as a saved word. Saving it in a lesson makes it yours (`core:false`).
+- At most 5 new core words per session; a word climbs at most 2 steps per session. Typing (Scrivi) is always the last step before a word is learned.
+- Variety (`pqVary`): no format more than ~30% of a session, at most 2 Abbina and 1 fox chat. Phrase sessions have one fox chat; a new "Come si dice…?" phrase question.
+- Fixes: «lavorare» no longer loses "la" in answer options; question headings in Inter; answer buttons size to their word.

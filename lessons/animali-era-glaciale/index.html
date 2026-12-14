@@ -2396,11 +2396,12 @@ function wire(root){
 let popEl = null;
 function closePop(){ if(popEl){ popEl.remove(); popEl=null; } document.querySelectorAll(".w.hl").forEach(w=>w.classList.remove("hl")); }
 function appData(){ try{ return JSON.parse(localStorage.getItem("linguaviva:v1")) || {}; }catch(e){ return {}; } }
-function inMyWords(word){ const d = appData(); return !!(d.cards && d.cards[word]); }
+function inMyWords(word){ const d = appData(); return !!(d.cards && d.cards[word] && !d.cards[word].core); }
 function addToMyWords(word, en, extra){
   try{
     const d = appData(); d.cards = d.cards || {};
     if(!d.cards[word]) d.cards[word] = Object.assign({ word, en, due:new Date().toISOString(), intervalDays:0, ease:2.5, reps:0, courseId:"animali-glaciali", kind:"word" }, extra);
+    else if(d.cards[word].core){ d.cards[word] = Object.assign({}, d.cards[word], { core:false, courseId:"animali-glaciali" }, extra); } /* a core word saved in a lesson becomes yours */
     localStorage.setItem("linguaviva:v1", JSON.stringify(d));
     return true;
   }catch(e){ return false; }
