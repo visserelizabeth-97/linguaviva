@@ -2358,13 +2358,10 @@ function course(){
         <div><div class="lt">${esc(l.it)}</div><div class="ls">${esc(l.en)}</div></div>
         <div class="go2">${finished(st)?"Ricomincia":(st.step>0?"Continua":"Inizia")}</div>
       </button>`; }).join("")}
-    ${S.step>0 && !finished(S) ? `<button class="restart" data-restart>↺ ${esc(LESSON.it)}: ricomincia da capo <span>· Start again</span></button>` : ""}
     <div class="h3">Your discoveries</div>
     <div class="shelf">${SHELF.map(([id,f,art])=>{ const got = (lessonState(id).found||[]).includes(f); return `<div class="slot ${got?"got":""}">${got?art:"?"}</div>`; }).join("")}</div>
     <p style="font-size:14px;color:var(--muted);margin-top:10px">Finisci ogni lezione per trovare una scoperta. <i>Finish each lesson to find a discovery.</i></p>
   </div>`;
-  const rs = view.querySelector("[data-restart]");
-  if(rs) rs.onclick = ()=>{ SFX.next(); restartLesson(); lesson(); window.scrollTo(0,0); };
   view.querySelectorAll("[data-lesson]").forEach(o=>o.onclick = ()=>{
     SFX.next();
     if(o.dataset.lesson!==LESSON.id){ openLesson(o.dataset.lesson); return; }
