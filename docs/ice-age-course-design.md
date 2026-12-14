@@ -98,3 +98,28 @@ For now the Home "Continue!" / "For you!" card always opens this course (`llCont
 - A finished lesson opens fresh: when the page is opened after the end was reached (or "Ricomincia" is tapped on the course page), the step, the answers (`S.qa`) and the old guess are reset. Done, finds and sound settings are kept, so Discoveries and the Home card stay as they were.
 - The course page button for a finished lesson says "Ricomincia" (was "Rileggi").
 - A lesson in progress can also be restarted any time: the course page shows "↺ Ricomincia da capo · Start again" under the lesson row (it calls `restartLesson()`).
+
+## Lessons 2–4 (14 Dec 2026)
+
+One page serves all four lessons: `lessons/animali-era-glaciale/?l=mammut | smilodonte | bradipo | metalupo`.
+Without `?l` the page opens the lesson the course summary points to (the next unfinished one).
+
+| Lesson | Questions (* = under the Grammar Spotlight) | Reward |
+|---|---|---|
+| 2 La tigre dai denti a sciabola | 1 Scegli · K Il, la o le?* · 4 Abbina · I Quale foto | Smilodon drawing → Bestiary |
+| 3 Il bradipo gigante | 2 Vero o falso · N Metti in ordine (c'era/c'erano)* · C Chi sono? · 3 Completa | Sloth claw → Objects |
+| 4 Il metalupo | 7 Tocca · D Stima · O La volpe chiede (più … di)* · 4 Abbina | Dire wolf → Bestiary, then Course complete + Ice Explorer look |
+
+Links between lessons: the sabre-toothed cat lesson answers lesson 1's teaser (the tar lake);
+the sloth lived with the mammoth (and the fox mentions Sid and Manny from the film *L'era glaciale*, text only);
+the dire wolf and the sabre-toothed cat were rivals at the same tar lake (they wanted the trapped animals; a study suggests
+they did not hunt the same prey elsewhere, so the text keeps to the tar lake).
+
+Storage: each lesson has its own key (`lingualecta:iceage:v4` for lesson 1, `lingualecta:iceage:<id>:v1` for the others).
+Every save also writes `lingualecta:iceage:course` = `{ lessons:{id:{done,step,total,found}}, cur, done }`.
+The app reads it for the Home card, the course progress bar and the Ice Explorer look (unlocked when `done` is true).
+Bestiary entries are saved to `linguaviva:v1` atlas with `collectible:"bestiary"` and `beast:"smilodonte" | "metalupo"`.
+
+Facts: Smilodon fatalis 160–280 kg, canines ~18 cm, gape ~120° vs ~65° for a lion, state fossil of California
+(San Diego Zoo fact sheet; Wikipedia). Dire wolves: more than 3,600 found at La Brea, wall of 400 skulls (NHM Los Angeles);
+DNA study 2021 (Nature): split from wolves ~5.7 million years ago. Megatherium ~6 m, ~4 t; Megalonyx jeffersonii, Jefferson 1797.
