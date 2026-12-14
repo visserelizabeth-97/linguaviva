@@ -1624,7 +1624,7 @@ function quizHTML(st, i){
         <div class="qask"><span class="qm" aria-hidden="true">?</span><div><span data-say="${esc(st.ask)}">${words(st.ask)}</span><p class="en">${esc(st.askEn)}</p></div></div>
         <div class="choices">${st.opts.map((o,k)=>`<button class="qopt num ${optCls(k,st.ok,a)}" data-q="${i}" data-o="${k}" ${dis}><b>${esc(o)}</b><span>${esc(st.unit)}</span></button>`).join("")}</div>
       </div>
-      ${done ? `${right?`<span class="qtag good">${esc(st.good)}</span>`:`<div style="height:10px"></div>`}${para(st.fact, st.factEn)}` : ""}`;
+      ${done ? `<div style="height:10px"></div>${para(st.fact, st.factEn)}` : ""}`;
   }
   if(st.q==="grammar"){
     const arr = Array.isArray(a) ? a : [];
@@ -1680,7 +1680,7 @@ function quizHTML(st, i){
       <div class="fotos">${st.photos.map((k,n)=>{ const p = PHOTOS[k];
         return `<button class="foto ${done?(n===st.ok?"right":(n===a?"wrong":"dim")):""}" data-q="${i}" data-o="${n}" ${dis} aria-label="Foto ${n+1}"><img src="${p.src}" alt="" style="object-position:${p.pos||"50% 50%"}" loading="lazy">${done&&(n===st.ok||n===a)?`<span class="fmark">${n===st.ok?"✓":"✕"}</span>`:""}</button>`; }).join("")}</div>
       <p class="fcred">Foto: ${st.photos.map(k=>`<a href="${PHOTOS[k].url}" target="_blank" rel="noopener">${esc(PHOTOS[k].credit)}</a>`).join(" · ")}</p>
-      ${done ? `${right?`<span class="qtag good">${esc(st.good)}</span>`:`<div style="height:10px"></div>`}${para(st.fact, st.factEn)}` : ""}`;
+      ${done ? `<div style="height:10px"></div>${para(st.fact, st.factEn)}` : ""}`;
   }
   if(st.q==="riddle"){
     const r = Object.assign({ h:0, x:[], o:[] }, a || {}), shown = Math.min(st.clues.length, 1 + r.h);
@@ -1692,7 +1692,7 @@ function quizHTML(st, i){
       <div class="choices col">${st.opts.map((o,k)=>{ const c = r.done ? (k===st.ok?"right":"dim") : (r.x.includes(k)?"wrong":(r.o.includes(k)?"out":""));
         return `<button class="qopt ${c}" data-q="${i}" data-o="${k}" ${r.done||r.x.includes(k)||r.o.includes(k)?"disabled":""}>${esc(o)}</button>`; }).join("")}</div>
       ${r.w && !r.done ? `<p class="tryagain">No, prova ancora!</p>` : ""}
-      ${r.done ? `<span class="qtag good">${esc(st.tag)}</span>${para(st.solved, st.solvedEn)}` : `<button class="hintbtn js-hint" data-q="${i}" ${canHint?"":"disabled"}>Give me a hint</button>`}`;
+      ${r.done ? `<div style="height:10px"></div>${para(st.solved, st.solvedEn)}` : `<button class="hintbtn js-hint" data-q="${i}" ${canHint?"":"disabled"}>Give me a hint</button>`}`;
   }
   if(st.q==="ordina"){
     const o = (a && a.o) || [], done = o.length===st.target.length, right = done && o.every((t,p)=>t===st.target[p]);
@@ -1718,7 +1718,7 @@ function quizHTML(st, i){
         <div class="sval">${done?"più di ":""}${num(v)}</div>
         <div class="srange"><input type="range" min="${st.min}" max="${st.max}" step="${st.step}" value="${v}" data-st="${i}" aria-label="Quanti metalupi?" ${done?"disabled":""}>${!done && !moved ? `<span class="shand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0-.5V4.5a1.5 1.5 0 013 0V10m0-1a1.5 1.5 0 013 0v4.5a6.5 6.5 0 01-6.5 6.5H11a6 6 0 01-4.8-2.4L3.6 14a1.6 1.6 0 012.4-2.1L9 14.5" fill="#fff" stroke="#231d19" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : ""}</div>
       </div>
-      ${done ? `${good?`<span class="qtag good">Bravissimo!</span>`:`<div style="height:10px"></div>`}${para(st.fact, st.factEn)}`
+      ${done ? `<div style="height:10px"></div>${para(st.fact, st.factEn)}`
              : `<button class="go small js-check" data-q="${i}" ${moved?"":"disabled"}>Controlla</button>`}`;
   }
   if(st.q==="chat"){
