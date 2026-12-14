@@ -1680,7 +1680,7 @@ function quizHTML(st, i){
       <div class="fotos">${st.photos.map((k,n)=>{ const p = PHOTOS[k];
         return `<button class="foto ${done?(n===st.ok?"right":(n===a?"wrong":"dim")):""}" data-q="${i}" data-o="${n}" ${dis} aria-label="Foto ${n+1}"><img src="${p.src}" alt="" style="object-position:${p.pos||"50% 50%"}" loading="lazy">${done&&(n===st.ok||n===a)?`<span class="fmark">${n===st.ok?"✓":"✕"}</span>`:""}</button>`; }).join("")}</div>
       <p class="fcred">Foto: ${st.photos.map(k=>`<a href="${PHOTOS[k].url}" target="_blank" rel="noopener">${esc(PHOTOS[k].credit)}</a>`).join(" · ")}</p>
-      ${done ? `<span class="qtag ${right?"good":"bad"}">${esc(right?st.good:st.bad)}</span>${para(st.fact, st.factEn)}` : ""}`;
+      ${done ? `${right?`<span class="qtag good">${esc(st.good)}</span>`:`<div style="height:10px"></div>`}${para(st.fact, st.factEn)}` : ""}`;
   }
   if(st.q==="riddle"){
     const r = Object.assign({ h:0, x:[], o:[] }, a || {}), shown = Math.min(st.clues.length, 1 + r.h);
@@ -1718,7 +1718,7 @@ function quizHTML(st, i){
         <div class="sval">${done?"più di ":""}${num(v)}</div>
         <div class="srange"><input type="range" min="${st.min}" max="${st.max}" step="${st.step}" value="${v}" data-st="${i}" aria-label="Quanti metalupi?" ${done?"disabled":""}>${!done && !moved ? `<span class="shand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0-.5V4.5a1.5 1.5 0 013 0V10m0-1a1.5 1.5 0 013 0v4.5a6.5 6.5 0 01-6.5 6.5H11a6 6 0 01-4.8-2.4L3.6 14a1.6 1.6 0 012.4-2.1L9 14.5" fill="#fff" stroke="#231d19" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : ""}</div>
       </div>
-      ${done ? `<span class="qtag ${good?"good":"bad"}">${good?"Bravissimo!":"Tu: "+num(a.g)}</span>${para(st.fact, st.factEn)}`
+      ${done ? `${good?`<span class="qtag good">Bravissimo!</span>`:`<div style="height:10px"></div>`}${para(st.fact, st.factEn)}`
              : `<button class="go small js-check" data-q="${i}" ${moved?"":"disabled"}>Controlla</button>`}`;
   }
   if(st.q==="chat"){
