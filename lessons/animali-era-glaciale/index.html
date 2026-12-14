@@ -77,7 +77,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .pagebar{display:flex;gap:8px;margin:2px 0 16px}
 .pagebar .chip{padding:6px 14px 6px 11px;font-size:14px}
 /* warm-up cards */
-.vhint{font-size:15px;color:var(--muted);margin:-6px 0 14px}
+.vhint{font-size:15px;color:var(--muted);margin:-6px 0 14px}.vsaved{color:#2f6b3f;font-weight:700}
 .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
 .vcard{position:relative;height:136px;border:0;padding:0;background:none;perspective:900px;-webkit-tap-highlight-color:transparent}
 .vin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
@@ -2288,6 +2288,15 @@ function wire(root){
     const nextCard = all.find(x=>!x.classList.contains("on") && !x.dataset.seen && x!==c);
     c.dataset.seen = 1;
     if(nextCard) nextCard.classList.add("wiggle");
+    /* all four cards revealed: they go into My Words by themselves */
+    if(all.every(x=>x.dataset.seen) && !c.parentNode.dataset.saved){
+      c.parentNode.dataset.saved = 1;
+      let added = 0;
+      WARM.forEach(x=>{ if(!inMyWords(x.it) && addToMyWords(x.it, x.en, { kind:"word" })) added++; });
+      const hint = c.closest("section").querySelector(".vhint");
+      if(hint) hint.innerHTML = `<span class="vsaved">✓ Le trovi in My Words.</span> <i>You'll find them in My Words.</i>`;
+      if(added) toast(added === 1 ? "1 word added to My Words" : added + " words added to My Words");
+    }
   });
   root.querySelectorAll(".dotbtn").forEach(d=>d.onclick=e=>{
     e.stopPropagation();
