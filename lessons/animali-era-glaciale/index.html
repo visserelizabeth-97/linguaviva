@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Il mammut lanoso · LinguaLecta</title>
 <meta name="claude:search" content="A mobile-first Italian reading lesson about the woolly mammoth, lesson 1 of an Ice Age animals course. The learner scrolls a short illustrated story, taps Continue to reveal the next part, guesses one question and gets the answer at the end. A snowy night opening with a walking mammoth, tap-to-translate words, audio and celebration sounds. Similar to bite-sized story apps for language learners.">
-<meta name="description" content="LinguaLecta: Italian micro-lesson on the woolly mammoth">
+<meta name="description" content="LinguaLecta: Italian micro-lessons on Ice Age animals: the woolly mammoth, the sabre-toothed cat, the giant ground sloth and the dire wolf">
 <link rel="icon" href="../../images/48a74b311806.svg">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Inter:wght@400;600&display=swap">
 <style>
@@ -473,6 +473,112 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- lessons 2–4 (14 Dec 2026) ---------- */
+.walker.lit svg{filter:brightness(.6) saturate(.85) drop-shadow(0 8px 14px rgba(0,0,0,.35))}
+.npairs.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.npairs.three .npair{padding:10px 9px 12px}
+.npairs.three .nex{font-size:16px}
+/* 1 · Scegli */
+.qopt.row{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;min-height:60px}
+.qopt.row .mk{width:30px;height:30px;flex:none;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:700;color:var(--muted)}
+.qopt.row.right .mk{border-color:#2f6b3f;color:#2f6b3f}.qopt.row.wrong .mk{border-color:#9a3412;color:#9a3412}
+.qopt.row .ot small{display:none;font-weight:400;font-size:14px;color:var(--muted);margin:0}
+.show-en .qopt.row .ot small{display:block}
+/* 2 · Vero o falso */
+.vfcard{position:relative;margin:16px 0 4px;padding:18px 16px 16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.vfcard .qsent{margin:0 44px 2px 0;font-size:21px;font-weight:600}
+.vfcard .chip{position:absolute;top:14px;right:12px}
+/* 4 · Abbina */
+.abb{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 4px}
+.abb>div{display:flex;flex-direction:column;gap:12px}
+.qopt.abbt{min-height:60px;font-weight:500}
+.qopt.sel{background:#fff3ec;border-color:var(--accent)}
+.qopt.abbt.right{opacity:.6}
+/* I · Quale foto? */
+.fotos{display:grid;gap:12px;margin:14px 0 6px}
+.foto{position:relative;display:block;width:100%;height:150px;padding:0;border:3px solid transparent;border-radius:20px;overflow:hidden;background:#ddd;transition:opacity .2s,border-color .2s,transform .15s}
+.foto:active{transform:scale(.98)}
+.foto img{display:block;width:100%;height:100%;object-fit:cover}
+.foto.right{border-color:#2f6b3f}.foto.wrong{border-color:#9a3412}.foto.dim{opacity:.4}
+.fmark{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:#2f6b3f}
+.foto.wrong .fmark{background:#9a3412}
+.fcred{font-size:12px;color:var(--muted);margin:0}.fcred a{color:inherit}
+/* C · Chi sono? */
+.foxrow.rid{margin:14px 0 4px}
+.bubble.plain{cursor:default;font-weight:600}
+.clues{display:flex;flex-direction:column;gap:8px;margin:10px 0 4px}
+.clue{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);font-size:18px;line-height:1.4;animation:rise .4s cubic-bezier(.2,.8,.2,1) both}
+.clue .cn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:1px}
+.clue .en{margin:3px 0 0}
+.qopt.out{opacity:.35;text-decoration:line-through}
+.tryagain{margin:10px 0 0;font-weight:600;color:#9a3412;animation:rise .3s ease both}
+.hintbtn{display:block;width:100%;margin:16px 0 4px;border:2px solid var(--accent);background:#fff;color:var(--accent);border-radius:16px;padding:14px;font-weight:600;font-size:17px}
+.hintbtn[disabled]{opacity:.4}
+/* N · Metti in ordine */
+.ordline{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0 14px;margin:8px 0 14px;border-bottom:2px solid var(--line)}
+.ordhint{font-size:15px;color:var(--muted)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{height:50px;padding:0 16px;border-radius:14px;font-size:18px;font-weight:500;border:2px solid var(--line);background:#fff;transition:transform .15s}
+.tile:active{transform:scale(.95)}
+.tile.ghost{border-style:dashed;background:#efe7da;color:transparent}
+.tile.ok{border-color:#2f6b3f;color:#2f6b3f}.tile.no{border-color:#9a3412;color:#9a3412}
+.qfb .hlw{font-weight:700;color:var(--accent)}
+/* 7 · Tocca la parola */
+.tocca{font-size:22px;line-height:1.9;margin:14px 0 4px}
+.tw{display:inline;margin:0;padding:2px 1px;border:0;border-radius:6px;background:transparent;font:inherit;text-decoration:underline dotted #d8cbb6;text-underline-offset:6px}
+.tw.ok{background:#e3f0e3;color:#2f6b3f;text-decoration:none;font-weight:600}
+.tw.no{background:#fbe9df;color:#9a3412;text-decoration:line-through}
+/* D · Fai una stima */
+.stima{margin:12px 0 4px;padding:16px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.sgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.sgrid i{aspect-ratio:1;border-radius:50%;background:#efe7da;transition:background .2s,transform .2s}
+.sgrid i.on{background:#7d6b5c;transform:scale(1.06)}
+.slegend{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);margin:8px 0 0}
+.slegend i{width:12px;height:12px;border-radius:50%;background:#7d6b5c}
+.sval{text-align:center;font-size:34px;font-weight:700;letter-spacing:-.02em;margin:10px 0 2px}
+.srange{position:relative;padding:8px 0 4px}
+.srange input{width:100%;accent-color:var(--accent);height:30px}
+.shand{position:absolute;top:18px;left:6%;width:34px;height:34px;pointer-events:none;animation:slidehand 2.2s ease-in-out infinite}
+@keyframes slidehand{0%,15%{left:6%;opacity:0}25%{opacity:1}70%{left:52%;opacity:1}90%,100%{left:52%;opacity:0}}
+.go.small{padding:14px 18px;font-size:17px;margin:14px 0 4px}
+.go.small[disabled]{opacity:.4}
+/* O · La volpe chiede */
+.chat{display:flex;flex-direction:column;gap:10px;margin:6px 0 12px}
+.cfox{display:flex;align-items:flex-end;gap:8px}
+.cfox .foximg{width:44px;height:44px}
+.cb{display:block;max-width:82%;text-align:left;padding:10px 14px;font-size:17px;line-height:1.4;animation:rise .35s cubic-bezier(.2,.8,.2,1) both}
+.cb.fox{background:#fffcf6;border:1.5px solid #e2d7c4;border-radius:18px 18px 18px 6px}
+.cb.me{align-self:flex-end;background:#f1e8d8;border:1.5px solid #e6d9c2;border-radius:18px 18px 6px 18px}
+.cb .en{margin:4px 0 0;font-size:14px}
+.cb.on .en{display:block}
+.copts{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin:4px 0}
+.copt{max-width:88%;text-align:left;padding:11px 15px;border-radius:18px 18px 6px 18px;border:1.5px solid #e2d7c4;background:#fffcf6;font-size:17px;line-height:1.35}
+.copt:active{transform:scale(.98)}
+.copt.no{background:#fbe9df;border-color:#9a3412;color:#9a3412}
+.copt.no .en{margin:3px 0 0;font-size:13px;color:#9a3412;opacity:.85}
+/* course complete */
+.cdone{border-radius:26px;overflow:hidden;position:relative;color:#fff;text-align:center;padding:26px 22px 24px;background:radial-gradient(120% 90% at 50% 0%,#2a5878,#0b1626);box-shadow:0 18px 40px rgba(11,22,38,.35)}
+.cdone .ck{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#0b1626;background:#f7d98a;border-radius:99px;padding:5px 12px}
+.cdone h2{font-size:34px;margin:12px 0 6px;color:#fff}
+.cdone .cen{margin:0;font-size:18px}
+.cdone .cen2{margin:4px 0 0;font-size:14px;opacity:.7}
+.lookwrap{margin:18px auto 6px;width:190px;height:200px;border-radius:50%;background:radial-gradient(circle at 50% 45%,rgba(160,215,240,.45),rgba(160,215,240,0) 68%)}
+.lookfox{width:180px;margin:0 auto}
+.lookfox svg{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 16px rgba(0,0,0,.35))}
+.lookfox.hop{animation:hop .7s cubic-bezier(.3,1.6,.5,1)}
+@keyframes hop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-18px) scale(1.04)}70%{transform:translateY(0) scale(.98)}100%{transform:none}}
+.lookname{display:flex;flex-direction:column;gap:2px;margin:4px 0 6px}
+.lookname span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;font-weight:600}
+.lookname b{font-size:26px;letter-spacing:-.01em}
+.lookdesc{font-size:16px;margin:0 0 16px;line-height:1.45}
+.lookdesc span{display:block;font-size:14px;opacity:.7;margin-top:4px}
+.cdone .go{background:#fff;color:#0b1626;box-shadow:0 5px 0 #b9cfdb,0 10px 24px rgba(0,0,0,.25)}
+.cdone .go.worn{background:#e3f0e3;color:#2f6b3f;box-shadow:0 5px 0 #9fc2a4}
+.cdone .go.small{display:block;width:100%;margin:12px 0 0}
+.backlink2{display:inline-block;margin-top:16px;color:#fff;opacity:.75;font-size:15px;font-weight:600;text-decoration:none}
+.lrow.here{border-color:var(--accent)}
+
 </style>
 </head>
 <body>
@@ -529,6 +635,19 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
       <g stroke="#cdb38b" stroke-width="1.6" fill="none" opacity=".75"><path d="M26 92 L46 96"/><path d="M38 64 L58 72"/><path d="M58 42 L74 54"/><path d="M84 26 L96 40"/><path d="M114 17 L120 31"/><path d="M146 15 L146 30"/></g>
       <path d="M22 100 C22 70 52 34 100 22" fill="none" stroke="#fffdf6" stroke-width="3" stroke-linecap="round" opacity=".6"/>
     </symbol>
+    <!-- lessons 2–4: the sabre-toothed cat, the dire wolf, the giant sloth and the sloth claw (drawn for LinguaLecta) -->
+    <symbol id="smilodon" viewBox="0 0 240 170"><defs><linearGradient id="smc" gradientUnits="userSpaceOnUse" x1="0" y1="38" x2="0" y2="104"><stop offset="0" stop-color="#94562a"/><stop offset=".45" stop-color="#c4864a"/><stop offset=".82" stop-color="#ddb07a"/><stop offset="1" stop-color="#f0d9b2"/></linearGradient>
+<linearGradient id="smn" gradientUnits="userSpaceOnUse" x1="0" y1="64" x2="0" y2="160"><stop offset="0" stop-color="#c4864a"/><stop offset=".55" stop-color="#c98d52"/><stop offset="1" stop-color="#9c6232"/></linearGradient>
+<linearGradient id="sml" gradientUnits="userSpaceOnUse" x1="0" y1="90" x2="0" y2="160"><stop offset="0" stop-color="#c58647"/><stop offset="1" stop-color="#a86b36"/></linearGradient>
+<linearGradient id="sms" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset=".6" stop-color="#f2e3c3"/><stop offset="1" stop-color="#cfb17c"/></linearGradient>
+<radialGradient id="smg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="118" cy="160" rx="92" ry="7" fill="url(#smg)"/><path d="M112.0 61.0 C115.8 57.0 129.2 57.3 134.0 61.0 C138.8 64.7 140.2 75.7 141.0 83.0 C141.8 90.3 139.7 97.7 139.0 105.0 C138.3 112.3 137.3 120.3 137.0 127.0 C136.7 133.7 136.0 140.8 137.0 145.0 C138.0 149.2 141.7 149.8 143.0 152.0 C144.3 154.2 150.0 156.8 145.0 158.0 C140.0 159.2 118.3 160.5 113.0 159.0 C107.7 157.5 112.8 154.3 113.0 149.0 C113.2 143.7 113.5 134.3 114.0 127.0 C114.5 119.7 116.5 112.0 116.0 105.0 C115.5 98.0 111.7 92.3 111.0 85.0 C110.3 77.7 108.2 65.0 112.0 61.0Z" fill="url(#sml)"/><path d="M112.0 61.0 C115.8 57.0 129.2 57.3 134.0 61.0 C138.8 64.7 140.2 75.7 141.0 83.0 C141.8 90.3 139.7 97.7 139.0 105.0 C138.3 112.3 137.3 120.3 137.0 127.0 C136.7 133.7 136.0 140.8 137.0 145.0 C138.0 149.2 141.7 149.8 143.0 152.0 C144.3 154.2 150.0 156.8 145.0 158.0 C140.0 159.2 118.3 160.5 113.0 159.0 C107.7 157.5 112.8 154.3 113.0 149.0 C113.2 143.7 113.5 134.3 114.0 127.0 C114.5 119.7 116.5 112.0 116.0 105.0 C115.5 98.0 111.7 92.3 111.0 85.0 C110.3 77.7 108.2 65.0 112.0 61.0Z" fill="#3b2412" opacity=".32"/><path d="M76.0 79.0 C81.0 75.0 93.7 66.3 100.0 67.0 C106.3 67.7 112.3 77.7 114.0 83.0 C115.7 88.3 111.3 93.7 110.0 99.0 C108.7 104.3 106.7 109.7 106.0 115.0 C105.3 120.3 105.7 125.7 106.0 131.0 C106.3 136.3 106.7 143.2 108.0 147.0 C109.3 150.8 112.3 152.0 114.0 154.0 C115.7 156.0 121.7 158.2 118.0 159.0 C114.3 159.8 96.3 160.7 92.0 159.0 C87.7 157.3 92.0 153.7 92.0 149.0 C92.0 144.3 92.7 136.7 92.0 131.0 C91.3 125.3 90.3 120.0 88.0 115.0 C85.7 110.0 81.0 105.0 78.0 101.0 C75.0 97.0 70.3 94.7 70.0 91.0 C69.7 87.3 71.0 83.0 76.0 79.0Z" fill="url(#sml)"/><path d="M76.0 79.0 C81.0 75.0 93.7 66.3 100.0 67.0 C106.3 67.7 112.3 77.7 114.0 83.0 C115.7 88.3 111.3 93.7 110.0 99.0 C108.7 104.3 106.7 109.7 106.0 115.0 C105.3 120.3 105.7 125.7 106.0 131.0 C106.3 136.3 106.7 143.2 108.0 147.0 C109.3 150.8 112.3 152.0 114.0 154.0 C115.7 156.0 121.7 158.2 118.0 159.0 C114.3 159.8 96.3 160.7 92.0 159.0 C87.7 157.3 92.0 153.7 92.0 149.0 C92.0 144.3 92.7 136.7 92.0 131.0 C91.3 125.3 90.3 120.0 88.0 115.0 C85.7 110.0 81.0 105.0 78.0 101.0 C75.0 97.0 70.3 94.7 70.0 91.0 C69.7 87.3 71.0 83.0 76.0 79.0Z" fill="#3b2412" opacity=".32"/><path d="M50.0 72.0 C48.0 71.0 43.2 75.0 40.0 78.0 C36.8 81.0 33.0 86.0 31.0 90.0 C29.0 94.0 27.3 99.7 28.0 102.0 C28.7 104.3 33.0 105.7 35.0 104.0 C37.0 102.3 37.2 95.3 40.0 92.0 C42.8 88.7 50.3 87.3 52.0 84.0 C53.7 80.7 52.0 73.0 50.0 72.0Z" fill="url(#smc)"/><path d="M30 98 q2 4 6 3" stroke="#3b2412" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M46.0 76.0 C49.5 71.3 55.0 65.0 64.0 62.0 C73.0 59.0 89.7 60.3 100.0 58.0 C110.3 55.7 118.3 50.2 126.0 48.0 C133.7 45.8 140.3 44.7 146.0 45.0 C151.7 45.3 156.0 46.8 160.0 50.0 C164.0 53.2 167.7 58.0 170.0 64.0 C172.3 70.0 174.5 79.3 174.0 86.0 C173.5 92.7 172.7 100.3 167.0 104.0 C161.3 107.7 148.8 108.0 140.0 108.0 C131.2 108.0 122.3 104.3 114.0 104.0 C105.7 103.7 97.7 105.3 90.0 106.0 C82.3 106.7 74.3 108.5 68.0 108.0 C61.7 107.5 56.2 106.0 52.0 103.0 C47.8 100.0 44.0 94.5 43.0 90.0 C42.0 85.5 42.5 80.7 46.0 76.0Z" fill="url(#smc)"/><path d="M44.0 80.0 C49.3 75.7 62.3 65.3 70.0 66.0 C77.7 66.7 87.0 78.0 90.0 84.0 C93.0 90.0 90.2 96.7 88.0 102.0 C85.8 107.3 80.3 111.3 77.0 116.0 C73.7 120.7 70.5 125.2 68.0 130.0 C65.5 134.8 62.3 141.2 62.0 145.0 C61.7 148.8 64.3 150.7 66.0 153.0 C67.7 155.3 76.0 157.8 72.0 159.0 C68.0 160.2 47.2 161.5 42.0 160.0 C36.8 158.5 40.5 154.7 41.0 150.0 C41.5 145.3 44.0 137.7 45.0 132.0 C46.0 126.3 47.7 121.0 47.0 116.0 C46.3 111.0 42.5 106.0 41.0 102.0 C39.5 98.0 37.5 95.7 38.0 92.0 C38.5 88.3 38.7 84.3 44.0 80.0Z" fill="url(#smn)"/><path d="M138.0 62.0 C141.8 57.7 154.7 56.7 160.0 60.0 C165.3 63.3 168.0 74.7 170.0 82.0 C172.0 89.3 171.0 96.7 172.0 104.0 C173.0 111.3 174.3 119.7 176.0 126.0 C177.7 132.3 179.5 138.0 182.0 142.0 C184.5 146.0 188.7 147.3 191.0 150.0 C193.3 152.7 200.7 156.3 196.0 158.0 C191.3 159.7 169.2 161.3 163.0 160.0 C156.8 158.7 160.8 155.3 159.0 150.0 C157.2 144.7 154.3 135.3 152.0 128.0 C149.7 120.7 147.5 113.0 145.0 106.0 C142.5 99.0 138.2 93.3 137.0 86.0 C135.8 78.7 134.2 66.3 138.0 62.0Z" fill="url(#smn)"/><g fill="none" stroke="#5a3417" stroke-opacity=".28" stroke-width="1.6" stroke-linecap="round"><path d="M72 72 C84 82 84 98 74 114"/><path d="M146 70 C156 82 160 100 160 120"/><path d="M96 96 C112 92 128 94 146 97"/><path d="M58 104 C52 116 50 130 50 146"/></g><g fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2.2" stroke-linecap="round"><path d="M80 64 C100 60 120 54 144 51"/><path d="M152 76 C160 92 163 110 166 128"/></g><clipPath id="smk"><path d="M46.0 76.0 C49.5 71.3 55.0 65.0 64.0 62.0 C73.0 59.0 89.7 60.3 100.0 58.0 C110.3 55.7 118.3 50.2 126.0 48.0 C133.7 45.8 140.3 44.7 146.0 45.0 C151.7 45.3 156.0 46.8 160.0 50.0 C164.0 53.2 167.7 58.0 170.0 64.0 C172.3 70.0 174.5 79.3 174.0 86.0 C173.5 92.7 172.7 100.3 167.0 104.0 C161.3 107.7 148.8 108.0 140.0 108.0 C131.2 108.0 122.3 104.3 114.0 104.0 C105.7 103.7 97.7 105.3 90.0 106.0 C82.3 106.7 74.3 108.5 68.0 108.0 C61.7 107.5 56.2 106.0 52.0 103.0 C47.8 100.0 44.0 94.5 43.0 90.0 C42.0 85.5 42.5 80.7 46.0 76.0Z"/></clipPath><g fill="#6b3b17" opacity=".22" clip-path="url(#smk)"><ellipse cx="84.3" cy="62.9" rx="2.6" ry="1.4" transform="rotate(-17 84.3 62.9)"/><ellipse cx="98.5" cy="85.7" rx="3.3" ry="2.0" transform="rotate(-11 98.5 85.7)"/><ellipse cx="110.2" cy="67.7" rx="2.3" ry="1.4" transform="rotate(-11 110.2 67.7)"/><ellipse cx="143.8" cy="83.2" rx="3.3" ry="2.0" transform="rotate(-12 143.8 83.2)"/><ellipse cx="90.6" cy="77.6" rx="3.2" ry="2.1" transform="rotate(15 90.6 77.6)"/><ellipse cx="71.5" cy="77.0" rx="3.1" ry="1.8" transform="rotate(-13 71.5 77.0)"/><ellipse cx="104.7" cy="62.5" rx="3.5" ry="2.1" transform="rotate(2 104.7 62.5)"/><ellipse cx="89.8" cy="85.4" rx="2.9" ry="2.1" transform="rotate(14 89.8 85.4)"/><ellipse cx="107.7" cy="71.6" rx="3.0" ry="1.7" transform="rotate(-14 107.7 71.6)"/><ellipse cx="90.2" cy="82.8" rx="2.1" ry="1.3" transform="rotate(5 90.2 82.8)"/><ellipse cx="88.1" cy="75.0" rx="2.8" ry="1.6" transform="rotate(20 88.1 75.0)"/><ellipse cx="80.8" cy="71.6" rx="2.3" ry="1.9" transform="rotate(-9 80.8 71.6)"/><ellipse cx="94.6" cy="80.9" rx="2.5" ry="1.8" transform="rotate(16 94.6 80.9)"/><ellipse cx="72.7" cy="61.7" rx="2.4" ry="2.0" transform="rotate(5 72.7 61.7)"/><ellipse cx="84.4" cy="69.3" rx="2.3" ry="1.7" transform="rotate(-18 84.4 69.3)"/><ellipse cx="124.0" cy="85.1" rx="3.5" ry="2.0" transform="rotate(18 124.0 85.1)"/><ellipse cx="65.6" cy="68.1" rx="3.5" ry="2.0" transform="rotate(-4 65.6 68.1)"/><ellipse cx="145.1" cy="77.4" rx="3.3" ry="1.6" transform="rotate(-12 145.1 77.4)"/><ellipse cx="102.2" cy="63.8" rx="2.6" ry="2.2" transform="rotate(-7 102.2 63.8)"/><ellipse cx="64.8" cy="61.3" rx="2.3" ry="2.0" transform="rotate(-5 64.8 61.3)"/><ellipse cx="89.0" cy="62.7" rx="3.6" ry="1.7" transform="rotate(-12 89.0 62.7)"/><ellipse cx="69.1" cy="61.5" rx="2.3" ry="1.9" transform="rotate(-14 69.1 61.5)"/><ellipse cx="67.5" cy="73.7" rx="2.4" ry="2.2" transform="rotate(-15 67.5 73.7)"/><ellipse cx="109.5" cy="81.7" rx="2.7" ry="2.2" transform="rotate(-1 109.5 81.7)"/><ellipse cx="84.8" cy="71.5" rx="2.1" ry="1.7" transform="rotate(-10 84.8 71.5)"/><ellipse cx="140.5" cy="83.3" rx="2.8" ry="1.3" transform="rotate(-10 140.5 83.3)"/></g><g fill="none" stroke="#5a3417" stroke-opacity=".5" stroke-width="1.2" stroke-linecap="round"><path d="M175 153 v6 M182 154 v5 M52 153 v6 M59 154 v5"/></g><path d="M168.0 46.0 C165.7 44.5 168.0 35.0 170.0 33.0 C172.0 31.0 177.7 32.5 180.0 34.0 C182.3 35.5 186.0 40.0 184.0 42.0 C182.0 44.0 170.3 47.5 168.0 46.0Z" fill="#8f5326"/><path d="M172 41 q3 -5 8 -3" stroke="#f1dbb6" stroke-width="1.4" fill="none" opacity=".7"/><path d="M156.0 58.0 C157.3 53.2 161.3 47.5 166.0 44.0 C170.7 40.5 178.0 37.8 184.0 37.0 C190.0 36.2 197.0 37.5 202.0 39.0 C207.0 40.5 210.7 43.2 214.0 46.0 C217.3 48.8 219.8 53.0 222.0 56.0 C224.2 59.0 226.7 61.5 227.0 64.0 C227.3 66.5 226.3 69.2 224.0 71.0 C221.7 72.8 216.2 74.0 213.0 75.0 C209.8 76.0 207.0 75.2 205.0 77.0 C203.0 78.8 203.2 83.5 201.0 86.0 C198.8 88.5 195.5 91.0 192.0 92.0 C188.5 93.0 184.0 93.2 180.0 92.0 C176.0 90.8 171.7 88.2 168.0 85.0 C164.3 81.8 160.0 77.5 158.0 73.0 C156.0 68.5 154.7 62.8 156.0 58.0Z" fill="url(#smc)"/><path d="M194 66 C204 61 218 61 226 67 C222 74 210 77 198 76 C194 74 192 70 194 66Z" fill="#f4e2c0" opacity=".85"/><path d="M182 88 C188 92 196 92 200 88 C198 82 190 80 182 88Z" fill="#f4e2c0" opacity=".7"/><path d="M170 64 C176 74 182 80 192 82" fill="none" stroke="#5a3417" stroke-opacity=".3" stroke-width="1.4" stroke-linecap="round"/><path d="M204 77 C206 90 205 104 199 114 C200 102 199 90 197 79Z" fill="url(#sms)" stroke="#a88a58" stroke-width=".8"/><path d="M201 80 C202 92 201 102 199 110" stroke="#fff" stroke-width="1" fill="none" opacity=".8"/><path d="M221 58 C226 57 229 61 228 65 C224 66 220 63 221 58Z" fill="#2b1a10"/><path d="M225 71 C219 75 212 76 206 76" stroke="#2b1a10" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M194 50 C198 46 205 46 209 49" stroke="#3b2412" stroke-width="1.9" fill="none" stroke-linecap="round"/><ellipse cx="202" cy="53" rx="3.6" ry="2.7" fill="#e8b33c"/><ellipse cx="202.6" cy="53" rx="1.1" ry="2.2" fill="#1a1008"/><circle cx="203.5" cy="52" r=".7" fill="#fff"/><path d="M198 55.5 q4 1.6 8 0" stroke="#3b2412" stroke-width=".8" fill="none" opacity=".6"/><g fill="#3b2412" opacity=".5"><circle cx="212" cy="67" r=".7"/><circle cx="215.5" cy="68.5" r=".7"/><circle cx="213" cy="70.5" r=".7"/><circle cx="217" cy="65.5" r=".7"/></g><path d="M170 46 C180 40 194 39 206 43" stroke="#fff" stroke-opacity=".3" stroke-width="2" fill="none" stroke-linecap="round"/></symbol><symbol id="direwolf" viewBox="0 0 240 170"><defs><linearGradient id="dwc" gradientUnits="userSpaceOnUse" x1="0" y1="44" x2="0" y2="106"><stop offset="0" stop-color="#4a3f38"/><stop offset=".35" stop-color="#7d6b5c"/><stop offset=".75" stop-color="#b4a38e"/><stop offset="1" stop-color="#e3d8c6"/></linearGradient>
+<linearGradient id="dwn" gradientUnits="userSpaceOnUse" x1="0" y1="66" x2="0" y2="160"><stop offset="0" stop-color="#8f7c69"/><stop offset=".6" stop-color="#a39079"/><stop offset="1" stop-color="#6e5d4e"/></linearGradient>
+<linearGradient id="dwh" gradientUnits="userSpaceOnUse" x1="0" y1="34" x2="0" y2="80"><stop offset="0" stop-color="#5b4d42"/><stop offset=".55" stop-color="#8d7a68"/><stop offset="1" stop-color="#d9ccb8"/></linearGradient>
+<linearGradient id="dwt" gradientUnits="userSpaceOnUse" x1="0" y1="70" x2="0" y2="130"><stop offset="0" stop-color="#6e5d4e"/><stop offset=".7" stop-color="#8d7a68"/><stop offset="1" stop-color="#2e2620"/></linearGradient>
+<radialGradient id="dwg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="116" cy="160" rx="92" ry="7" fill="url(#dwg)"/><path d="M124.0 66.0 C126.7 62.3 138.7 62.3 142.0 66.0 C145.3 69.7 144.0 80.7 144.0 88.0 C144.0 95.3 143.0 102.7 142.0 110.0 C141.0 117.3 139.0 125.7 138.0 132.0 C137.0 138.3 135.3 144.3 136.0 148.0 C136.7 151.7 140.3 152.2 142.0 154.0 C143.7 155.8 149.3 158.0 146.0 159.0 C142.7 160.0 126.0 161.5 122.0 160.0 C118.0 158.5 121.7 155.0 122.0 150.0 C122.3 145.0 123.0 137.0 124.0 130.0 C125.0 123.0 127.7 115.0 128.0 108.0 C128.3 101.0 126.7 95.0 126.0 88.0 C125.3 81.0 121.3 69.7 124.0 66.0Z" fill="url(#dwn)"/><path d="M124.0 66.0 C126.7 62.3 138.7 62.3 142.0 66.0 C145.3 69.7 144.0 80.7 144.0 88.0 C144.0 95.3 143.0 102.7 142.0 110.0 C141.0 117.3 139.0 125.7 138.0 132.0 C137.0 138.3 135.3 144.3 136.0 148.0 C136.7 151.7 140.3 152.2 142.0 154.0 C143.7 155.8 149.3 158.0 146.0 159.0 C142.7 160.0 126.0 161.5 122.0 160.0 C118.0 158.5 121.7 155.0 122.0 150.0 C122.3 145.0 123.0 137.0 124.0 130.0 C125.0 123.0 127.7 115.0 128.0 108.0 C128.3 101.0 126.7 95.0 126.0 88.0 C125.3 81.0 121.3 69.7 124.0 66.0Z" fill="#1e1712" opacity=".35"/><path d="M80.0 80.0 C85.7 76.7 99.3 69.0 106.0 70.0 C112.7 71.0 118.3 80.3 120.0 86.0 C121.7 91.7 117.3 99.0 116.0 104.0 C114.7 109.0 112.3 111.3 112.0 116.0 C111.7 120.7 113.3 126.7 114.0 132.0 C114.7 137.3 114.7 144.2 116.0 148.0 C117.3 151.8 120.3 153.0 122.0 155.0 C123.7 157.0 129.7 159.2 126.0 160.0 C122.3 160.8 104.3 161.7 100.0 160.0 C95.7 158.3 100.0 154.7 100.0 150.0 C100.0 145.3 101.0 137.7 100.0 132.0 C99.0 126.3 96.7 121.0 94.0 116.0 C91.3 111.0 87.7 106.3 84.0 102.0 C80.3 97.7 72.7 93.7 72.0 90.0 C71.3 86.3 74.3 83.3 80.0 80.0Z" fill="url(#dwn)"/><path d="M80.0 80.0 C85.7 76.7 99.3 69.0 106.0 70.0 C112.7 71.0 118.3 80.3 120.0 86.0 C121.7 91.7 117.3 99.0 116.0 104.0 C114.7 109.0 112.3 111.3 112.0 116.0 C111.7 120.7 113.3 126.7 114.0 132.0 C114.7 137.3 114.7 144.2 116.0 148.0 C117.3 151.8 120.3 153.0 122.0 155.0 C123.7 157.0 129.7 159.2 126.0 160.0 C122.3 160.8 104.3 161.7 100.0 160.0 C95.7 158.3 100.0 154.7 100.0 150.0 C100.0 145.3 101.0 137.7 100.0 132.0 C99.0 126.3 96.7 121.0 94.0 116.0 C91.3 111.0 87.7 106.3 84.0 102.0 C80.3 97.7 72.7 93.7 72.0 90.0 C71.3 86.3 74.3 83.3 80.0 80.0Z" fill="#1e1712" opacity=".35"/><path d="M54.0 70.0 C51.3 68.7 45.7 71.3 42.0 74.0 C38.3 76.7 34.7 81.0 32.0 86.0 C29.3 91.0 27.0 98.0 26.0 104.0 C25.0 110.0 25.0 117.7 26.0 122.0 C27.0 126.3 30.0 130.0 32.0 130.0 C34.0 130.0 36.3 126.3 38.0 122.0 C39.7 117.7 40.3 109.3 42.0 104.0 C43.7 98.7 45.3 93.7 48.0 90.0 C50.7 86.3 57.0 85.3 58.0 82.0 C59.0 78.7 56.7 71.3 54.0 70.0Z" fill="url(#dwt)"/><g fill="none" stroke="#2e2620" stroke-opacity=".35" stroke-width="1" stroke-linecap="round"><path d="M40 84 q-6 12 -8 26"/><path d="M46 88 q-4 12 -6 24"/></g><path d="M50.0 74.0 C54.0 70.3 61.7 66.0 70.0 64.0 C78.3 62.0 90.0 63.3 100.0 62.0 C110.0 60.7 121.7 57.3 130.0 56.0 C138.3 54.7 144.3 53.7 150.0 54.0 C155.7 54.3 160.3 55.0 164.0 58.0 C167.7 61.0 170.7 66.7 172.0 72.0 C173.3 77.3 173.3 84.7 172.0 90.0 C170.7 95.3 168.7 101.3 164.0 104.0 C159.3 106.7 151.3 107.0 144.0 106.0 C136.7 105.0 128.0 99.3 120.0 98.0 C112.0 96.7 104.0 97.3 96.0 98.0 C88.0 98.7 78.7 102.0 72.0 102.0 C65.3 102.0 60.3 100.7 56.0 98.0 C51.7 95.3 47.0 90.0 46.0 86.0 C45.0 82.0 46.0 77.7 50.0 74.0Z" fill="url(#dwc)"/><clipPath id="dwk"><path d="M50.0 74.0 C54.0 70.3 61.7 66.0 70.0 64.0 C78.3 62.0 90.0 63.3 100.0 62.0 C110.0 60.7 121.7 57.3 130.0 56.0 C138.3 54.7 144.3 53.7 150.0 54.0 C155.7 54.3 160.3 55.0 164.0 58.0 C167.7 61.0 170.7 66.7 172.0 72.0 C173.3 77.3 173.3 84.7 172.0 90.0 C170.7 95.3 168.7 101.3 164.0 104.0 C159.3 106.7 151.3 107.0 144.0 106.0 C136.7 105.0 128.0 99.3 120.0 98.0 C112.0 96.7 104.0 97.3 96.0 98.0 C88.0 98.7 78.7 102.0 72.0 102.0 C65.3 102.0 60.3 100.7 56.0 98.0 C51.7 95.3 47.0 90.0 46.0 86.0 C45.0 82.0 46.0 77.7 50.0 74.0Z"/></clipPath><path clip-path="url(#dwk)" d="M40 50 L170 44 C150 66 120 76 84 78 C66 78 52 74 40 66Z" fill="#2e2620" opacity=".33"/><path d="M50.0 80.0 C55.7 76.7 69.0 69.0 76.0 70.0 C83.0 71.0 90.0 80.3 92.0 86.0 C94.0 91.7 90.3 99.3 88.0 104.0 C85.7 108.7 80.7 110.0 78.0 114.0 C75.3 118.0 74.0 122.7 72.0 128.0 C70.0 133.3 66.3 141.7 66.0 146.0 C65.7 150.3 68.3 151.8 70.0 154.0 C71.7 156.2 79.3 158.0 76.0 159.0 C72.7 160.0 54.3 161.5 50.0 160.0 C45.7 158.5 49.3 155.0 50.0 150.0 C50.7 145.0 53.3 136.0 54.0 130.0 C54.7 124.0 55.3 119.0 54.0 114.0 C52.7 109.0 48.0 104.0 46.0 100.0 C44.0 96.0 41.3 93.3 42.0 90.0 C42.7 86.7 44.3 83.3 50.0 80.0Z" fill="url(#dwn)"/><path d="M150.0 58.0 C152.0 52.0 161.0 47.7 166.0 46.0 C171.0 44.3 177.0 44.7 180.0 48.0 C183.0 51.3 184.3 60.0 184.0 66.0 C183.7 72.0 181.0 79.7 178.0 84.0 C175.0 88.3 170.0 92.3 166.0 92.0 C162.0 91.7 156.7 87.7 154.0 82.0 C151.3 76.3 148.0 64.0 150.0 58.0Z" fill="url(#dwc)"/><path d="M146.0 66.0 C148.7 62.3 160.0 62.7 164.0 66.0 C168.0 69.3 169.0 79.0 170.0 86.0 C171.0 93.0 169.7 100.7 170.0 108.0 C170.3 115.3 171.3 123.7 172.0 130.0 C172.7 136.3 172.3 142.3 174.0 146.0 C175.7 149.7 179.7 150.0 182.0 152.0 C184.3 154.0 191.3 156.7 188.0 158.0 C184.7 159.3 166.3 161.3 162.0 160.0 C157.7 158.7 162.3 155.0 162.0 150.0 C161.7 145.0 161.0 137.0 160.0 130.0 C159.0 123.0 158.0 115.0 156.0 108.0 C154.0 101.0 149.7 95.0 148.0 88.0 C146.3 81.0 143.3 69.7 146.0 66.0Z" fill="url(#dwn)"/><g fill="none" stroke="#efe6d6" stroke-opacity=".75" stroke-width="1.4" stroke-linecap="round"><path d="M172 88 l4 4 M168 94 l4 5 M162 100 l3 5"/><path d="M120 98 l-2 5 M110 98 l-2 4 M100 98 l-1 5"/></g><g fill="none" stroke="#2e2620" stroke-opacity=".3" stroke-width="1.5" stroke-linecap="round"><path d="M76 74 C88 84 88 98 80 110"/><path d="M152 74 C162 88 164 104 164 120"/><path d="M60 106 C56 120 54 134 54 148"/><path d="M158 56 C164 64 170 74 170 84"/></g><g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="2" stroke-linecap="round"><path d="M154 76 C162 92 166 110 168 128"/></g><g fill="none" stroke="#2e2620" stroke-opacity=".55" stroke-width="1.2" stroke-linecap="round"><path d="M168 153 v6 M175 154 v5 M56 153 v6 M63 154 v5"/></g><path d="M178.0 44.0 C176.5 41.7 179.0 26.7 181.0 26.0 C183.0 25.3 190.5 37.0 190.0 40.0 C189.5 43.0 179.5 46.3 178.0 44.0Z" fill="#3e342d"/><path d="M186.0 42.0 C185.2 39.3 190.2 26.0 192.0 26.0 C193.8 26.0 198.0 39.3 197.0 42.0 C196.0 44.7 186.8 44.7 186.0 42.0Z" fill="#5b4d42"/><path d="M189 31 L192 40 L194 31" fill="#c9b49a" opacity=".8"/><path d="M168.0 50.0 C169.3 46.7 172.3 42.0 176.0 40.0 C179.7 38.0 186.0 37.3 190.0 38.0 C194.0 38.7 196.3 41.7 200.0 44.0 C203.7 46.3 207.7 49.7 212.0 52.0 C216.3 54.3 223.0 56.2 226.0 58.0 C229.0 59.8 230.0 61.3 230.0 63.0 C230.0 64.7 228.7 66.8 226.0 68.0 C223.3 69.2 217.7 69.0 214.0 70.0 C210.3 71.0 207.0 72.7 204.0 74.0 C201.0 75.3 199.3 77.7 196.0 78.0 C192.7 78.3 187.7 77.7 184.0 76.0 C180.3 74.3 176.7 70.7 174.0 68.0 C171.3 65.3 169.0 63.0 168.0 60.0 C167.0 57.0 166.7 53.3 168.0 50.0Z" fill="url(#dwh)"/><path d="M196 60 C206 58 218 60 228 64 C222 70 210 72 198 72 C194 68 194 63 196 60Z" fill="#e8dfcf" opacity=".85"/><path d="M174 64 C180 72 188 76 198 76" fill="none" stroke="#efe6d6" stroke-opacity=".7" stroke-width="1.4"/><path d="M224 56 C229 56 232 60 231 63 C227 64 223 61 224 56Z" fill="#1a1410"/><path d="M229 66 C222 70 212 71 204 70" stroke="#1a1410" stroke-width="1.5" fill="none" stroke-linecap="round"/><path d="M193 48 C197 45 203 46 206 49" stroke="#1e1712" stroke-width="1.6" fill="none" stroke-linecap="round"/><ellipse cx="199" cy="51" rx="3.2" ry="2.3" fill="#e6a93a"/><circle cx="199.6" cy="51" r="1.4" fill="#120c08"/><circle cx="200.4" cy="50.2" r=".6" fill="#fff"/><path d="M180 44 C188 40 198 40 206 44" stroke="#fff" stroke-opacity=".25" stroke-width="1.8" fill="none" stroke-linecap="round"/></symbol><symbol id="sloth" viewBox="0 0 240 170"><defs><linearGradient id="gsc" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="126"><stop offset="0" stop-color="#5e4026"/><stop offset=".5" stop-color="#8a6240"/><stop offset="1" stop-color="#b48a60"/></linearGradient>
+<linearGradient id="gsn" gradientUnits="userSpaceOnUse" x1="0" y1="80" x2="0" y2="160"><stop offset="0" stop-color="#8a6240"/><stop offset="1" stop-color="#5e4026"/></linearGradient>
+<linearGradient id="gsw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4ead2"/><stop offset="1" stop-color="#b59b6c"/></linearGradient>
+<radialGradient id="gsg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".25"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient></defs><ellipse cx="112" cy="160" rx="96" ry="7" fill="url(#gsg)"/><path d="M122.0 80.0 C126.3 77.0 141.0 78.0 146.0 82.0 C151.0 86.0 151.3 96.3 152.0 104.0 C152.7 111.7 150.7 121.0 150.0 128.0 C149.3 135.0 147.7 141.7 148.0 146.0 C148.3 150.3 155.3 152.0 152.0 154.0 C148.7 156.0 132.3 159.3 128.0 158.0 C123.7 156.7 126.3 151.7 126.0 146.0 C125.7 140.3 127.0 131.7 126.0 124.0 C125.0 116.3 120.7 107.3 120.0 100.0 C119.3 92.7 117.7 83.0 122.0 80.0Z" fill="url(#gsn)"/><path d="M122.0 80.0 C126.3 77.0 141.0 78.0 146.0 82.0 C151.0 86.0 151.3 96.3 152.0 104.0 C152.7 111.7 150.7 121.0 150.0 128.0 C149.3 135.0 147.7 141.7 148.0 146.0 C148.3 150.3 155.3 152.0 152.0 154.0 C148.7 156.0 132.3 159.3 128.0 158.0 C123.7 156.7 126.3 151.7 126.0 146.0 C125.7 140.3 127.0 131.7 126.0 124.0 C125.0 116.3 120.7 107.3 120.0 100.0 C119.3 92.7 117.7 83.0 122.0 80.0Z" fill="#1e140a" opacity=".35"/><path d="M80.0 86.0 C84.7 80.3 102.0 76.0 110.0 78.0 C118.0 80.0 125.3 90.7 128.0 98.0 C130.7 105.3 127.3 115.3 126.0 122.0 C124.7 128.7 120.7 133.0 120.0 138.0 C119.3 143.0 120.7 148.3 122.0 152.0 C123.3 155.7 132.7 158.7 128.0 160.0 C123.3 161.3 99.7 162.0 94.0 160.0 C88.3 158.0 94.3 153.0 94.0 148.0 C93.7 143.0 94.0 136.0 92.0 130.0 C90.0 124.0 84.0 119.3 82.0 112.0 C80.0 104.7 75.3 91.7 80.0 86.0Z" fill="url(#gsn)"/><path d="M80.0 86.0 C84.7 80.3 102.0 76.0 110.0 78.0 C118.0 80.0 125.3 90.7 128.0 98.0 C130.7 105.3 127.3 115.3 126.0 122.0 C124.7 128.7 120.7 133.0 120.0 138.0 C119.3 143.0 120.7 148.3 122.0 152.0 C123.3 155.7 132.7 158.7 128.0 160.0 C123.3 161.3 99.7 162.0 94.0 160.0 C88.3 158.0 94.3 153.0 94.0 148.0 C93.7 143.0 94.0 136.0 92.0 130.0 C90.0 124.0 84.0 119.3 82.0 112.0 C80.0 104.7 75.3 91.7 80.0 86.0Z" fill="#1e140a" opacity=".35"/><path d="M150.0 150.0 C158.0 152.0 160.0 158.0 156.0 162.0 C156.0 157.0 153.0 154.0 149.0 153.0Z" fill="url(#gsw)" stroke="#6e5a3c" stroke-width=".6"/><path d="M155.0 150.0 C163.0 152.0 165.0 158.0 161.0 162.0 C161.0 157.0 158.0 154.0 154.0 153.0Z" fill="url(#gsw)" stroke="#6e5a3c" stroke-width=".6"/><path d="M160.0 150.0 C168.0 152.0 170.0 158.0 166.0 162.0 C166.0 157.0 163.0 154.0 159.0 153.0Z" fill="url(#gsw)" stroke="#6e5a3c" stroke-width=".6"/><path d="M48.0 82.0 C45.0 80.0 38.0 88.7 34.0 94.0 C30.0 99.3 26.0 107.3 24.0 114.0 C22.0 120.7 21.0 129.7 22.0 134.0 C23.0 138.3 27.0 141.3 30.0 140.0 C33.0 138.7 36.3 131.7 40.0 126.0 C43.7 120.3 50.7 113.3 52.0 106.0 C53.3 98.7 51.0 84.0 48.0 82.0Z" fill="url(#gsn)"/><path d="M40.0 96.0 C38.7 88.3 42.3 77.7 48.0 70.0 C53.7 62.3 63.7 54.7 74.0 50.0 C84.3 45.3 99.0 42.7 110.0 42.0 C121.0 41.3 131.3 43.3 140.0 46.0 C148.7 48.7 156.3 53.0 162.0 58.0 C167.7 63.0 171.7 69.3 174.0 76.0 C176.3 82.7 177.3 91.3 176.0 98.0 C174.7 104.7 172.0 112.0 166.0 116.0 C160.0 120.0 149.3 120.7 140.0 122.0 C130.7 123.3 120.0 124.0 110.0 124.0 C100.0 124.0 89.0 123.3 80.0 122.0 C71.0 120.7 62.7 120.3 56.0 116.0 C49.3 111.7 41.3 103.7 40.0 96.0Z" fill="url(#gsc)"/><g fill="none" stroke="#8a6240" stroke-width="3" stroke-linecap="round"><path d="M58.0 112.0 l-1.5 8.0"/><path d="M63.2 114.9 l-0.5 9.0"/><path d="M68.4 113.5 l0.5 10.0"/><path d="M73.6 109.9 l-1.5 11.0"/><path d="M78.8 109.3 l-0.5 8.0"/><path d="M84.0 116.6 l0.5 9.0"/><path d="M89.2 119.0 l-1.5 10.0"/><path d="M94.4 117.0 l-0.5 11.0"/><path d="M99.6 113.5 l0.5 8.0"/><path d="M104.8 113.7 l-1.5 9.0"/><path d="M110.0 117.3 l-0.5 10.0"/><path d="M115.2 119.0 l0.5 11.0"/><path d="M120.4 116.3 l-1.5 8.0"/><path d="M125.6 113.2 l-0.5 9.0"/><path d="M130.8 114.2 l0.5 10.0"/><path d="M136.0 117.8 l-1.5 11.0"/><path d="M141.2 118.8 l-0.5 8.0"/><path d="M146.4 111.7 l0.5 9.0"/><path d="M151.6 109.0 l-1.5 10.0"/><path d="M156.8 110.7 l-0.5 11.0"/><path d="M162.0 114.3 l0.5 8.0"/><path d="M167.2 114.5 l-1.5 9.0"/></g><path d="M48.0 86.0 C52.7 80.3 70.0 76.0 78.0 78.0 C86.0 80.0 93.3 90.7 96.0 98.0 C98.7 105.3 95.3 115.3 94.0 122.0 C92.7 128.7 88.7 133.0 88.0 138.0 C87.3 143.0 88.7 148.3 90.0 152.0 C91.3 155.7 100.7 158.7 96.0 160.0 C91.3 161.3 67.7 162.0 62.0 160.0 C56.3 158.0 62.3 153.0 62.0 148.0 C61.7 143.0 62.0 136.0 60.0 130.0 C58.0 124.0 52.0 119.3 50.0 112.0 C48.0 104.7 43.3 91.7 48.0 86.0Z" fill="url(#gsn)"/><path d="M146.0 80.0 C150.3 77.0 165.0 78.0 170.0 82.0 C175.0 86.0 175.3 96.3 176.0 104.0 C176.7 111.7 174.7 121.0 174.0 128.0 C173.3 135.0 171.7 141.7 172.0 146.0 C172.3 150.3 179.3 152.0 176.0 154.0 C172.7 156.0 156.3 159.3 152.0 158.0 C147.7 156.7 150.3 151.7 150.0 146.0 C149.7 140.3 151.0 131.7 150.0 124.0 C149.0 116.3 144.7 107.3 144.0 100.0 C143.3 92.7 141.7 83.0 146.0 80.0Z" fill="url(#gsn)"/><path d="M174.0 150.0 C182.0 152.0 184.0 158.0 180.0 162.0 C180.0 157.0 177.0 154.0 173.0 153.0Z" fill="url(#gsw)" stroke="#6e5a3c" stroke-width=".6"/><path d="M179.0 150.0 C187.0 152.0 189.0 158.0 185.0 162.0 C185.0 157.0 182.0 154.0 178.0 153.0Z" fill="url(#gsw)" stroke="#6e5a3c" stroke-width=".6"/><path d="M184.0 150.0 C192.0 152.0 194.0 158.0 190.0 162.0 C190.0 157.0 187.0 154.0 183.0 153.0Z" fill="url(#gsw)" stroke="#6e5a3c" stroke-width=".6"/><clipPath id="gsk"><path d="M40.0 96.0 C38.7 88.3 42.3 77.7 48.0 70.0 C53.7 62.3 63.7 54.7 74.0 50.0 C84.3 45.3 99.0 42.7 110.0 42.0 C121.0 41.3 131.3 43.3 140.0 46.0 C148.7 48.7 156.3 53.0 162.0 58.0 C167.7 63.0 171.7 69.3 174.0 76.0 C176.3 82.7 177.3 91.3 176.0 98.0 C174.7 104.7 172.0 112.0 166.0 116.0 C160.0 120.0 149.3 120.7 140.0 122.0 C130.7 123.3 120.0 124.0 110.0 124.0 C100.0 124.0 89.0 123.3 80.0 122.0 C71.0 120.7 62.7 120.3 56.0 116.0 C49.3 111.7 41.3 103.7 40.0 96.0Z"/></clipPath><g clip-path="url(#gsk)" fill="none" stroke-linecap="round"><g stroke="#3a2614" stroke-opacity=".3" stroke-width="1.3"><path d="M94.0 62.7 q-1.7 3.8 -3.7 7.6"/><path d="M98.4 57.4 q-1.9 3.5 -4.0 7.0"/><path d="M159.5 87.5 q1.9 3.3 2.0 6.6"/><path d="M150.1 70.8 q-1.5 2.8 -3.4 5.6"/><path d="M145.7 64.5 q0.6 3.7 -0.1 7.3"/><path d="M104.9 72.2 q-0.2 3.7 -1.3 7.3"/><path d="M143.4 94.5 q0.3 3.0 -0.5 6.0"/><path d="M151.9 96.3 q1.9 3.1 2.1 6.2"/><path d="M103.9 97.9 q-0.0 2.8 -1.1 5.6"/><path d="M130.2 98.3 q1.5 3.6 1.4 7.3"/><path d="M127.9 111.6 q-0.9 4.1 -2.4 8.3"/><path d="M130.2 55.3 q-1.3 3.4 -3.1 6.8"/><path d="M66.2 98.6 q-1.0 2.8 -2.6 5.5"/><path d="M146.0 104.1 q-0.3 3.1 -1.5 6.1"/><path d="M152.8 109.5 q-1.3 2.8 -3.1 5.6"/><path d="M84.5 82.1 q-0.9 3.7 -2.5 7.4"/><path d="M141.9 104.7 q-0.4 4.1 -1.7 8.2"/><path d="M70.9 90.8 q-1.7 2.6 -3.8 5.2"/><path d="M77.0 73.7 q-2.0 2.6 -4.2 5.2"/><path d="M75.6 68.6 q-0.5 3.2 -1.9 6.4"/><path d="M149.1 111.6 q-0.1 3.4 -1.1 6.9"/><path d="M70.7 73.9 q1.3 3.0 1.1 6.1"/><path d="M115.5 62.5 q-1.9 3.6 -4.0 7.2"/><path d="M144.6 101.5 q-1.1 4.0 -2.7 8.0"/><path d="M97.3 55.7 q-0.9 2.6 -2.4 5.1"/><path d="M160.3 75.1 q-1.1 2.9 -2.7 5.9"/><path d="M81.5 90.2 q1.4 4.3 1.2 8.6"/><path d="M94.9 100.4 q-0.4 4.4 -1.7 8.9"/><path d="M159.4 96.0 q-1.5 2.8 -3.4 5.7"/><path d="M129.0 74.3 q-1.5 3.6 -3.4 7.2"/><path d="M161.9 91.7 q1.7 3.6 1.8 7.1"/><path d="M151.5 101.9 q-1.0 2.9 -2.6 5.8"/><path d="M85.3 88.0 q-0.3 3.0 -1.5 6.0"/><path d="M104.2 107.2 q0.1 3.5 -0.8 7.0"/><path d="M78.1 81.5 q0.2 4.0 -0.6 7.9"/><path d="M114.4 86.2 q-1.6 4.1 -3.5 8.1"/><path d="M86.1 70.1 q0.0 4.0 -1.0 8.1"/><path d="M139.8 106.9 q0.5 3.4 -0.3 6.8"/><path d="M113.8 94.2 q0.1 3.4 -0.8 6.8"/><path d="M158.9 94.6 q1.8 4.3 1.8 8.5"/></g><g stroke="#d9b98c" stroke-opacity=".3" stroke-width="1.2"><path d="M104.6 102.0 q-1.1 2.7 -2.8 5.5"/><path d="M117.5 57.6 q-1.2 2.6 -2.9 5.2"/><path d="M133.0 88.5 q-0.2 3.7 -1.3 7.3"/><path d="M159.2 81.5 q-1.8 3.8 -3.8 7.7"/><path d="M151.5 58.7 q0.2 3.4 -0.7 6.8"/><path d="M104.0 75.4 q1.8 3.6 1.9 7.3"/><path d="M114.1 89.8 q-1.8 3.9 -3.9 7.7"/><path d="M70.7 75.1 q1.5 2.6 1.4 5.1"/><path d="M133.1 69.1 q-1.3 3.2 -3.1 6.5"/><path d="M115.9 99.2 q-1.1 3.2 -2.8 6.3"/><path d="M132.7 109.5 q1.7 3.4 1.8 6.8"/><path d="M128.6 100.4 q0.6 2.7 0.0 5.3"/><path d="M142.1 97.5 q-1.3 3.5 -3.1 6.9"/><path d="M155.0 100.8 q1.3 2.8 1.1 5.6"/><path d="M155.6 74.5 q0.3 3.4 -0.5 6.8"/><path d="M62.0 79.5 q-2.0 2.9 -4.2 5.7"/></g></g><g fill="none" stroke="#e6cfa8" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"><path d="M80 52 C104 44 128 44 150 52"/></g><path d="M166.0 66.0 C166.3 62.0 171.7 58.0 176.0 56.0 C180.3 54.0 187.0 53.3 192.0 54.0 C197.0 54.7 202.0 57.3 206.0 60.0 C210.0 62.7 213.7 66.7 216.0 70.0 C218.3 73.3 220.3 77.3 220.0 80.0 C219.7 82.7 217.3 85.0 214.0 86.0 C210.7 87.0 204.7 86.3 200.0 86.0 C195.3 85.7 190.3 85.0 186.0 84.0 C181.7 83.0 177.3 83.0 174.0 80.0 C170.7 77.0 165.7 70.0 166.0 66.0Z" fill="url(#gsc)"/><path d="M200 76 C208 74 216 76 220 80 C214 86 204 86 198 84Z" fill="#3a2614" opacity=".55"/><ellipse cx="217" cy="76" rx="2.4" ry="1.8" fill="#1a110a"/><path d="M184 70 C186 62 196 60 202 66 C198 72 190 74 184 70Z" fill="#3a2614" opacity=".45"/><path d="M188 66 C191 63 196 63 198 66" stroke="#1a110a" stroke-width="1.4" fill="none" stroke-linecap="round"/><circle cx="193.5" cy="68" r="1.9" fill="#1a110a"/><circle cx="194.1" cy="67.4" r=".6" fill="#fff"/><path d="M176 60 C178 56 182 55 184 58" fill="#4a321c"/></symbol><symbol id="claw" viewBox="0 0 100 100"><defs><linearGradient id="loCk" x1="20" y1="20" x2="80" y2="90" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e9d9b8"/><stop offset=".45" stop-color="#b99363"/><stop offset=".8" stop-color="#6e4e2c"/><stop offset="1" stop-color="#3e2a16"/></linearGradient><linearGradient id="loCb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f4ead3"/><stop offset="1" stop-color="#c9ad7c"/></linearGradient></defs><ellipse cx="54" cy="93" rx="30" ry="3.6" fill="#3a2410" opacity="0.16"></ellipse><path d="M34.28 36.78 L36.11 35.84 L37.88 35.02 L39.61 34.30 L41.30 33.69 L42.95 33.18 L44.57 32.76 L46.16 32.43 L47.71 32.19 L49.23 32.03 L50.73 31.96 L52.20 31.97 L53.64 32.07 L55.06 32.24 L56.45 32.49 L57.82 32.82 L59.17 33.23 L60.49 33.72 L61.78 34.30 L63.05 34.95 L64.29 35.68 L65.49 36.50 L66.66 37.40 L67.79 38.38 L68.87 39.43 L69.91 40.57 L70.90 41.79 L71.83 43.08 L72.71 44.44 L73.52 45.88 L74.27 47.39 L74.94 48.96 L75.54 50.61 L76.07 52.31 L76.51 54.07 L76.87 55.89 L77.13 57.77 L77.31 59.69 L77.38 61.66 L77.36 63.68 L77.23 65.74 L77.00 67.83 L76.66 69.96 L76.20 72.11 L75.62 74.29 L74.93 76.49 L74.11 78.71 L73.16 80.94 L72.09 83.18 L70.87 85.42 L69.51 87.65 L70.49 88.35 L72.12 86.25 L73.66 84.13 L75.09 81.99 L76.41 79.84 L77.63 77.67 L78.74 75.49 L79.74 73.29 L80.63 71.09 L81.41 68.87 L82.09 66.65 L82.67 64.42 L83.14 62.19 L83.50 59.96 L83.76 57.74 L83.91 55.52 L83.95 53.32 L83.89 51.12 L83.73 48.94 L83.46 46.78 L83.08 44.64 L82.59 42.53 L82.00 40.45 L81.31 38.40 L80.50 36.40 L79.59 34.43 L78.57 32.51 L77.44 30.64 L76.20 28.83 L74.86 27.08 L73.41 25.40 L71.85 23.80 L70.18 22.27 L68.41 20.84 L66.54 19.49 L64.57 18.24 L62.49 17.10 L60.33 16.08 L58.07 15.17 L55.73 14.39 L53.30 13.73 L50.80 13.21 L48.23 12.84 L45.59 12.60 L42.89 12.51 L40.13 12.58 L37.33 12.79 L34.47 13.16 L31.58 13.69 L28.65 14.38 L25.72 15.22Z" fill="url(#loCk)" stroke="#4a3219" stroke-width="1.1" stroke-linejoin="round"></path><g fill="none" stroke="#3e2a16" stroke-opacity=".3" stroke-width=".9"><path d="M44.5 32.3 Q46.9 22.5 42.9 13.0"/><path d="M53.8 31.6 Q58.6 24.5 58.0 15.6"/><path d="M62.0 34.0 Q68.2 29.9 70.0 22.6"/><path d="M70.2 40.4 Q76.1 39.9 79.3 34.6"/><path d="M75.7 50.6 Q80.1 52.7 83.5 49.0"/></g><path d="M37.15 28.70 L40.02 27.88 L42.81 27.29 L45.53 26.92 L48.16 26.76 L50.71 26.81 L53.19 27.05 L55.57 27.48 L57.88 28.10 L60.09 28.89 L62.22 29.86 L64.25 31.00 L66.18 32.31 L68.01 33.77 L69.72 35.39 L71.32 37.17 L72.79 39.08 L74.12 41.14 L75.31 43.33 L76.35 45.63 L77.23 48.06 L77.95 50.59 L78.49 53.23 L78.85 55.95 L79.03 58.76 L79.00 61.64 L78.77 64.59 L78.34 67.59 L77.68 70.63 L76.80 73.72 L75.68 76.82" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="2.2" stroke-linecap="round"></path><ellipse cx="27" cy="30" rx="13" ry="11" transform="rotate(-30 27 30)" fill="url(#loCb)" stroke="#8a6a3e" stroke-width="1"/><ellipse cx="25" cy="28" rx="6" ry="4.5" transform="rotate(-30 25 28)" fill="#fff" opacity=".35"/></symbol>
   </defs>
 </svg>
 
@@ -543,9 +662,9 @@ const COURSE = {
   chest: "ice",   // the treasure chest gets this course's details (snow, icicles)
   lessons: [
     { id:"mammut", it:"Il mammut lanoso", en:"The woolly mammoth", min:6, ready:true },
-    { id:"smilodon", it:"La tigre dai denti a sciabola", en:"The sabre-toothed cat", min:6, ready:false },
-    { id:"orso", it:"L'orso delle caverne", en:"The cave bear", min:5, ready:false },
-    { id:"megacero", it:"Il cervo gigante", en:"The giant deer", min:6, ready:false }
+    { id:"smilodonte", it:"La tigre dai denti a sciabola", en:"The sabre-toothed cat", min:6, ready:true },
+    { id:"bradipo", it:"Il bradipo gigante", en:"The giant ground sloth", min:6, ready:true },
+    { id:"metalupo", it:"Il metalupo", en:"The dire wolf", min:6, ready:true }
   ]
 };
 
@@ -557,7 +676,7 @@ const OPTIONS = [
 const RIGHT = 2;
 
 /* Each step is revealed by one tap on Continue. */
-const STEPS = [
+let STEPS = [
   { type:"hero", cta:"Inizia" },
   { type:"warmup", cta:"Continua" },
   { type:"story", cta:"Continua", blocks:[
@@ -628,7 +747,7 @@ const STEPS = [
 ];
 
 /* five warm-up words */
-const WARM = [
+let WARM = [
   { it:"il mammut", en:"the mammoth", c:["#3f7fa3","#1d4a6b","#163a55"] },
   { it:"la neve", en:"the snow", c:["#6cb3cf","#3b84a6","#2b6a88"] },
   { it:"il pelo", en:"the fur", c:["#c9774a","#9a4e2a","#7b3d20"] },
@@ -637,28 +756,38 @@ const WARM = [
 const FLAKE = '<svg class="flake" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 3 3-3M9 20l3-3 3 3"/></svg>';
 
 /* the three dots on the mammoth photo (x, y in % of the photo) */
-const SPOTS = [
+let SPOTS = [
   { x:24, y:34, side:"t", it:"le zanne", en:"the tusks" },
   { x:48, y:62, side:"l", it:"la proboscide", en:"the trunk" },
   { x:74, y:44, side:"t", it:"il pelo lungo", en:"the long fur" }
 ];
 const SIDE = { t:"translate(-50%, calc(-100% - 16px))", b:"translate(-50%, 16px)", l:"translate(calc(-100% - 16px), -50%)", r:"translate(16px, -50%)" };
 const FOX_SRC = "../../images/48a74b311806.svg";
-const NEXT_LESSON_URL = null;   /* set to the lesson 2 address when it exists */
-const NEXT = { it:"La tigre dai denti a sciabola", en:"The sabre-toothed cat", img:"../../images/ig-smilo-model-nhm.jpg", pos:"35% 42%", alt:"Una tigre dai denti a sciabola ruggisce: un modello al Natural History Museum di Londra", credit:"John Cummings · CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_(Smilodon_fatalis)_reconstruction,_Natural_History_Museum,_London,_Mammals_Gallery.JPG",
+let NEXT_LESSON_URL = null;   /* set below from LESSON.nextId */
+let NEXT = { it:"La tigre dai denti a sciabola", en:"The sabre-toothed cat", img:"../../images/ig-smilo-model-nhm.jpg", pos:"35% 42%", alt:"Una tigre dai denti a sciabola ruggisce: un modello al Natural History Museum di Londra", credit:"John Cummings · CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_(Smilodon_fatalis)_reconstruction,_Natural_History_Museum,_London,_Mammals_Gallery.JPG",
   qEn:"Why did so many sabre-toothed cats end up in a lake of tar?" };
-const DISCOVERY = {
+let DISCOVERY = {
   id:"animali-glaciali/mammut-lanoso:fact", it:"La zanna di mammut", en:"The mammoth tusk",
   fact:"Una zanna poteva essere lunga quattro metri.", factEn:"A tusk could be four metres long."
 };
 
-const WORDS = [
+let WORDS = [
   { it:"il mammut", en:"the mammoth" },
   { it:"il pelo", en:"fur, hair" },
   { it:"le zanne", en:"the tusks" },
   { it:"il cucciolo", en:"baby animal, cub" },
   { it:"era · aveva", en:"was · had" }
 ];
+/* lesson 1's own settings (lessons 2–4 have theirs in MORE, further down) */
+let LESSON = { id:"mammut", n:1, it:"Il mammut lanoso", en:"The woolly mammoth", sym:"mammoth", key:"lingualecta:iceage:v4",
+  found:"zanna", kind:"object", loot:"tusk", nextId:"smilodonte", spotPhoto:"mammut", addSay:"Aggiunta alle tue scoperte!",
+  note:{ title:"era · aveva", rule:"Per un animale che non c'è più usiamo era e aveva.", ruleEn:"For an animal that no longer exists we use “was” (era) and “had” (aveva).", hl:["era","aveva"],
+    pairs:[ { w:"era", m:"was", ex:"Il mammut era grande.", exEn:"The mammoth was big.", hl:["era"] }, { w:"aveva", m:"had", ex:"Il mammut aveva il pelo lungo.", exEn:"The mammoth had long fur.", hl:["aveva"] } ] },
+  app:{ id:"animali-glaciali/mammut-lanoso:fact", kind:"fact", lessonId:"animali-glaciali/mammut-lanoso", title:"La zanna di mammut",
+      fact:"A mammoth tusk could be up to four metres long.", topic:"Natura", place:"Siberia", era:"Era glaciale", href:"/courses/animali-glaciali",
+      image:{ src:"images/ig-mammut-909a3b.jpg", alt:"A life-size model of a woolly mammoth with long brown hair and curved tusks", title:"Woolly mammoth model Royal BC Museum in Victoria.jpg",
+        creator:"Thomas Quine", license:"CC BY 2.0", sourceUrl:"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg" } } };
+
 
 /* tap-to-translate glossary (lower case) */
 const GLOSS = {
@@ -735,24 +864,367 @@ const WMAP = {"W":800,"H":305,"sphere":"M179.8,-5.9L400,-5.9L620.2,-5.9L630.1,-5
 const WRMAP = {"S":400,"land":"M168.3,117.7L169.3,117.5L170.3,117.1L171.2,117.1L172.1,117.4L173,117.4L174,117L174.7,117.1L175.4,117.5L178.2,118.3L178.7,118.6L179.5,119.6L180,120L180.5,120.6L181,121.5L181.9,122.6L183.4,123.8L183.7,124.2L183.9,125.1L183.7,126.1L181.6,128L180,128.5L177,128.8L172.8,130.1L171,130.4L170.5,130.3L169.1,129.2L167.4,128.6L166.6,128.9L164.9,130.3L161.6,130.4L159.6,131.3L159.2,131.3L158.6,127.6L158.5,126.7L159,125.6L160.1,124.2L160.6,123.2L163,121.6L165.2,119.3L166.3,119L167.5,118ZM231.5,276.5L231.7,277L232.6,276.9L233.9,277L235.4,277.4L236.8,277.1L238.5,275.5L239.5,275L240.6,274.8L241.8,275L243,275.7L243.5,276.1L243.9,276.9L244.2,277.9L244.6,278.6L246.8,279.3L248.2,279.5L248.5,280L248.9,280.6L250.1,281L251.3,280.7L251.9,280.8L254,280.7L256.5,281.1L256.3,283.1L255.6,284L253.2,284L251,284.5L250.1,285.6L249.4,286.9L249.4,288.1L249,288.7L248.5,289L248.1,288.4L247.4,286.4L246.9,285.8L246.5,285.5L245.3,284.9L244.2,284.6L243.5,284.6L242.9,283.9L242.6,282.9L242.1,282.4L241.2,281.7L240.2,281.2L237.2,280.1L236.3,280L235.3,280.2L234.3,280.8L233.4,281.8L232.4,282.5L231.3,282.7L230.3,282.4L229.3,281.6L228.8,281L228.5,279.9L228.5,278.9L228.5,277.9L228.9,275.4L229.8,274.9ZM287.6,336.2L288.6,337L289.1,337L290.6,336.5L291.2,336.6L291.7,337L292.2,337.6L292.4,338.7L292.3,339.8L292.6,341.1L292.6,341.8L293.5,342.5L294,343.5L294.2,344.7L292.5,345.3L290.8,345.7L289.4,346.7L289.1,347.3L289.5,348.2L289.1,348.4L288.7,348.3L287.8,347.6L287,347.3L284.1,347.1L280.2,345.2L278.6,344.9L276.9,343.4L275.2,341.4L276.1,340.9L277,340.7L281.1,340.4L281.4,338.8L281.9,338.3L283.1,337.7L284.3,336.7L284.8,336.6L285.4,336.9L286.5,336.2L287,336ZM30.4,-5L30.5,-4.9L32.2,-3.2L32.3,-1.8L32.5,-0.9L32.6,-0.1L33.2,-0.2L33.9,-0.6L34.3,-0.5L34.5,-0.2L31.4,2.9L30.9,3.1L29.2,3.3L26.3,3.1L25,2.8L22.7,1.3L19.8,-1.3L19.2,-2.4L19.1,-3.2L19,-5L30.4,-5ZM-5,45.1L-4.5,46L-4,48.1L-4.1,50.4L-4.4,51.2L-4.9,52.2L-5,52.2L-5,45.1ZM-5,64.5L-4.6,64.8L-3.2,67.7L-2.9,69.5L-3.2,73.9L-3.9,73.9L-5,73.6L-5,64.5ZM-5,74.3L-2.8,78.5L-1.2,79.4L2.9,80.8L4.8,81.9L9.2,82.1L13.3,82.9L16.5,84.6L18.8,84.4L23.3,86.7L27.5,89.2L30.6,91.5L33.6,95.2L36.2,99.5L37.3,103.1L37.4,104.1L37.3,106.2L36.9,107.9L36.3,110.1L35.4,111.7L34.4,112.6L33.4,113.8L32.7,115.6L31,117.5L31,119.3L32.4,121.1L35.7,124.1L36.4,125.5L35.4,128.3L34.8,130.7L33.4,135.2L33.6,136.6L34.3,138.1L33.9,139.7L30.6,143.7L29.4,144.3L27.9,145.2L29.7,145.4L31.3,144L33.5,141.3L34.5,141.1L35.4,140.3L36.6,137.3L37,134.5L37.8,132.7L38.7,131.3L42.6,129.3L44.5,128.6L46.1,128.4L50,129.2L52,129.2L53.7,130.3L55.1,130.7L56.9,130.6L58.2,131.4L59.8,134.3L67.8,137.5L69,138.7L74.3,141.3L74.8,141.4L76.3,140.8L81.1,138.2L82.6,138.9L83,139.7L83.3,141.3L83.7,142.4L83.5,145.1L83.1,148.6L83.7,149.4L84.8,150L86.9,151.9L89,154.2L88.9,157.5L89.6,160.4L92.8,161L96.3,161.2L100.5,157.7L100.9,155.9L100.7,153.2L100.1,150.5L100.1,146.5L97.5,145L98,143.9L99.4,142.9L100.9,141L101.4,139.5L101.9,136.1L104.4,137L106.8,137.9L111.3,140.5L115.1,141.9L117,143.3L118.1,144.6L119.4,145.7L120.3,143.9L121,143.5L122.7,145L124.1,145.6L126.7,145.9L129.8,146.9L133.3,147.4L136.5,147L137.6,147.4L138.8,148.2L140.6,150.4L143.8,153.3L147,154.4L150.4,157.1L153.9,158.4L156.6,160L157,160.5L157,161.2L157.2,161.9L159.4,162.8L163.1,168.1L164.1,168.8L164.1,168.8L165.4,169.7L166.8,170.6L167.4,170.4L167.7,170.5L168.5,171.8L169,172.3L171.8,174L173.1,175.6L174.1,177.5L173.6,177.1L172.6,175.9L172.6,177.2L172.9,178.2L174.5,179.2L176.1,180L177.1,180.9L177.5,181.6L177.6,182.9L177.3,184.1L178.3,183.7L179.3,182.7L178.8,181.9L175.9,178.9L175.3,177.9L176.1,178.5L180.2,182.3L181.3,183.7L180.8,183.9L180.4,184.7L180.7,185.1L181.3,184.8L182.1,184.7L182.9,185.2L183.8,186.2L185.7,187.3L197.4,196.4L197.6,197.9L198,198.7L198.2,199.6L198.2,201.1L197.1,202.9L198.8,202.7L199.1,202.5L199.5,201.7L200,201.3L200.6,201.8L201.2,203L201,204.6L200.5,206L200.5,208.2L200.9,210L201.3,210.8L201.7,211.7L201.8,214.4L201,215.5L200.6,217.6L201.1,217.8L202.6,218L203.1,218.4L204,219.3L204.2,220.2L204.4,221.4L204.7,222.6L204.9,223.2L205.1,223.1L206,221.5L206.4,221L207.3,220.5L207.9,222.4L207.6,225.4L207.9,225.4L208.1,225.1L208.4,224.3L208.9,223.8L209.4,222.7L209.8,221.3L209.3,220.2L208.6,219.5L207.2,219.2L206.4,218.4L206.1,217.4L206.8,217L207.5,216.2L207.9,214.4L207.7,213.4L207.6,212.5L207.2,211.1L206.6,210.3L205.6,210L205.2,209.2L204.5,209.2L203.8,209L203.5,208.8L203.5,208.2L204.3,208L208.7,207.8L210.3,207L211,207.2L211.8,207.8L214.4,208.4L214.3,208.8L213.9,209.1L213.2,210.8L213,211.7L213,212.9L213.7,213L214.4,212.5L214,211.6L213.9,210.5L214.2,210L214.5,209.9L215.2,210.7L216,210.9L218.5,211.2L219.3,211L219.5,210.6L219,210.1L215.6,209.1L215.6,208.5L218.6,209.2L220,209.8L221.4,210.3L223.3,210L225.2,210.7L227.1,212.9L228.9,215.7L230.7,217.3L232.5,218.4L235.7,221.6L236.1,221.9L236.4,222.4L235.9,223L235.5,223.9L236.4,223.2L237.4,222.7L237.9,222.8L238.3,223.2L238.7,223.9L238.9,224.6L238.5,225.2L241.4,225.1L242.3,225.5L242.9,227.1L242.2,228.4L241.6,228.2L241.1,227.8L240.7,227.8L239.4,228.4L237.6,230.1L236.6,231.5L236.4,232.4L236.8,234.6L236.7,235.7L235.9,236.4L233.9,236.2L233.1,235.8L232,235.2L231.1,234.5L229.8,233.2L229.4,233.1L229.2,233.4L229.6,234.2L230.5,235.3L232,236.6L232.8,238.1L232.4,238.9L231.9,239.1L231.5,239.1L230.2,238.7L229.3,238.6L226.7,239.2L225.7,239.6L225.4,239.3L225.3,238.7L223.8,238.2L222.9,238.2L222.5,238L222.2,237.3L221.2,236.3L219.8,236L218.8,235.9L218.3,236.2L220.3,237.5L222,239.7L221.7,240.2L221.5,240.7L222.5,240.7L223.1,240.5L223.3,241.1L222.9,243.6L222.6,244.1L219.6,244.8L220.4,245.2L221.2,245.3L222,245.1L222.8,245.6L223.4,247.1L223.6,248.7L222.9,249.6L222.1,250.4L220.5,251.6L218.8,252.2L217.9,252.1L217.1,252.4L216.5,253L216.4,253.6L217.1,253.2L217.9,253.3L218.8,254L218.7,254.6L218,255.3L217.8,255.8L218.1,256.6L218.1,257.3L218.5,257.7L219.4,257.8L220.5,258.2L221.7,258.9L222.1,259.4L222.5,260.2L222.7,261.1L222.5,261.5L220,261.7L219.6,261.6L219.4,260.6L219.1,259.9L218.1,259.4L217.7,259.8L218.1,262.5L217.7,263.3L217.3,264L216.1,264.4L215,264.2L214.1,262.9L214.1,261.8L214.7,261.1L214.6,260.2L214.4,259.2L213.9,260.4L213.2,261.4L212.1,262.8L211.6,262.9L211,262.8L209.6,261.9L208.6,261.1L206.9,258.6L205.9,257.4L203.7,255.8L201.5,254.6L199.7,253.9L198.7,254L197.8,254.3L196.6,254.1L196.2,253.8L195.9,253.2L195.6,252.8L193.9,251.2L192.8,249.9L192.7,249L193,248L192.8,245.4L192.3,243L190.9,240.6L187.1,239L184.1,237.9L183,237.6L182,237.8L179.3,239.6L177.5,239.9L172.4,239.7L171.6,239.5L170.9,238.6L170.8,237.4L171.1,235.4L171.1,234.5L170.9,234.2L170.7,234.2L169.7,233.3L168.9,231.9L168.3,230.4L167.9,228.4L168.6,228.4L169.4,228.9L169.6,228.5L170,226.7L170.7,225.9L171,225.3L171.5,223L171.7,221.3L170.9,222.1L169.7,224.4L169.1,225.1L168.7,225.4L168.3,225.5L167.4,225L166.8,224.3L167,222.1L166.7,221.5L166.4,221.9L166.2,222.7L165.4,222.8L165,223.1L165.1,224.5L164.9,225.6L164.1,226L162.6,226.1L162.1,225L161.5,226.5L161,228.3L160.8,230.6L161.1,232.6L161.8,233.5L163.3,235.1L163.9,236.1L164,237.4L163.8,238.5L162.9,239.9L162.3,241.1L161.1,243.8L160.4,244.9L157.7,247.1L156.2,247.6L154.6,249.8L152.7,251.6L150.1,252.2L145.9,254.8L144.3,255.2L142.5,253.6L138,252.2L136.7,250.8L135,247.5L134.4,247L133.9,245.7L131.6,244L129.3,244.6L127.6,243.7L127,244.1L127.8,244.7L129.4,245.3L131.9,245.4L132.7,245.8L133.3,247L133.9,248.8L133.1,249.8L132.4,250.1L130.6,248.6L128.2,248.5L127.2,248L124.4,245.5L121.7,247.5L118.3,248.2L115.7,247.9L110.8,249L112,249.2L115.6,248.5L117.6,248.8L120.6,248.5L122.3,247.9L123.1,247.3L124.2,246.6L125.1,247.1L125.6,248L125.9,249.3L126.1,250.9L125.4,251.7L124.8,252L124,253L127.4,251.5L129.1,252.9L130.1,252.9L132.1,251.4L135.1,250.7L135.4,250.9L135.6,251.5L134.8,254.7L134.7,257.3L136.5,260.4L138.6,262.3L139.4,262.4L140.2,262.2L140.7,260.7L141.3,259.7L141.9,260.8L142.4,261.9L143,264.6L142.9,265.4L142.5,267L143.2,267.7L144.2,268L144.3,270.5L144.3,274.1L143.8,274.3L143.3,274.3L141.6,275L141.8,275.7L143.4,276.2L143.8,276.9L143.3,278.5L143.3,279.3L143.9,279.5L144.4,278.6L144.4,277.2L144.6,276.6L145.5,279.6L145.4,280.6L146.2,282L148.8,284.1L149.2,285L149.2,286.4L148.5,286.7L147.8,287.6L148.1,289.1L148.7,290.2L149.8,290.7L150.2,292.6L150.1,294.3L149.1,295.7L147.2,297.6L146.1,298.3L145.5,299.7L145.3,301.2L144.6,301.1L143.9,300.4L135.6,295.7L132.4,294.6L129.5,294.1L129,293.8L129.2,292.9L129.4,292.1L130,291.2L129.9,290.3L129.5,290.1L129.1,290.8L128.3,290.7L127.6,289.8L127,290L126.6,291L126.3,291.6L126.2,292.3L126.5,292.9L128.1,293.8L127.7,294.4L125.3,294.6L123.4,295L120.7,296.5L119.5,297.7L112.5,299.9L110.7,300.8L110,300.8L109.1,301L108.2,302.2L104.2,303.5L103.4,303.2L102.2,304.6L101.2,305.4L99,305.1L97.6,305.3L94.2,307.1L92.5,306L89.8,308.7L86.8,311.2L86.1,311.1L84.5,309.5L83.9,310L83.9,311.3L84.4,312.7L83.9,312.9L83.2,312.4L82.7,312.3L82.2,312.6L82.1,313.5L80.8,314.4L80,314.3L79,314.5L78.5,315.4L78.5,316.6L76.6,317.4L74.9,318.8L74.2,318.9L73.3,319.5L72.3,319.8L71.4,319.5L68.6,321.3L62.6,324.1L61.1,324.2L59,325L58.6,325.7L58.4,326.7L57.3,328.2L55.5,332.1L55.1,332.8L54.4,333.5L52.6,332.6L51.3,330.7L50.9,329.8L50.9,328.9L51.1,327.5L50.9,326.8L50.6,326.4L49.5,322.6L46.8,319.5L46.5,318.6L42.2,318.1L41.1,317.8L39.3,316.7L36.1,316.2L32.1,316.4L30.7,316.9L26.6,317L23.6,318.1L16.8,323.5L15.2,324.6L14.6,324.7L13.7,324.6L13.8,323.1L14,322L14.9,320L16,318.4L17.5,315.4L18,314.2L18.8,313L17.2,312.6L14.3,314.2L10.2,315.4L8.5,315.5L6.8,316.4L5.9,316.3L4.7,316.5L3.7,319.3L2.7,320.8L2,320.9L1,320.6L0.5,319.8L0.2,317.1L-0.7,315.4L-1.5,314.9L-2.2,315L-3.9,316.1L-5,316.8L-5,315.8L-5,315.8L-4.9,315.6L-5,315.4L-5,297L-5,297L-4.4,296.9L-3,296.6L-3.7,294L-3,293.1L-2.5,292.6L0.7,291.1L2.4,289.5L2.6,288.6L2.6,288L1.4,286.6L2.3,284.9L3.2,283.5L4.9,282.6L6.3,279.7L7.5,276.5L10.2,272.2L11.2,271.4L14.7,270L15.4,270.2L17,271.6L18.9,272.7L19.4,273.7L19.8,273.1L19.9,272.3L20.6,272.1L21.7,272.9L21.8,271.9L18.9,270.4L17,268.7L15.7,266L14.6,265L13.2,264.7L4.3,264.6L3.6,265.2L2.9,266.1L2.9,267.9L2.2,268.4L1.7,268.7L0.9,269.6L-0.2,271.4L-0.8,273.4L-2.8,276L-3.6,277.8L-2.2,279.5L-2,280.4L-2.8,281.2L-3.6,281.7L-4.3,282.3L-4.8,282.4L-5,282.4L-5,74.3ZM44.7,102.5L44.1,102.6L43.3,102L43.2,101.3L43.8,99.9L43.9,99.7L44.5,100.2L44.7,101.2ZM90.7,144.3L88.8,143.9L85.5,141.1L84.4,139.8L83.7,138.3L82.8,137.1L82.7,136.7L83.1,136.1L83.6,135.6L85.3,134.5L86.3,134.2L87.4,134.3L93.5,138.7L93.6,139.3L93.6,139.8L93.2,140.8L92.6,140.8L92.2,141.4L91.4,143.4L91.2,143.9ZM222.3,340.6L224.5,341.8L225.9,341.6L227,342.7L227.5,343.5L225.9,343L223.5,343.1L220.2,340.6L219,340L219.2,338.5L220.5,337.7L221.1,339.7ZM252.6,403.9L251.5,404.9L250.5,404.7L250.1,404L250.1,403.7L253,402.7ZM345.9,361.7L345.2,362.2L344.4,362.2L343.3,360.4L343.8,360.3L344.5,358.8L346.5,357.3L347,357ZM34.7,140.1L34.4,140L35.1,138.8L35.4,138.3L35.1,137.1L34.2,136L34.1,135.3L34.7,133.6L36,131.2L36,129.7L36.7,128.5L38.6,127.8L39.5,127L40.5,126.4L40.5,126.6L40.9,127.6L40.1,129.3L39.2,130.3L37.9,130.3L37.5,131L37,132.5L36.3,134.4L35.8,136.1L35.8,138L35.6,138.9L35.2,139.7ZM405,361.8L404.5,362.2L404,362.9L404.2,363.5L404,364.1L403.2,365.3L403,366.6L402.7,366.9L400.9,367.7L400.6,368.2L400.9,369.8L400.6,369.9L399.8,369.8L399,370.4L397.5,372.6L397.2,373.4L397.3,373.7L397.7,373.9L398.5,374.8L398.7,375.5L398.5,377.6L398.2,378L397.4,378.7L397.4,379.9L396.5,380L395.8,380.4L395.5,381.3L395.1,381.8L394.6,382.1L394.1,382.8L393.6,384.1L393,385L392.4,385.5L391.7,385.7L391,385.8L390.4,386.1L390,386.6L389.7,387.3L389.7,389.1L389.4,390L389.1,390.2L388.4,390.3L387.3,390.2L386.2,390.7L384.8,392.1L384.5,393L385.6,392.9L386.2,393L386.2,393.2L385.7,393.6L384.8,393.8L384.3,394.2L383.7,394.8L382.1,395.7L381.5,396.2L380.7,398.5L380.6,399L380.8,399L381.5,398.7L382.4,398.7L383,399L383.4,399.4L383.9,400.3L384.1,400.4L382.8,402.5L382.6,403.3L382.3,403.7L382.1,403.5L381.4,401.8L381.2,401.5L380.8,401.6L380.6,402.2L380.2,404.6L380,405L361.5,405L361.5,405L361.8,403.8L363.1,401.8L364.1,400.8L366.3,397.7L371.1,393.9L372,392L373.4,389.8L374,389.2L374.2,389.8L374.6,390.4L375.9,390.4L376.7,390.4L377,390.1L377,389.5L376.5,388.4L376.2,387.3L376,386.3L376,385.5L376.4,383.8L377.2,381.9L378.3,379.5L379.1,378.4L379.9,377.7L380.6,376.6L381.7,374.2L382.1,373.8L383.1,373.1L383.6,373.1L384,373.5L384.3,373.8L385.5,373.7L386.2,373L386,372.9L385.3,372.9L384.9,372.7L384.2,371.7L383.3,371.2L382.9,370.4L382.7,369.2L382.5,366.1L381.9,363.1L382,361.2L383,360.3L385.3,359.1L383.7,358.8L383.1,359L382.1,358.9L381.2,357.1L380.8,355.8L381.1,354L382.6,350.7L384.7,348.1L384.3,348.1L383.8,347.6L384,343.7L384.2,340.1L383.5,343.3L382.3,346L377.8,349.9L374.8,353L373.2,354L371.9,353.8L370.6,352L369.9,351.4L368.9,350.3L368.8,348.6L369,347.3L370,346.8L371.4,347L372.5,346.7L370.8,346L368.6,345.5L367.7,346.1L367.5,347.9L366.8,349.3L365.9,349.1L365.3,348.8L366,350L365.8,352.3L366,353.8L367.8,357.4L368,359L366.6,360.1L364.9,359.2L361,355.1L359.7,354L357,352.2L356.3,352.7L355.7,354.1L354.9,354.6L352.2,353.5L350.8,352.5L349.5,351.2L348.1,352.5L346.9,353.8L345.7,355.8L344.6,356L341.9,358.1L341.6,358.2L341.4,359L341.1,359.4L341,361L337.2,363L333.1,363.2L334.4,362.1L335.8,361.1L336.8,359.4L335.9,357.5L335.5,356.5L335.3,355.2L336.4,353L334.9,353.4L334,354.2L332.9,353.1L331.9,350.5L332.6,348.7L332.8,347.4L332.9,345.6L332.7,344.1L331.4,341.9L328.1,337.2L326.3,333.5L324.2,331.8L324.8,328.2L325.6,324.8L327.2,323L327,322.9L326,323.1L325.3,323.4L324.9,324.5L324.5,325.4L323.3,329.7L322.4,331.9L321.7,332.6L323.1,333.1L323.5,333.7L324,335L324,336.8L323.8,337.9L322.2,338.1L321,339.8L317.9,341.9L313.5,343.7L311.3,344L308.7,342.6L308.5,341.6L308.4,340.7L304.6,338.2L302.2,335.5L300.9,335.7L299.6,335.1L298,334L298,333L298.1,332.2L297.1,331.9L296.1,332.1L294.8,331.9L297.4,327.5L298.1,324.7L299,324.2L300.3,324.4L302.1,325.1L303.5,325.4L304.1,325.8L304.8,326.6L304.5,328.2L304.1,329.4L304.7,329L306.2,327L307.2,325.3L307.8,325.3L308.3,325.5L309.2,326.9L310.3,328.3L312,326.5L312.8,324.5L311.7,323.8L310.6,323.6L307.8,323.4L308.4,322.8L310.1,322.5L310.7,321.9L309.8,321.3L308.9,320.9L306.9,323.4L302.6,324L299.4,323.3L296.4,324L295.9,323.9L295.2,323.3L296.7,321.5L297.7,320.4L297.7,320L297,320L295.8,320.6L295.1,320L295,318.8L294.8,318.9L294.4,319.7L293.6,319.4L292.9,319L293.2,318.3L293.7,317.4L293.4,317.4L292.8,317.6L292.4,318.8L292.7,319.6L292.9,320.8L291.9,321.2L291.1,321.2L290.3,320L289.3,317.5L287.6,317L287,315.8L287.8,313.8L287.2,313L286.1,312.9L284.9,314L284.3,313.3L284,312.4L283.8,311.2L284.2,311.1L284.5,311.3L286.9,310.2L287.1,309.8L285,309.1L284.3,308.1L285,307.4L286.5,307.1L288.4,306.1L287.4,305.1L287.1,304.5L286.8,303.5L286.9,301.7L288.7,297.3L290.5,293.6L291.1,292.7L292.1,292.1L293.2,292.3L294.3,292.8L294.4,292.5L294,292.2L293.4,290.9L294.7,290.2L295.3,288.5L295.3,288L294.5,288.8L293.7,290L293.3,289L292.7,286.6L292.7,284.2L292.9,283.1L293.5,282L295.6,281.3L296.1,281.4L296.1,280.9L294.5,279.7L294.9,278.4L295.3,277.8L297.8,276.4L299.3,276.4L301.3,277.1L302.6,278.3L302.6,279L302.4,279.4L301.9,280L301.8,280.4L301.9,280.6L302.6,279.7L303.7,278.5L304.5,278.7L305.2,279.4L305.8,279.3L307.7,278.2L308.6,277.3L309.5,275.3L310.9,273.8L312.5,269.6L312.8,268L313.6,267.6L314.3,267.6L315,268.8L315.8,268.9L319.9,267.7L321.8,266.7L323,265.2L324.1,262.9L324.6,261.3L324.6,259.5L323.6,257.3L322.6,255.6L321,251.4L318.4,249.1L316.8,248.5L315.9,248.8L316.2,246.9L318.1,246.7L319.2,246L320,244.9L320.2,244.2L320.3,242.7L319.9,241.3L319.4,240.6L318.6,239.9L317.5,238.8L316.8,238.5L316.4,238.7L314.6,241.7L313.2,242.1L312.1,241.8L311.5,243.5L309.2,245.3L308.1,246.8L306.2,250.5L305.8,252.1L305.1,252.4L303.9,249.7L300.7,247.5L300,248.6L300.6,249.4L301.3,249.8L302.4,249.9L302.1,250.8L302,251.9L300.8,251.1L298.6,250L296.6,249.6L291.6,250.6L288.6,252.7L288.2,252.4L287.9,252.3L287.4,252.8L287.2,253.4L287,253.9L286.3,254.1L284.9,254.1L282.1,253.6L276,253.1L274.3,252.5L272.7,250.6L272.6,249.2L273.1,248.6L272.8,246.6L271.5,246.2L268.8,243.7L267.8,242.6L268,242.4L268.5,242.7L269.3,242.8L271.2,242.2L271.6,240.3L272.9,239.5L274.3,239.6L273.9,239.1L273.5,238.8L270,238.3L269.6,238.7L263.2,237.8L258.1,235.5L257.6,235L257,233.8L257.6,232.5L258.1,231.8L258.3,232.5L258.4,233.2L261,231.3L262.1,229.1L264.8,228.4L265.4,227.8L266,226.6L267,224.6L268.5,223.4L269.6,222.4L271,221.7L272.4,222.3L272.7,222.4L275.1,222.2L275.8,221.7L276,221.4L276.2,220.9L273.7,219.7L273.8,218.8L274,218.2L276.4,216L278.3,215.1L279.3,215L282,212.1L283.6,211.2L286.6,210.2L289.2,209.6L290.1,210.3L288.7,210.4L288.1,210.6L288.5,210.9L289.2,211.3L289.2,212.1L288.7,214.6L289.1,216.4L288.6,217L288.2,218L291.4,220.1L295.6,219.5L297.8,218.5L299.2,219.1L300.3,219L303.2,218L305.6,218.1L306.5,217.7L307.7,213.4L308.3,212.6L309.4,213.1L310.6,213.3L311.2,212.8L312,213.6L311.3,211.6L310.7,210.9L307.1,210.3L305,211.4L304.2,210.8L304.1,209.2L300.9,205.7L299.7,205.1L298.6,205.3L297.7,204.1L296.8,202.4L297.7,201.5L298.5,201L299.5,201.4L300.9,203.5L301.8,203.7L302.1,206L303.6,207.9L306.5,209.3L308.3,208.2L309.7,207.9L310.7,208.1L313.1,209.4L314.2,209.3L317.3,207.6L316.9,205.9L316.3,204.7L315.4,204.1L313.2,204.8L311.2,203.9L309.8,204.6L307.6,207.2L306.1,206.7L305,205.8L303.4,205.1L302.8,203L303.5,200.5L304.1,199.2L303.1,198.5L301.1,198.3L298,199.7L297.7,198.9L297.5,198L296.5,200L295.1,199.9L293.3,200.4L289,199.7L287.2,198.1L286.3,196.8L284.5,192.9L282.7,190.6L271.8,183.5L267.2,181.9L264.8,179.8L263.5,179.4L262.2,179.3L260.6,178.7L261.5,177.6L262.2,177.2L261.6,178.3L262.2,178.5L263,177.8L263.4,177L263.7,174L263.8,169.4L263.3,167.7L268.4,167.3L271.6,166.5L272.7,165.9L276.7,164.5L277.7,163.8L279.4,162L281.3,159L282.6,155.1L282.7,154.1L282.9,154.3L283,154.1L283,152.8L282.7,149.7L283,146.6L285.8,139.2L287,136.2L287.4,134.8L287.9,133.9L288.5,134.6L288.7,134.8L289,135.1L288.6,135.4L288.2,136.4L287.4,137.1L287.3,137.5L287.8,137.3L289.2,136.4L289.9,135.4L293.8,133.1L295.5,130.3L295.5,129.8L298.2,126.1L298.6,126.2L299.3,126.4L298.8,128.4L299.6,128.8L299.5,131.1L300.8,130.9L301.3,131.8L301.2,130.9L300.8,129.7L300.6,128.4L300.6,127.5L301.5,127.7L303.2,126.3L300.8,126.7L298.9,125.1L298.2,125.2L300,121.7L301.8,119.3L302.4,119.2L302.7,119.4L302.9,120L302.5,120.4L302.2,121.2L302.6,121.7L302.9,121.7L303.9,120.9L304.3,120.2L306.7,119.7L307.2,119L307.3,118.6L310.3,117.7L310.8,117.2L312.3,115.1L313.5,112.7L313.9,111.4L314.5,108.4L315.1,106.3L316.5,104.1L317,104.1L316.5,104.6L316.3,105.5L317.2,106.3L321.9,107L322.9,106.8L323.7,107.8L323.8,109L323.1,110.6L321.4,112.6L322.2,112.9L323,113.9L323.7,113.8L324.6,113.1L325.1,112.1L326,109.3L326.1,107.8L326.4,107.4L327.9,107.2L328.9,107.6L330.1,108.5L330.2,109.7L330.1,110.5L331.5,111L332.9,110.7L334.3,111L335.5,108.9L336.7,108.2L338,107.8L339.3,106.4L342.4,106.4L343,105.9L344.2,105.7L345.6,105.9L346.3,106.4L345.6,108.3L346,109.9L346.6,110.3L347.5,110.1L347.9,111L348.5,111L351,109.9L350.9,110.4L351,111L350.7,112.4L355.4,111.2L355.7,110.4L356.5,109.8L358.1,108.1L359,108.2L360.2,108.7L361.1,108.5L361.8,108L362.9,106.1L364.9,105.1L365.9,105.2L366.6,104.6L369.8,104.9L370.9,104.6L373,105.8L373.6,105.5L374,104.4L374.7,104.2L375.6,104.6L376.7,104.4L377.8,105.3L378.5,105.4L382.8,104.4L384.5,103.1L387.3,101.8L388.9,101.7L390.3,100.9L393.6,101.6L394.9,101.3L395.4,101.6L399.1,100.2L399.7,98.6L401.7,97.2L403.1,95.3L404.1,94.7L405,94.4L405,361.8ZM271.6,220.4L271.4,220.5L271.3,220.2L272.1,219.3L273.6,218.1L273.6,218.3L272.8,219.2Z","grat":"M145.6,405L152.8,310.8L161.6,198.5L170.9,86.1L178.7,-5M254.4,405L247.2,310.8L238.4,198.5L229.1,86.1L221.3,-5M365.5,405L365.4,404.2L353,350.1L340.3,295.7L327.3,240.9L313.9,186.1L300.3,131.4L286.4,76.8L272.3,22.5L265.1,-5M405,207.2L386,161.9L363.7,110L341.1,58.4L318.1,7.1L312.6,-5M405,52.3L391.5,31.5L367.2,-5M-5,52.3L8.5,31.5L32.8,-5M-5,207.2L14,161.9L36.3,110L58.9,58.4L81.9,7.1L87.4,-5M34.5,405L34.6,404.2L47,350.1L59.7,295.7L72.7,240.9L86.1,186.1L99.7,131.4L113.6,76.8L127.7,22.5L134.9,-5M149.9,348.1L174.9,349.6L200,350.1L225.1,349.6L250.1,348.1L275.1,345.6L299.8,342L324.5,337.5L348.8,332L372.9,325.5L396.7,318.1L405,315.1M-5,315.1L3.3,318.1L27.1,325.5L51.2,332L75.5,337.5L100.2,342L124.9,345.6L149.9,348.1M157.6,248.5L178.8,249.7L200,250.2L221.2,249.7L242.4,248.5L263.4,246.3L284.4,243.3L305.2,239.5L325.8,234.9L346.1,229.4L366.2,223.1L386,216L405,208.3M-5,208.3L14,216L33.8,223.1L53.9,229.4L74.2,234.9L94.8,239.5L115.6,243.3L136.6,246.3L157.6,248.5M165.7,148.5L182.8,149.5L200,149.8L217.2,149.5L234.3,148.5L251.3,146.7L268.3,144.3L285.1,141.2L301.8,137.5L318.3,133L334.5,127.9L350.5,122.2L366.2,115.8L381.6,108.8L396.7,101.2L405,96.5M-5,96.5L3.3,101.2L18.4,108.8L33.8,115.8L49.5,122.2L65.5,127.9L81.7,133L98.2,137.5L114.9,141.2L131.7,144.3L148.7,146.7L165.7,148.5M174.1,48.8L187,49.6L200,49.9L213,49.6L225.9,48.8L238.9,47.5L251.7,45.7L264.4,43.4L277,40.5L289.5,37.2L301.8,33.3L313.9,29L325.8,24.1L337.4,18.8L348.8,13.1L359.9,6.8L370.7,0.2L378.3,-5M21.7,-5L29.3,0.2L40.1,6.8L51.2,13.1L62.6,18.8L74.2,24.1L86.1,29L98.2,33.3L110.5,37.2L123,40.5L135.6,43.4L148.3,45.7L161.1,47.5L174.1,48.8","pts":{"wrangel":[170.4,122.7],"siberia":[78.9,215.4],"alaska":[358.2,225.7],"stretto":[245.2,232.1],"artico":[239.8,77.5]}};
 
 /* ============================================================
+   LESSONS 2–4 (14 Dec 2026). One page, four lessons: ?l=smilodonte | bradipo | metalupo
+   Question formats follow the board "Question formats for LinguaLecta lessons":
+   L2: 1 Scegli · K Il, la o le?* · 4 Abbina · I Quale foto
+   L3: 2 Vero o falso · N Metti in ordine* · C Chi sono? · 3 Completa
+   L4: 7 Tocca · D Stima · O La volpe chiede* · 4 Abbina      (* = right under the Grammar Spotlight)
+   ============================================================ */
+const MORE = {
+smilodonte: {
+  meta: { id:"smilodonte", n:2, it:"La tigre dai denti a sciabola", en:"The sabre-toothed cat", sym:"smilodon", key:"lingualecta:iceage:smilodonte:v1",
+    found:"smilodonte", kind:"beast", loot:"smilodon", addSay:"Aggiunto al tuo bestiario!", endFox:{ it:"Guarda! Nello scrigno c'è un animale…", en:"Look! There's an animal in the chest…" }, nextId:"bradipo", spotPhoto:"smilo",
+    note:{ title:"il · la · le", rule:"«The» in italiano cambia: il, la o le.", ruleEn:"“The” changes in Italian: il, la or le.", hl:["il","la","le"],
+      pairs:[ { w:"il", m:"one · masculine", ex:"il gatto", exEn:"the cat" }, { w:"la", m:"one · feminine", ex:"la bocca", exEn:"the mouth" }, { w:"le", m:"many · feminine", ex:"le zampe", exEn:"the paws" } ] },
+    app:{ id:"animali-glaciali/sciabola:beast", collectible:"bestiary", beast:"smilodonte", lessonId:"animali-glaciali/sciabola", title:"Lo smilodonte",
+      fact:"The sabre-toothed cat was not a tiger: it was a big cat with teeth about 18 cm long.", topic:"Natura", place:"Los Angeles", era:"Era glaciale", href:"/courses/animali-glaciali",
+      image:{ src:"images/ig-smilo-model-nhm.jpg", alt:"A model of a sabre-toothed cat roaring", title:"Saber-toothed cat model, Natural History Museum, London", creator:"John Cummings", license:"CC BY-SA 3.0", sourceUrl:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_model_(Smilodon_fatalis),_Natural_History_Museum,_London.jpg" } } },
+  warm: [
+    { it:"i denti", en:"the teeth", c:["#c98a4b","#9c5d2a","#7a461f"] },
+    { it:"la bocca", en:"the mouth", c:["#c4612f","#9a4423","#7b361c"] },
+    { it:"il gatto", en:"the cat", c:["#d3a656","#a77a2c","#86601f"] },
+    { it:"il lago", en:"the lake", c:["#3f7fa3","#1d4a6b","#163a55"] }
+  ],
+  spots: [
+    { x:35, y:17, side:"r", it:"l'orecchio", en:"the ear" },
+    { x:25, y:64, side:"b", it:"i denti", en:"the teeth" },
+    { x:62, y:78, side:"t", it:"la zampa", en:"the paw" }
+  ],
+  steps: [
+    { type:"hero", cta:"Inizia" },
+    { type:"warmup", cta:"Continua" },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"label", t:"Los Angeles, 20.000 anni fa" },
+      { k:"photo", f:"labrea" },
+      { k:"p", it:"Siamo a Los Angeles, 20.000 anni fa. Non ci sono case e non ci sono strade.", en:"We're in Los Angeles, 20,000 years ago. There are no houses and no roads." },
+      { k:"p", it:"C'è un lago nero. Un mammut entra nel lago… e non può più uscire!", en:"There's a black lake. A mammoth walks into the lake… and can't get out again!" },
+      { k:"p", it:"Ma qualcuno lo guarda…", en:"But someone is watching it…" }
+    ]},
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Un grande gatto" },
+      { k:"spots" },
+      { k:"p", it:"È lo smilodonte, la «tigre dai denti a sciabola». Ma attenzione: non era una tigre!", en:"It's Smilodon, the “sabre-toothed tiger”. But careful: it wasn't a tiger!" },
+      { k:"p", it:"Era un grande gatto, diverso da tutti i gatti di oggi. Pesava fino a 280 chili.", en:"It was a big cat, different from all the cats of today. It weighed up to 280 kilos." }
+    ]},
+    /* question 1 · format 1 "Scegli la risposta" */
+    { type:"quiz", q:"scegli", cta:"Continua", ask:"Che cos'era lo smilodonte?", askEn:"What was Smilodon?",
+      opts:[ { it:"Una tigre", en:"A tiger" }, { it:"Un grande gatto", en:"A big cat" }, { it:"Un lupo", en:"A wolf" } ], ok:1,
+      good:"Giusto!", bad:"Quasi!", fact:"Era un grande gatto, non una tigre. Pesava come una tigre siberiana.", factEn:"It was a big cat, not a tiger. It weighed as much as a Siberian tiger." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"I denti" },
+      { k:"photobare", f:"skull" },
+      { k:"p", it:"I due denti erano lunghi come una matita: circa 18 centimetri.", en:"The two teeth were as long as a pencil: about 18 centimetres." },
+      { k:"p", it:"Erano piatti e avevano il bordo seghettato, come un coltello da bistecca.", en:"They were flat and had a serrated edge, like a steak knife." },
+      { k:"fig", f:"jaw" },
+      { k:"p", it:"Per usarli, lo smilodonte apriva la bocca tantissimo: quasi il doppio di un leone!", en:"To use them, Smilodon opened its mouth really wide: almost twice as wide as a lion!" }
+    ]},
+    /* Grammar Spotlight + question 2 · format K "Il, la o le?" */
+    { type:"quiz", q:"grammar", pre:"note", cta:"Continua", title:"Il, la o le?", titleEn:"All three mean “the”.", choices:["il","la","le"],
+      rows:[
+        { a:"", b:"tigre", ok:"la", en:"the tiger" },
+        { a:"", b:"lago", ok:"il", en:"the lake" },
+        { a:"", b:"zanne", ok:"le", en:"the tusks" }
+      ] },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"La trappola nera" },
+      { k:"p", it:"Il lago nero era una trappola. Sotto l'acqua c'era il catrame: nero e appiccicoso.", en:"The black lake was a trap. Under the water there was tar: black and sticky." },
+      { k:"p", it:"Gli animali grandi entravano e restavano bloccati.", en:"Big animals went in and got stuck." },
+      { k:"p", it:"Lo smilodonte vedeva un pranzo facile… e restava bloccato anche lui! Per questo nel lago ci sono migliaia di smilodonti.", en:"Smilodon saw an easy lunch… and got stuck too! That's why there are thousands of sabre-toothed cats in the lake." },
+      { k:"fox", it:"Lo sai? Lo smilodonte è il fossile ufficiale della California!", en:"Did you know? Smilodon is California's official state fossil!" }
+    ]},
+    /* question 3 · format 4 "Abbina le coppie" */
+    { type:"quiz", q:"abbina", cta:"Continua", title:"Le parole di oggi",
+      pairs:[ ["i denti","teeth"], ["la bocca","mouth"], ["il lago","lake"], ["il coltello","knife"] ], order:[2,0,3,1],
+      good:"Perfetto! Quattro coppie su quattro.", goodEn:"Perfect! Four pairs out of four." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"I parenti" },
+      { k:"p", it:"Lo smilodonte non c'è più. Ma ha dei lontani parenti: il leone, la tigre… e anche il tuo gatto!", en:"Smilodon is gone. But it has some distant relatives: the lion, the tiger… and your cat too!" },
+      { k:"p", it:"Però era diverso da loro: aveva le zampe davanti molto forti e la coda corta.", en:"But it was different from them: it had very strong front legs and a short tail." }
+    ]},
+    /* question 4 · format I "Quale foto?" */
+    { type:"quiz", q:"foto", cta:"Continua", ask:"Dov'è lo smilodonte?", askEn:"Where is the sabre-toothed cat?",
+      photos:["tiger","smiloq","lion"], ok:1, good:"Giusto!", bad:"Quasi!",
+      fact:"Guarda i denti: lunghi e piatti, fuori dalla bocca.", factEn:"Look at the teeth: long and flat, outside the mouth." },
+    { type:"story", cta:"Finisci la lezione", blocks:[
+      { k:"h", t:"Gli ultimi smilodonti" },
+      { k:"p", it:"Lo smilodonte ha vissuto in America per più di due milioni di anni.", en:"Smilodon lived in America for more than two million years." },
+      { k:"p", it:"Gli ultimi sono spariti circa 10.000 anni fa, come il mammut.", en:"The last ones disappeared about 10,000 years ago, like the mammoth." }
+    ]},
+    { type:"end" }
+  ],
+  next: { it:"Il bradipo gigante", en:"The giant ground sloth", img:"../../images/ig-megatherium-model.jpg", pos:"50% 30%", alt:"Un modello di bradipo gigante, in piedi sulle zampe di dietro", credit:"Hunsvotti · CC0", url:"https://commons.wikimedia.org/wiki/File:Megatherium_model_at_Heureka_(front).jpg",
+    qEn:"It had huge claws… but it only ate leaves. So what were the claws for?" },
+  disc: { it:"Lo smilodonte", en:"The sabre-toothed cat", fact:"Non era una tigre: era un grande gatto con denti lunghi 18 centimetri.", factEn:"It wasn't a tiger: it was a big cat with teeth 18 centimetres long." },
+  words: [ { it:"i denti", en:"the teeth" }, { it:"la bocca", en:"the mouth" }, { it:"il lago", en:"the lake" }, { it:"il coltello", en:"the knife" }, { it:"il · la · le", en:"the" } ]
+},
+
+bradipo: {
+  meta: { id:"bradipo", n:3, it:"Il bradipo gigante", en:"The giant ground sloth", sym:"sloth", key:"lingualecta:iceage:bradipo:v1",
+    found:"artiglio", kind:"object", loot:"claw", addSay:"Aggiunto alle tue scoperte!", endFox:{ it:"Ho trovato qualcosa vicino a un albero… Che cos'è?", en:"I found something near a tree… What is it?" }, nextId:"metalupo", spotPhoto:"megaterio",
+    note:{ title:"c'era · c'erano", rule:"C'era per una cosa. C'erano per tante cose.", ruleEn:"C'era (there was) for one thing. C'erano (there were) for many things.", hl:["c'era","c'erano"],
+      pairs:[ { w:"c'era", m:"there was", ex:"C'era un albero.", exEn:"There was a tree." }, { w:"c'erano", m:"there were", ex:"C'erano tante foglie.", exEn:"There were lots of leaves." } ] },
+    app:{ id:"animali-glaciali/bradipo-gigante:claw", lessonId:"animali-glaciali/bradipo-gigante", icon:"artiglio", title:"L'artiglio del bradipo",
+      fact:"Megalonyx means “great claw”: Thomas Jefferson first thought its claw belonged to a giant lion.", topic:"Natura", place:"America", era:"Era glaciale", href:"/courses/animali-glaciali",
+      image:{ src:"images/ig-megalonyx-skeleton.jpg", alt:"The skeleton of a giant ground sloth, Megalonyx, standing up", title:"Megalonyx jeffersonii - Natural History Museum of Utah", creator:"Daderot", license:"CC0", sourceUrl:"https://commons.wikimedia.org/wiki/File:Megalonyx_jeffersonii_-_Natural_History_Museum_of_Utah_-_DSC07263.JPG" } } },
+  warm: [
+    { it:"il bradipo", en:"the sloth", c:["#8a6240","#5e4026","#4a321c"] },
+    { it:"l'albero", en:"the tree", c:["#5f8a45","#3f6a2e","#2f5222"] },
+    { it:"le foglie", en:"the leaves", c:["#7aa35a","#557d3b","#41622c"] },
+    { it:"gli artigli", en:"the claws", c:["#c9a46a","#9a7740","#7a5c30"] }
+  ],
+  spots: [
+    { x:39, y:19, side:"r", it:"la bocca", en:"the mouth" },
+    { x:66, y:34, side:"t", it:"il pelo", en:"the fur" },
+    { x:52, y:62, side:"t", it:"gli artigli", en:"the claws" }
+  ],
+  steps: [
+    { type:"hero", cta:"Inizia" },
+    { type:"warmup", cta:"Continua" },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"label", t:"America del Sud, oggi" },
+      { k:"photo", f:"slothnow" },
+      { k:"p", it:"Questo è un bradipo di oggi. Vive sugli alberi ed è molto lento.", en:"This is a sloth of today. It lives in the trees and it's very slow." },
+      { k:"p", it:"Dorme tanto e mangia foglie.", en:"It sleeps a lot and eats leaves." },
+      { k:"p", it:"Ma nell'era glaciale c'era un bradipo… gigante!", en:"But in the Ice Age there was a sloth… a giant one!" }
+    ]},
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Un gigante" },
+      { k:"spots" },
+      { k:"p", it:"È il megaterio, un bradipo gigante. Era lungo sei metri e pesava quattro tonnellate: come un elefante!", en:"It's Megatherium, a giant sloth. It was six metres long and weighed four tonnes: like an elephant!" },
+      { k:"p", it:"Non viveva sugli alberi: era troppo grande! Stava in piedi sulle zampe di dietro e mangiava le foglie in alto.", en:"It didn't live in the trees: it was too big! It stood up on its back legs and ate the leaves up high." }
+    ]},
+    /* question 1 · format 2 "Vero o falso" */
+    { type:"quiz", q:"vf", cta:"Continua", stmt:"Il megaterio mangiava carne.", en:"Megatherium ate meat.", ok:"f",
+      good:"Giusto! È falso.", bad:"No, è falso!", fact:"Mangiava foglie e piante. Gli artigli servivano per prendere i rami.", factEn:"It ate leaves and plants. Its claws were for grabbing branches." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Gli artigli" },
+      { k:"fig", f:"claw" },
+      { k:"p", it:"Il bradipo gigante aveva artigli lunghi e curvi, come grandi ganci.", en:"The giant sloth had long, curved claws, like big hooks." },
+      { k:"p", it:"Con gli artigli prendeva i rami e tirava giù le foglie.", en:"With its claws it grabbed branches and pulled the leaves down." },
+      { k:"p", it:"Per questo camminava in modo strano: sul lato dei piedi!", en:"That's why it walked in a funny way: on the sides of its feet!" }
+    ]},
+    /* Grammar Spotlight + question 2 · format N "Metti in ordine (grammatica)" */
+    { type:"quiz", q:"ordina", pre:"note", cta:"Continua", head:"In America there were giant sloths.",
+      tiles:["In","America","c'erano","bradipi","giganti.","c'era"], target:[0,1,2,3,4], shuffled:[4,0,5,3,1,2],
+      say:"In America c'erano bradipi giganti.", hlw:"c'erano", noteEn:"bradipi (many) → c'erano, not c'era" },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Un leone?" },
+      { k:"photobare", f:"megalonyx" },
+      { k:"p", it:"Nel 1797 Thomas Jefferson, il futuro presidente degli Stati Uniti, studia delle ossa con un artiglio enorme.", en:"In 1797 Thomas Jefferson, the future president of the United States, studies some bones with a huge claw." },
+      { k:"p", it:"Lui pensa: «È un leone gigante!» Ma no: era un bradipo.", en:"He thinks: “It's a giant lion!” But no: it was a sloth." },
+      { k:"p", it:"Oggi si chiama Megalonyx jeffersonii: «il grande artiglio di Jefferson».", en:"Today it's called Megalonyx jeffersonii: “Jefferson's great claw”." }
+    ]},
+    /* question 3 · format C "Chi sono?" (riddle) */
+    { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? A part of the giant sloth is talking.",
+      clues:[ "Sono lungo e curvo.", "Sono sulle zampe del bradipo gigante.", "Jefferson mi ha visto e ha pensato: «Un leone!»" ],
+      cluesEn:[ "I'm long and curved.", "I'm on the giant sloth's paws.", "Jefferson saw me and thought: “A lion!”" ],
+      opts:["la coda","l'artiglio","il dente"], ok:1, tag:"Bravissimo!",
+      solved:"Sono l'artiglio! Megalonyx vuol dire «grande artiglio».", solvedEn:"I'm the claw! Megalonyx means “great claw”." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Con il mammut" },
+      { k:"p", it:"Il bradipo gigante viveva nello stesso tempo del mammut.", en:"The giant sloth lived at the same time as the mammoth." },
+      { k:"p", it:"In America del Nord c'erano mammut, smilodonti e bradipi giganti. Anche nel lago nero di Los Angeles ci sono le loro ossa!", en:"In North America there were mammoths, sabre-toothed cats and giant sloths. There are bones of all of them in the black lake of Los Angeles too!" },
+      { k:"fox", it:"Lo sai? Sid, il bradipo del film «L'era glaciale», è un bradipo di terra come questo. E il suo amico Manny è un mammut!", en:"Did you know? Sid, the sloth in the film Ice Age, is a ground sloth like this one. And his friend Manny is a mammoth!" }
+    ]},
+    /* question 4 · format 3 "Completa la frase" */
+    { type:"quiz", q:"completa", cta:"Continua",
+      before:"Il bradipo gigante viveva con il", after:".", en:"The giant sloth lived with the …",
+      opts:["dinosauro","mammut","pinguino"], ok:1,
+      good:"Giusto! Vivevano insieme.", bad:"No: con il mammut!", say:"Il bradipo gigante viveva con il mammut.", sayEn:"The giant sloth lived with the mammoth." },
+    { type:"story", cta:"Finisci la lezione", blocks:[
+      { k:"h", t:"Gli ultimi giganti" },
+      { k:"p", it:"I bradipi giganti sono spariti più di 10.000 anni fa.", en:"The giant sloths disappeared more than 10,000 years ago." },
+      { k:"p", it:"Oggi ci sono solo i bradipi piccoli, sugli alberi: sono i loro lontani parenti.", en:"Today there are only the small sloths, in the trees: they are their distant relatives." }
+    ]},
+    { type:"end" }
+  ],
+  next: { it:"Il metalupo", en:"The dire wolf", img:"../../images/ig-direwolf-restoration.jpg", pos:"50% 45%", alt:"Un disegno di un metalupo che cammina", credit:"Erwin S. Christman · public domain", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg",
+    qEn:"A wolf bigger than any wolf today… but was it really a wolf?" },
+  disc: { it:"L'artiglio del bradipo", en:"The giant sloth's claw", fact:"Megalonyx vuol dire «grande artiglio».", factEn:"Megalonyx means “great claw”." },
+  words: [ { it:"il bradipo", en:"the sloth" }, { it:"l'albero", en:"the tree" }, { it:"le foglie", en:"the leaves" }, { it:"gli artigli", en:"the claws" }, { it:"c'era · c'erano", en:"there was · there were" } ]
+},
+
+metalupo: {
+  meta: { id:"metalupo", n:4, it:"Il metalupo", en:"The dire wolf", sym:"direwolf", key:"lingualecta:iceage:metalupo:v1",
+    found:"metalupo", kind:"beast", loot:"direwolf", addSay:"Aggiunto al tuo bestiario!", endFox:{ it:"Ascolta… Nello scrigno c'è un altro animale!", en:"Listen… there's another animal in the chest!" }, nextId:null, last:true,
+    note:{ title:"più … di", rule:"Per confrontare due cose usiamo più … di.", ruleEn:"To compare two things we use più … di (more … than). di + il = del.", hl:["più","di","del"],
+      pairs:[ { w:"più grande", m:"bigger", ex:"L'elefante è più grande del cane.", exEn:"The elephant is bigger than the dog." }, { w:"più forte", m:"stronger", ex:"Il leone è più forte del gatto.", exEn:"The lion is stronger than the cat." } ] },
+    app:{ id:"animali-glaciali/metalupo:beast", collectible:"bestiary", beast:"metalupo", lessonId:"animali-glaciali/metalupo", title:"Il metalupo",
+      fact:"More than 3,600 dire wolves were found in the La Brea Tar Pits. Their DNA shows they were not true wolves.", topic:"Natura", place:"Los Angeles", era:"Era glaciale", href:"/courses/animali-glaciali",
+      image:{ src:"images/ig-direwolf-restoration.jpg", alt:"A drawing of a dire wolf walking", title:"Aenocyon dirus restoration & skeleton", creator:"Erwin S. Christman", license:"Public domain", sourceUrl:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg" } } },
+  warm: [
+    { it:"il lupo", en:"the wolf", c:["#7d6b5c","#4a3f38","#3a312b"] },
+    { it:"il branco", en:"the pack", c:["#3f7fa3","#1d4a6b","#163a55"] },
+    { it:"la testa", en:"the head", c:["#c9774a","#9a4e2a","#7b3d20"] },
+    { it:"il cranio", en:"the skull", c:["#d3a656","#a77a2c","#86601f"] }
+  ],
+  spots: [],
+  steps: [
+    { type:"hero", cta:"Inizia" },
+    { type:"warmup", cta:"Continua" },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"label", t:"Los Angeles, 15.000 anni fa" },
+      { k:"fig", f:"pack" },
+      { k:"p", it:"Torniamo al lago nero di Los Angeles. È notte.", en:"Let's go back to the black lake in Los Angeles. It's night." },
+      { k:"p", it:"Arriva un branco: cinque, sei, sette animali… Sono metalupi!", en:"A pack arrives: five, six, seven animals… They're dire wolves!" }
+    ]},
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Più grande del lupo" },
+      { k:"photo", f:"direwolf" },
+      { k:"p", it:"Il metalupo era simile a un lupo, ma più grande e più pesante: circa 60 chili.", en:"The dire wolf was similar to a wolf, but bigger and heavier: about 60 kilos." },
+      { k:"p", it:"Aveva la testa grande e i denti molto forti: mangiava anche le ossa!", en:"It had a big head and very strong teeth: it even ate bones!" }
+    ]},
+    /* question 1 · format 7 "Tocca la parola" */
+    { type:"quiz", q:"tocca", cta:"Continua", ask:"Quale parola vuol dire «teeth»?",
+      toks:["Il","metalupo","aveva","la","testa","grande","e","i","denti","molto","forti."], ok:8,
+      say:"i denti", good:"Giusto!", bad:"Quasi! È «denti».", en:"The dire wolf had a big head and very strong teeth." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Un muro di teste" },
+      { k:"photo", f:"skullwall" },
+      { k:"p", it:"Nel museo di Los Angeles c'è un muro con 400 crani di metalupo!", en:"In the Los Angeles museum there's a wall with 400 dire wolf skulls!" },
+      { k:"p", it:"Vengono tutti dal lago nero.", en:"They all come from the black lake." }
+    ]},
+    /* question 2 · format D "Fai una stima" */
+    { type:"quiz", q:"stima", cta:"Continua", ask:"Quanti metalupi hanno trovato nel lago nero?", askEn:"How many dire wolves have been found in the black lake?",
+      min:100, max:5000, step:100, start:500, truth:3600, near:600,
+      fact:"Più di 3.600! È l'animale più comune del lago nero.", factEn:"More than 3,600! It's the most common animal in the black lake." },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Due nemici" },
+      { k:"p", it:"Al lago nero arrivavano anche gli smilodonti.", en:"Sabre-toothed cats came to the black lake too." },
+      { k:"p", it:"Smilodonti e metalupi volevano lo stesso pranzo: gli animali bloccati nel catrame.", en:"Sabre-toothed cats and dire wolves wanted the same lunch: the animals stuck in the tar." },
+      { k:"p", it:"Lo smilodonte era più forte. Ma i metalupi erano tanti: vivevano in branco.", en:"The sabre-toothed cat was stronger. But the dire wolves were many: they lived in packs." },
+      { k:"p", it:"E spesso restavano bloccati anche loro!", en:"And often they got stuck too!" }
+    ]},
+    /* Grammar Spotlight + question 3 · format O "La volpe chiede" (fox chat, 2 answers, 3 replies each) */
+    { type:"quiz", q:"chat", pre:"note", cta:"Continua",
+      turns:[
+        { fox:{ it:"Il metalupo era più grande del lupo di oggi?", en:"Was the dire wolf bigger than today's wolf?" },
+          opts:[ { it:"Sì, era più grande che lupo.", en:"(wrong: più … di, not più … che)" }, { it:"Sì, era più grande del lupo.", en:"Yes, it was bigger than the wolf.", ok:true }, { it:"Sì, era grande più del lupo.", en:"(wrong: più comes before grande)" } ] },
+        { fox:{ it:"E lo smilodonte? Era più pesante del metalupo?", en:"And the sabre-toothed cat? Was it heavier than the dire wolf?" },
+          opts:[ { it:"Sì, era più pesante del metalupo.", en:"Yes, it was heavier than the dire wolf.", ok:true }, { it:"Sì, era più pesante di il metalupo.", en:"(wrong: di + il = del)" }, { it:"Sì, era pesante più metalupo.", en:"(wrong: più pesante del)" } ] }
+      ],
+      end:{ it:"Esatto! Lo smilodonte pesava fino a 280 chili. Ma i metalupi erano in tanti!", en:"Exactly! The sabre-toothed cat weighed up to 280 kilos. But there were lots of dire wolves!" } },
+    { type:"story", cta:"Continua", blocks:[
+      { k:"h", t:"Un lupo? No!" },
+      { k:"p", it:"Nel 2021 gli scienziati hanno studiato il DNA del metalupo.", en:"In 2021 scientists studied the dire wolf's DNA." },
+      { k:"p", it:"Sorpresa: non era un vero lupo! Era un lontano parente. Le due famiglie si sono separate quasi sei milioni di anni fa.", en:"Surprise: it wasn't a real wolf! It was a distant relative. The two families split almost six million years ago." },
+      { k:"fox", it:"Lo sai? I metalupi ci sono anche nella serie TV «Il Trono di Spade»!", en:"Did you know? Dire wolves are in the TV series Game of Thrones too!" }
+    ]},
+    /* question 4 · format 4 "Abbina le coppie" */
+    { type:"quiz", q:"abbina", cta:"Continua", title:"Le parole di oggi",
+      pairs:[ ["il lupo","wolf"], ["il branco","pack"], ["il cranio","skull"], ["la preda","prey"] ], order:[3,1,0,2],
+      good:"Perfetto! Quattro coppie su quattro.", goodEn:"Perfect! Four pairs out of four." },
+    { type:"story", cta:"Finisci la lezione", blocks:[
+      { k:"h", t:"La fine dell'era glaciale" },
+      { k:"p", it:"Gli ultimi metalupi sono spariti circa 13.000 anni fa.", en:"The last dire wolves disappeared about 13,000 years ago." },
+      { k:"p", it:"Il mammut, lo smilodonte, il bradipo gigante, il metalupo: i giganti dell'era glaciale non ci sono più.", en:"The mammoth, the sabre-toothed cat, the giant sloth, the dire wolf: the giants of the Ice Age are gone." },
+      { k:"p", it:"Ma le loro ossa raccontano ancora la loro storia.", en:"But their bones still tell their story." }
+    ]},
+    { type:"end" }
+  ],
+  next: null,
+  disc: { it:"Il metalupo", en:"The dire wolf", fact:"Nel lago nero hanno trovato più di 3.600 metalupi.", factEn:"More than 3,600 dire wolves have been found in the black lake." },
+  words: [ { it:"il lupo", en:"the wolf" }, { it:"il branco", en:"the pack" }, { it:"il cranio", en:"the skull" }, { it:"la preda", en:"the prey" }, { it:"più … di", en:"more … than" } ]
+}
+};
+
+/* new words for the tap-to-translate glossary */
+Object.assign(GLOSS, {
+  "los":"Los (Los Angeles)","angeles":"Angeles (Los Angeles)","case":"houses","strade":"roads, streets","nero":"black","lago":"lake","entra":"goes in, enters","non può più":"can't any more","può":"can","uscire":"to get out",
+  "qualcuno":"someone","lo guarda":"is watching it","guarda":"look! / watches","smilodonte":"Smilodon, the sabre-toothed cat","attenzione":"careful!","gatto":"cat","diverso":"different","da":"from","tutti":"all","gatti":"cats","oggi":"today",
+  "denti":"teeth","matita":"pencil","piatti":"flat","avevano":"had (they)","bordo":"edge","seghettato":"serrated","coltello":"knife","bistecca":"steak","coltello da bistecca":"steak knife","usarli":"to use them","apriva":"opened","bocca":"mouth","tantissimo":"a lot, really wide","doppio":"double","il doppio":"twice as much","leone":"lion",
+  "trappola":"trap","acqua":"water","catrame":"tar","appiccicoso":"sticky","entravano":"went in","restavano":"stayed, remained","bloccati":"stuck","restavano bloccati":"got stuck","vedeva":"saw","pranzo":"lunch","facile":"easy","restava":"stayed","bloccato":"stuck","restava bloccato":"got stuck","anche":"also, too","lui":"he, it","migliaia":"thousands",
+  "fossile":"fossil","ufficiale":"official","california":"California","parenti":"relatives","lontani":"distant","dei":"some","tuo":"your","però":"but, however","loro":"them, their","zampe":"paws, legs","davanti":"front","forti":"strong","coda":"tail","corta":"short",
+  "dov'":"where","dov'è":"where is","ha vissuto":"lived","vissuto":"lived","milioni":"millions","sono spariti":"disappeared","spariti":"disappeared",
+  "dove":"where","sei":"six / you are","tigri":"tigers","zampa":"paw","orecchio":"ear","siberiana":"Siberian","fuori":"outside",
+  "bradipo":"sloth","bradipi":"sloths","sud":"south","del sud":"South (America del Sud)","alberi":"trees","albero":"tree","sugli":"on the","lento":"slow","dorme":"sleeps","tanto":"a lot","mangia":"eats","foglie":"leaves",
+  "megaterio":"Megatherium, a giant sloth","viveva":"lived","troppo":"too","stava in piedi":"stood up","in piedi":"standing","piedi":"feet","dietro":"back, behind","di dietro":"back (legs)","alto":"tall, high","in alto":"up high",
+  "carne":"meat","servivano":"were for, were used for","prendere":"to take, to grab","rami":"branches","artigli":"claws","artiglio":"claw","ganci":"hooks","prendeva":"took, grabbed","tirava":"pulled","giù":"down","tirava giù":"pulled down","camminava":"walked","modo":"way","strano":"strange, funny","in modo strano":"in a funny way","lato":"side",
+  "c'era":"there was","giganti":"giants, giant","futuro":"future","presidente":"president","stati":"states","uniti":"united","stati uniti":"United States","degli":"of the","studia":"studies","delle":"some, of the","ossa":"bones","enorme":"huge","pensa":"thinks","no":"no",
+  "jefferson":"Jefferson","thomas":"Thomas","megalonyx":"Megalonyx (Greek: “great claw”)","jeffersonii":"jeffersonii (named after Jefferson)","sono":"I am / they are","curvo":"curved","sulle":"on the","mi":"me","ha visto":"saw","visto":"seen","ha pensato":"thought","pensato":"thought","vuol dire":"means","vuol":"wants","dire":"to say",
+  "stesso":"same","tempo":"time","nello":"in the","nello stesso tempo":"at the same time","smilodonti":"sabre-toothed cats","film":"film","sid":"Sid","manny":"Manny","amico":"friend","suo":"his, its","terra":"ground, land","di terra":"ground (sloth)","questo":"this (one)",
+  "dinosauro":"dinosaur","pinguino":"penguin","insieme":"together","piccoli":"small, little","solo":"only",
+  "metalupo":"dire wolf","metalupi":"dire wolves","torniamo":"let's go back","notte":"night","arriva":"arrives","branco":"pack","cinque":"five","sette":"seven","simile":"similar","lupo":"wolf","pesante":"heavy","più pesante":"heavier","più grande":"bigger","testa":"head","forti":"strong",
+  "museo":"museum","muro":"wall","crani":"skulls","cranio":"skull","vengono":"come","quanti":"how many","hanno trovato":"have found, found","comune":"common","più comune":"most common","nemici":"enemies","arrivavano":"came, arrived","volevano":"wanted","pranzo":"lunch","più forte":"stronger","tanti":"many","erano tanti":"there were many of them","in branco":"in packs","spesso":"often",
+  "scienziati":"scientists","hanno studiato":"studied","studiato":"studied","dna":"DNA","sorpresa":"surprise","vero":"real, true","parente":"relative","lontano":"distant","famiglie":"families","si sono separate":"split up","separate":"separated","quasi":"almost","serie":"series","tv":"TV","trono":"throne","spade":"swords","il trono di spade":"Game of Thrones",
+  "fine":"end","raccontano":"tell","storia":"story","preda":"prey","grande":"big","forte":"strong","esatto":"exactly","pesava":"weighed","in tanti":"many of them","di oggi":"of today, today's","sì":"yes","che":"than / that",
+  "parole":"words","ci":"there (ci sono = there are)","the":"“the” (English)","italiano":"Italian","cambia":"changes","scrigno":"chest, treasure chest","animale":"animal","vive":"lives","ed":"and (before a vowel)","nell'":"in the","curvi":"curved","sul":"on the","cosa":"thing","tante":"many, lots of","cose":"things","dal":"from the","confrontare":"to compare","usiamo":"we use","ascolta":"listen!","altro":"other, another","quale":"which","parola":"word","perfetto":"perfect","coppie":"pairs","giusto":"right","bravissimo":"very well done!","chi":"who","elefante":"elephant","cane":"dog"
+});
+PHRASES.push("coltello da bistecca","restavano bloccati","restava bloccato","il doppio","non può più","lo guarda","dov'è","sono spariti","ha vissuto","stava in piedi","in piedi","di dietro","in alto","tirava giù","in modo strano","stati uniti","ha visto","ha pensato","vuol dire","nello stesso tempo","di terra","hanno trovato","più comune","in branco","hanno studiato","si sono separate","il trono di spade","più grande","più pesante","più forte","in tanti","di oggi","del sud");
+PHRASES.sort((a,b)=>b.length-a.length);
+["los","angeles","california","jefferson","thomas","megalonyx","jeffersonii","sid","manny","dna","tv"].forEach(w=>FUNC.add(w));
+["da","dei","però","anche","lui","loro","tuo","suo","delle","degli","sugli","sulle","nello","mi","dove","dov'","dov'è","troppo","fuori","quale","quanti","chi","sì","no","spesso","insieme","solo","quasi","che","del sud"].forEach(w=>CTX.add(w));
+Object.assign(LEMMA, { "entra":"entrare","può":"potere","non può più":"potere","uscire":"uscire","lo guarda":"guardare","guarda":"guardare","avevano":"avere","usarli":"usare","apriva":"aprire",
+  "entravano":"entrare","restavano":"restare","restavano bloccati":"restare","vedeva":"vedere","restava":"restare","restava bloccato":"restare","ha vissuto":"vivere","vissuto":"vivere","sono spariti":"sparire","spariti":"sparire",
+  "vive":"vivere","dorme":"dormire","mangia":"mangiare","stava in piedi":"stare","servivano":"servire","prendere":"prendere","prendeva":"prendere","tirava":"tirare","tirava giù":"tirare","camminava":"camminare","c'era":"essere",
+  "studia":"studiare","pensa":"pensare","ha visto":"vedere","visto":"vedere","ha pensato":"pensare","pensato":"pensare","vuol dire":"volere dire","torniamo":"tornare","arriva":"arrivare","vengono":"venire","hanno trovato":"trovare",
+  "arrivavano":"arrivare","volevano":"volere","hanno studiato":"studiare","studiato":"studiare","si sono separate":"separarsi","raccontano":"raccontare" });
+Object.assign(VERBS, {
+  usare:{ en:"to use", t:are("us") }, guardare:{ en:"to look at, to watch", t:are("guard") }, restare:{ en:"to stay (restare bloccato = to get stuck)", t:are("rest") },
+  tirare:{ en:"to pull", t:are("tir") }, studiare:{ en:"to study", t:[L("studio,studi,studia,studiamo,studiate,studiano"),L("ho studiato,hai studiato,ha studiato,abbiamo studiato,avete studiato,hanno studiato"),L("studiavo,studiavi,studiava,studiavamo,studiavate,studiavano"),L("studierò,studierai,studierà,studieremo,studierete,studieranno"),L("studierei,studieresti,studierebbe,studieremmo,studiereste,studierebbero"),L("studi,studi,studi,studiamo,studiate,studino")] },
+  pensare:{ en:"to think", t:are("pens") }, tornare:{ en:"to go back", t:are("torn") }, arrivare:{ en:"to arrive", t:[L("arrivo,arrivi,arriva,arriviamo,arrivate,arrivano"),L("sono arrivato/a,sei arrivato/a,è arrivato/a,siamo arrivati/e,siete arrivati/e,sono arrivati/e"),L("arrivavo,arrivavi,arrivava,arrivavamo,arrivavate,arrivavano"),L("arriverò,arriverai,arriverà,arriveremo,arriverete,arriveranno"),L("arriverei,arriveresti,arriverebbe,arriveremmo,arrivereste,arriverebbero"),L("arrivi,arrivi,arrivi,arriviamo,arriviate,arrivino")] },
+  raccontare:{ en:"to tell (a story)", t:are("raccont") },
+  aprire:{ en:"to open", t:[L("apro,apri,apre,apriamo,aprite,aprono"),L("ho aperto,hai aperto,ha aperto,abbiamo aperto,avete aperto,hanno aperto"),L("aprivo,aprivi,apriva,aprivamo,aprivate,aprivano"),L("aprirò,aprirai,aprirà,apriremo,aprirete,apriranno"),L("aprirei,apriresti,aprirebbe,apriremmo,aprireste,aprirebbero"),L("apra,apra,apra,apriamo,apriate,aprano")] },
+  vedere:{ en:"to see", t:[L("vedo,vedi,vede,vediamo,vedete,vedono"),L("ho visto,hai visto,ha visto,abbiamo visto,avete visto,hanno visto"),L("vedevo,vedevi,vedeva,vedevamo,vedevate,vedevano"),L("vedrò,vedrai,vedrà,vedremo,vedrete,vedranno"),L("vedrei,vedresti,vedrebbe,vedremmo,vedreste,vedrebbero"),L("veda,veda,veda,vediamo,vediate,vedano")] },
+  uscire:{ en:"to go out, to get out", t:[L("esco,esci,esce,usciamo,uscite,escono"),L("sono uscito/a,sei uscito/a,è uscito/a,siamo usciti/e,siete usciti/e,sono usciti/e"),L("uscivo,uscivi,usciva,uscivamo,uscivate,uscivano"),L("uscirò,uscirai,uscirà,usciremo,uscirete,usciranno"),L("uscirei,usciresti,uscirebbe,usciremmo,uscireste,uscirebbero"),L("esca,esca,esca,usciamo,usciate,escano")] },
+  sparire:{ en:"to disappear", t:[L("sparisco,sparisci,sparisce,spariamo,sparite,spariscono"),L("sono sparito/a,sei sparito/a,è sparito/a,siamo spariti/e,siete spariti/e,sono spariti/e"),L("sparivo,sparivi,spariva,sparivamo,sparivate,sparivano"),L("sparirò,sparirai,sparirà,spariremo,sparirete,spariranno"),L("sparirei,spariresti,sparirebbe,spariremmo,sparireste,sparirebbero"),L("sparisca,sparisca,sparisca,spariamo,spariate,spariscano")] },
+  dormire:{ en:"to sleep", t:[L("dormo,dormi,dorme,dormiamo,dormite,dormono"),L("ho dormito,hai dormito,ha dormito,abbiamo dormito,avete dormito,hanno dormito"),L("dormivo,dormivi,dormiva,dormivamo,dormivate,dormivano"),L("dormirò,dormirai,dormirà,dormiremo,dormirete,dormiranno"),L("dormirei,dormiresti,dormirebbe,dormiremmo,dormireste,dormirebbero"),L("dorma,dorma,dorma,dormiamo,dormiate,dormano")] },
+  servire:{ en:"to be used for, to serve", t:[L("servo,servi,serve,serviamo,servite,servono"),L("ho servito,hai servito,ha servito,abbiamo servito,avete servito,hanno servito"),L("servivo,servivi,serviva,servivamo,servivate,servivano"),L("servirò,servirai,servirà,serviremo,servirete,serviranno"),L("servirei,serviresti,servirebbe,serviremmo,servireste,servirebbero"),L("serva,serva,serva,serviamo,serviate,servano")] },
+  prendere:{ en:"to take, to grab", t:[L("prendo,prendi,prende,prendiamo,prendete,prendono"),L("ho preso,hai preso,ha preso,abbiamo preso,avete preso,hanno preso"),L("prendevo,prendevi,prendeva,prendevamo,prendevate,prendevano"),L("prenderò,prenderai,prenderà,prenderemo,prenderete,prenderanno"),L("prenderei,prenderesti,prenderebbe,prenderemmo,prendereste,prenderebbero"),L("prenda,prenda,prenda,prendiamo,prendiate,prendano")] },
+  "volere dire":{ en:"to mean", t:[L("voglio dire,vuoi dire,vuol dire,vogliamo dire,volete dire,vogliono dire"),L("ho voluto dire,hai voluto dire,ha voluto dire,abbiamo voluto dire,avete voluto dire,hanno voluto dire"),L("volevo dire,volevi dire,voleva dire,volevamo dire,volevate dire,volevano dire"),L("vorrò dire,vorrai dire,vorrà dire,vorremo dire,vorrete dire,vorranno dire"),L("vorrei dire,vorresti dire,vorrebbe dire,vorremmo dire,vorreste dire,vorrebbero dire"),L("voglia dire,voglia dire,voglia dire,vogliamo dire,vogliate dire,vogliano dire")] },
+  volere:{ en:"to want", t:[L("voglio,vuoi,vuole,vogliamo,volete,vogliono"),L("ho voluto,hai voluto,ha voluto,abbiamo voluto,avete voluto,hanno voluto"),L("volevo,volevi,voleva,volevamo,volevate,volevano"),L("vorrò,vorrai,vorrà,vorremo,vorrete,vorranno"),L("vorrei,vorresti,vorrebbe,vorremmo,vorreste,vorrebbero"),L("voglia,voglia,voglia,vogliamo,vogliate,vogliano")] },
+  venire:{ en:"to come", t:[L("vengo,vieni,viene,veniamo,venite,vengono"),L("sono venuto/a,sei venuto/a,è venuto/a,siamo venuti/e,siete venuti/e,sono venuti/e"),L("venivo,venivi,veniva,venivamo,venivate,venivano"),L("verrò,verrai,verrà,verremo,verrete,verranno"),L("verrei,verresti,verrebbe,verremmo,verreste,verrebbero"),L("venga,venga,venga,veniamo,veniate,vengano")] },
+  separarsi:{ en:"to split up, to separate", t:[L("mi separo,ti separi,si separa,ci separiamo,vi separate,si separano"),L("mi sono separato/a,ti sei separato/a,si è separato/a,ci siamo separati/e,vi siete separati/e,si sono separati/e"),L("mi separavo,ti separavi,si separava,ci separavamo,vi separavate,si separavano"),L("mi separerò,ti separerai,si separerà,ci separeremo,vi separerete,si separeranno"),L("mi separerei,ti separeresti,si separerebbe,ci separeremmo,vi separereste,si separerebbero"),L("mi separi,ti separi,si separi,ci separiamo,vi separiate,si separino")] }
+});
+
+/* which lesson is open: ?l=… or, without it, the one the course summary points to */
+const COURSE_KEY = "lingualecta:iceage:course";
+function courseSum(){ try{ return JSON.parse(localStorage.getItem(COURSE_KEY)) || {}; }catch(e){ return {}; } }
+const LID = (()=>{ const q = new URLSearchParams(location.search).get("l"); if(q && (q==="mammut" || MORE[q])) return q; const c = courseSum().cur; if(c && (c==="mammut" || MORE[c])) return c;
+  try{ const v = JSON.parse(localStorage.getItem("lingualecta:iceage:v4")); if(v && v.done) return "smilodonte"; }catch(e){}
+  return "mammut"; })();
+if(LID !== "mammut"){
+  const M = MORE[LID];
+  LESSON = M.meta; STEPS = M.steps; WARM = M.warm; SPOTS = M.spots; NEXT = M.next; DISCOVERY = M.disc; WORDS = M.words;
+}
+NEXT_LESSON_URL = LESSON.nextId ? "?l=" + LESSON.nextId : null;
+document.title = LESSON.it + " · LinguaLecta";
+
+/* ============================================================
    STATE
    ============================================================ */
-const KEY = "lingualecta:iceage:v4";   /* v4: new question steps, so old step numbers are not reused */
+const KEY = LESSON.key;   /* lesson 1: v4 (new question steps, so old step numbers are not reused) */
 function load(){
   try{
     const now = JSON.parse(localStorage.getItem(KEY));
     if(now) return now;
+    if(LESSON.id !== "mammut") return {};
     const old = JSON.parse(localStorage.getItem("lingualecta:iceage:v3")) || JSON.parse(localStorage.getItem("lingualecta:iceage:v2")) || JSON.parse(localStorage.getItem("lingualecta:iceage:v1"));
     if(old) return { done:!!old.done, found:old.found||[], sound:old.sound!==false };
   }catch(e){}
   return {};
 }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} saveCourse(); }
+/* one summary of the whole course, read by the app (Home card, progress, the Ice Explorer look) */
+const LESSON_IDS = ["mammut","smilodonte","bradipo","metalupo"];
+function lessonKey(id){ return id==="mammut" ? "lingualecta:iceage:v4" : MORE[id].meta.key; }
+function lessonState(id){ if(id===LESSON.id) return S; try{ return JSON.parse(localStorage.getItem(lessonKey(id))) || {}; }catch(e){ return {}; } }
+function saveCourse(cur){ try{ const c = courseSum(); c.lessons = c.lessons || {};
+  LESSON_IDS.forEach(id=>{ const st = lessonState(id); if(id===LESSON.id || st.step || st.done) c.lessons[id] = { done:!!st.done, step:st.step||0, total:st.total||0, found:st.found||[] }; });
+  if(cur) c.cur = cur; else if(!c.cur) c.cur = LESSON.id;
+  c.done = LESSON_IDS.every(id=>c.lessons[id] && c.lessons[id].done);
+  localStorage.setItem(COURSE_KEY, JSON.stringify(c)); }catch(e){} }
+function allDone(){ return LESSON_IDS.every(id=>{ const st = lessonState(id); return !!st.done; }); }
+function openLesson(id){
+  try{ const k = lessonKey(id), st = JSON.parse(localStorage.getItem(k)) || {}; st.view = "lesson"; localStorage.setItem(k, JSON.stringify(st)); }catch(e){}
+  saveCourse(id); location.href = "?l=" + id;
+}
 /* learning days, shared with the app's streak on Home */
 function logDay(){ try{ const d = new Date(), k = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
   const L = JSON.parse(localStorage.getItem("lingualecta:days") || "[]"); if(!L.includes(k)){ L.push(k); localStorage.setItem("lingualecta:days", JSON.stringify(L.slice(-400))); } }catch(e){} }
 let S = Object.assign({ step:0, guess:null, done:false, sound:true, found:[] , view:"lesson", qa:{} }, load());
 if(!S.qa) S.qa = {};
+saveCourse(LID);
 
 /* ============================================================
    SOUNDS (Web Audio, no files)
@@ -854,7 +1326,7 @@ function pagebar(en=true){
   return `<div class="pagebar">${canSpeak?`<button class="chip icon js-sayall" aria-label="Ascolta">${ICON.speak}</button>`:""}${en?`<button class="chip js-enall" aria-pressed="false">EN</button>`:""}</div>`;
 }
 function spots(){
-  const p = PHOTOS.mammut;
+  const p = PHOTOS[LESSON.spotPhoto || "mammut"];
   return `<div class="spots"><img src="${p.src}" alt="${esc(p.alt)}">
     ${SPOTS.map((d,i)=>`<button class="dotbtn" style="left:${d.x}%;top:${d.y}%;--d:${i*0.8}s" data-s="${i}" aria-label="Cos'è? (${i+1} di 3)"></button>`).join("")}</div>
     <p class="spotcap">Foto: <a href="${p.url}" target="_blank" rel="noopener">${esc(p.credit)}</a></p>`;
@@ -1001,6 +1473,42 @@ const FIG = {
     </svg></div>`
 };
 
+/* ---------- photos and drawings for lessons 2–4 ---------- */
+Object.assign(PHOTOS, {
+  labrea:{ src:"../../images/ig-labrea-lakepit.jpg", alt:"Il lago nero di La Brea a Los Angeles, con i modelli di un mammut bloccato nel catrame", cap:"Il lago nero oggi, con i modelli di mammut.", credit:"Jerrye & Roy Klotz MD", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:LA_BREA_TAR_PITS,_LOS_ANGELES.jpg" },
+  smilo:{ src:"../../images/ig-smilo-model-nhm.jpg", alt:"Un modello di smilodonte con la bocca aperta e i denti lunghi", credit:"John Cummings", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_model_(Smilodon_fatalis),_Natural_History_Museum,_London.jpg" },
+  skull:{ src:"../../images/ig-smilo-skull.jpg", alt:"Il cranio di uno smilodonte con i due denti lunghi", credit:"Dallas Krentzel", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Smilodon_skull_close_up_Page_museum.jpg" },
+  smiloq:{ src:"../../images/ig-smilo-model-nhm.jpg", pos:"30% 55%", alt:"Foto 2", credit:"John Cummings", license:"CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_model_(Smilodon_fatalis),_Natural_History_Museum,_London.jpg" },
+  tiger:{ src:"../../images/ig-tiger.jpg", pos:"60% 45%", alt:"Foto 1", credit:"Appaloosa", license:"CC BY 3.0", url:"https://commons.wikimedia.org/wiki/File:Portrait_Panthera_tigris_altaica_Leipzig_Zoo_2013.jpg" },
+  lion:{ src:"../../images/ig-lion.jpg", pos:"55% 40%", alt:"Foto 3", credit:"William Warby", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Panthera_leo_(male)_Colchester_Zoo.jpg" },
+  slothnow:{ src:"../../images/ig-sloth-today.jpg", alt:"Un bradipo di oggi appeso a un albero", cap:"Un bradipo di oggi, in Costa Rica.", credit:"Charles J. Sharp", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Brown-throated_sloth_(Bradypus_variegatus)_female.jpg" },
+  megaterio:{ src:"../../images/ig-megatherium-model.jpg", alt:"Un modello di megaterio in piedi sulle zampe di dietro, con artigli lunghi", credit:"Hunsvotti", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Megatherium_model_at_Heureka_(front).jpg" },
+  megalonyx:{ src:"../../images/ig-megalonyx-skeleton.jpg", alt:"Lo scheletro di un bradipo gigante, Megalonyx, in piedi", credit:"Daderot", license:"CC0", url:"https://commons.wikimedia.org/wiki/File:Megalonyx_jeffersonii_-_Natural_History_Museum_of_Utah_-_DSC07263.JPG" },
+  direwolf:{ src:"../../images/ig-direwolf-restoration.jpg", alt:"Un disegno di un metalupo che cammina", cap:"Un metalupo, come era forse da vivo.", credit:"Erwin S. Christman", license:"pubblico dominio", url:"https://commons.wikimedia.org/wiki/File:Aenocyon_dirus_restoration_%26_skeleton.jpg" },
+  skullwall:{ src:"../../images/ig-direwolf-wall.jpg", alt:"Un muro arancione con tanti crani di metalupo", cap:"Il muro dei crani a La Brea.", credit:"Maarten Heerlien", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Wall_of_Dire_Wolf_Skulls_(7434590662).jpg" }
+});
+Object.assign(FIG, {
+  /* how wide the mouth opened: lion about 65°, Smilodon about 120° */
+  jaw: ()=>{
+    const wedge = (cx, deg, col, lab, sub) => { const r = 70, a = deg*Math.PI/180, x2 = cx + r*Math.cos(a), y2 = 110 + r*Math.sin(a);
+      return `<path d="M${cx} 110 L${cx+r} 110 A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)} Z" fill="${col}" fill-opacity=".16" stroke="${col}" stroke-width="2.5" stroke-linejoin="round"/>
+        <path d="M${cx} 110 H${cx+r+6}" stroke="${col}" stroke-width="4" stroke-linecap="round"/><path d="M${cx} 110 L${(cx+(r+6)*Math.cos(a)).toFixed(1)} ${(110+(r+6)*Math.sin(a)).toFixed(1)}" stroke="${col}" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="${cx}" cy="110" r="5" fill="${col}"/>
+        <text x="${cx+8}" y="36" font-weight="700" fill="#231d19">${lab}</text><text x="${cx+8}" y="54" fill="${col}" font-weight="700" font-size="20">${sub}</text>`; };
+    return `<div class="fig"><svg viewBox="0 0 400 200" role="img" aria-label="Il leone apre la bocca circa 65 gradi, lo smilodonte circa 120 gradi.">
+      <g font-family="Inter, sans-serif" font-size="15">${wedge(40, 65, "#7a6e64", "Il leone", "65°")}${wedge(230, 120, "#b5532e", "Lo smilodonte", "120°")}</g></svg></div>`;
+  },
+  claw: ()=>`<div class="fig" style="background:radial-gradient(90% 90% at 50% 40%,#fffaf0,#efe4d0)"><svg viewBox="0 0 400 210" role="img" aria-label="Un artiglio di bradipo gigante, lungo e curvo">
+      <g transform="translate(120 10) scale(1.9)"><use href="#claw" width="100" height="100"/></g></svg></div>`,
+  pack: ()=>`<div class="fig" style="background:linear-gradient(#0b1626,#16324a)"><svg viewBox="0 0 400 210" role="img" aria-label="Di notte, un branco di metalupi cammina vicino al lago nero.">
+      <circle cx="330" cy="46" r="20" fill="#f3ead2"/><circle cx="338" cy="40" r="20" fill="#0f1f33"/>
+      <g fill="#fff">${Array.from({length:26},(_,i)=>`<circle cx="${(i*67)%400}" cy="${(i*29)%110}" r="${i%4?.8:1.4}" opacity="${.4+(i%5)/10}"/>`).join("")}</g>
+      <path d="M0 150 C90 132 170 146 260 136 C320 130 370 138 400 134 L400 210 L0 210Z" fill="#1c3a52"/>
+      <ellipse cx="300" cy="178" rx="110" ry="16" fill="#05090f" opacity=".85"/><ellipse cx="300" cy="174" rx="80" ry="6" fill="#fff" opacity=".06"/>
+      ${[[20,98,.42],[98,92,.46],[178,104,.38]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})" style="filter:brightness(.18)"><use href="#direwolf" width="240" height="170"/></g>`).join("")}
+    </svg></div>`
+});
+
 /* ============================================================
    RENDER STEPS
    ============================================================ */
@@ -1014,12 +1522,12 @@ function renderStep(i){
       <div class="stars"></div><div class="moon"></div>
       <div class="aurora"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
       <div class="land">${hills()}</div>
-      <div class="walker"><svg viewBox="0 0 240 170" aria-label="Un mammut lanoso cammina nella neve"><use href="#mammoth" color="#3a2a22"/></svg><span class="breath"></span></div>
+      <div class="walker ${LESSON.sym!=="mammoth"?"lit":""}"><svg viewBox="0 0 240 170" aria-label="${esc(LESSON.it)}: l'animale cammina nella neve"><use href="#${LESSON.sym}" color="#3a2a22"/></svg><span class="breath"></span></div>
       <canvas id="snow"></canvas>
       <div class="herotext">
-        <div class="kicker">Lezione 1 di 4</div>
-        <h1>Il mammut lanoso</h1>
-        <p class="titleen">The woolly mammoth</p>
+        <div class="kicker">Lezione ${LESSON.n} di 4</div>
+        <h1>${esc(LESSON.it)}</h1>
+        <p class="titleen">${esc(LESSON.en)}</p>
       </div>
     </div>`;
   }
@@ -1074,7 +1582,19 @@ function block(b){
 function quizDone(st, a){
   if(a==null) return false;
   if(st.q==="grammar") return Array.isArray(a) && st.rows.every((r,k)=>a[k]!=null);
+  if(st.q==="abbina") return !!a.m && a.m.length===st.pairs.length;
+  if(st.q==="riddle") return !!a.done;
+  if(st.q==="ordina") return !!a.o && a.o.length===st.target.length;
+  if(st.q==="chat") return a.t>=st.turns.length;
   return true;
+}
+const MARK = ["A","B","C","D"];
+let ABB = null, ABW = null;            /* Abbina: the tile you picked first, and a wrong pair that flashes red */
+const STV = {}, STT = {};             /* Stima: slider value, and whether you moved it */
+function qhead(t, en){ return `<h3 class="qtitle" data-say="${esc(t)}">${words(t)}</h3>${en?`<p class="en">${esc(en)}</p>`:""}`; }
+function sayList(arr){
+  if(!canSpeak) return; speechSynthesis.cancel(); let k = 0;
+  (function nx(){ if(k>=arr.length) return; const u = new SpeechSynthesisUtterance(arr[k++]); u.lang = "it-IT"; u.rate = .88; if(itVoice) u.voice = itVoice; u.onend = nx; speechSynthesis.speak(u); })();
 }
 function optCls(k, ok, picked){
   if(picked==null) return "";
@@ -1105,10 +1625,10 @@ function quizHTML(st, i){
   if(st.q==="grammar"){
     const arr = Array.isArray(a) ? a : [];
     const done = quizDone(st, arr), score = st.rows.filter((r,k)=>arr[k]===r.ok).length;
-    return (st.pre ? "" : pagebar()) + `<h3 class="qtitle">${esc(st.title)}</h3>` + st.rows.map((r,k)=>{
+    return (st.pre ? "" : pagebar()) + `<h3 class="qtitle">${esc(st.title)}</h3>${st.titleEn?`<p class="en">${esc(st.titleEn)}</p>`:""}` + st.rows.map((r,k)=>{
       const p = arr[k], has = p!=null;
       return `<div class="grow">
-        <p class="qsent" data-say="${esc(has ? r.a+" "+r.ok+" "+r.b : r.a+"… "+r.b)}">${words(r.a)} <span class="blank ${has?"ok":""}" style="min-width:70px">${has?esc(r.ok):"&nbsp;"}</span> ${words(r.b)}</p>
+        <p class="qsent" data-say="${esc((has ? r.a+" "+r.ok+" "+r.b : r.a+"… "+r.b).trim())}">${words(r.a)} <span class="blank ${has?"ok":""}" style="min-width:70px">${has?esc(r.ok):"&nbsp;"}</span> ${words(r.b)}</p>
         <p class="en">${esc(r.en)}</p>
         <div class="choices two">${st.choices.map(c=>`<button class="qopt ${has?(c===r.ok?"right":(c===p?"wrong":"dim")):""}" data-q="${i}" data-row="${k}" data-c="${esc(c)}" ${has?"disabled":""}>${esc(c)}</button>`).join("")}</div>
       </div>`;
@@ -1127,17 +1647,119 @@ function quizHTML(st, i){
       ${done ? `<div class="qfb ${skipped?"skip":(right?"good":"bad")}"><b>${esc(skipped?st.skipped:(right?st.good:st.bad))}</b></div>`
              : `<button class="qskip js-skip" data-q="${i}">I can't listen right now</button>`}`;
   }
+  if(st.q==="scegli"){
+    const done = a!=null, right = a===st.ok;
+    return pagebar() + qhead(st.ask, st.askEn) + `
+      <div class="choices col">${st.opts.map((o,k)=>`<button class="qopt row ${optCls(k,st.ok,a)}" data-q="${i}" data-o="${k}" ${dis}><span class="mk">${done&&k===st.ok?"✓":(done&&k===a?"✕":MARK[k])}</span><span class="ot">${esc(o.it)}<small class="en">${esc(o.en)}</small></span></button>`).join("")}</div>
+      ${done ? `<div class="qfb ${right?"good":"bad"}"><b>${esc(right?st.good:st.bad)}</b><p class="p" data-say="${esc(st.fact)}">${words(st.fact)}</p><p class="en">${esc(st.factEn)}</p></div>` : ""}`;
+  }
+  if(st.q==="vf"){
+    const done = a!=null, right = a===st.ok;
+    const b = (v,l)=>`<button class="qopt ${done?(v===st.ok?"right":(v===a?"wrong":"dim")):""}" data-q="${i}" data-o="${v}" ${dis}>${l}</button>`;
+    return pagebar() + `
+      <div class="vfcard"><p class="qsent" data-say="${esc(st.stmt)}">${words(st.stmt)}</p><p class="en">${esc(st.en)}</p>
+        ${canSpeak?`<button class="chip icon js-saytext" data-t="${esc(st.stmt)}" aria-label="Ascolta">${ICON.speak}</button>`:""}</div>
+      <div class="choices two">${b("v","Vero")}${b("f","Falso")}</div>
+      ${done ? `<div class="qfb ${right?"good":"bad"}"><b>${esc(right?st.good:st.bad)}</b><p class="p" data-say="${esc(st.fact)}">${words(st.fact)}</p><p class="en">${esc(st.factEn)}</p></div>` : ""}`;
+  }
+  if(st.q==="abbina"){
+    const m = (a && a.m) || [], done = m.length===st.pairs.length;
+    const cls = (side,k)=> m.includes(k) ? "right" : (ABW && ABW.i===i && ABW[side]===k ? "wrong" : (ABB && ABB.i===i && ABB.side===side && ABB.k===k ? "sel" : ""));
+    const t = (side,k,label)=>`<button class="qopt abbt ${cls(side,k)}" data-ab="${i}" data-side="${side}" data-k="${k}" ${m.includes(k)?"disabled":""}>${esc(label)}</button>`;
+    return pagebar() + `<h3 class="qtitle">${esc(st.title)}</h3>
+      <div class="abb"><div>${st.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${st.order.map(k=>t("en",k,st.pairs[k][1])).join("")}</div></div>
+      ${done ? `<div class="qfb good"><b>${esc(st.good)}</b><p class="en">${esc(st.goodEn)}</p></div>` : ""}`;
+  }
+  if(st.q==="foto"){
+    const done = a!=null, right = a===st.ok;
+    return pagebar() + qhead(st.ask, st.askEn) + `
+      <div class="fotos">${st.photos.map((k,n)=>{ const p = PHOTOS[k];
+        return `<button class="foto ${done?(n===st.ok?"right":(n===a?"wrong":"dim")):""}" data-q="${i}" data-o="${n}" ${dis} aria-label="Foto ${n+1}"><img src="${p.src}" alt="" style="object-position:${p.pos||"50% 50%"}" loading="lazy">${done&&(n===st.ok||n===a)?`<span class="fmark">${n===st.ok?"✓":"✕"}</span>`:""}</button>`; }).join("")}</div>
+      <p class="fcred">Foto: ${st.photos.map(k=>`<a href="${PHOTOS[k].url}" target="_blank" rel="noopener">${esc(PHOTOS[k].credit)}</a>`).join(" · ")}</p>
+      ${done ? `<span class="qtag ${right?"good":"bad"}">${esc(right?st.good:st.bad)}</span>${para(st.fact, st.factEn)}` : ""}`;
+  }
+  if(st.q==="riddle"){
+    const r = Object.assign({ h:0, x:[], o:[] }, a || {}), shown = Math.min(st.clues.length, 1 + r.h);
+    const canHint = shown < st.clues.length || st.opts.some((o,k)=>k!==st.ok && !r.x.includes(k) && !r.o.includes(k));
+    return pagebar() + `
+      <div class="foxrow rid"><img class="foximg" src="${FOX_SRC}" alt="La volpe di LinguaLecta"><div class="bubble plain">Solve the riddle.</div></div>
+      ${qhead(st.title, st.titleEn)}
+      <div class="clues">${st.clues.slice(0,shown).map((c,n)=>`<div class="clue"><span class="cn">${n+1}</span><div><span data-say="${esc(c)}">${words(c)}</span><p class="en">${esc(st.cluesEn[n])}</p></div></div>`).join("")}</div>
+      <div class="choices col">${st.opts.map((o,k)=>{ const c = r.done ? (k===st.ok?"right":"dim") : (r.x.includes(k)?"wrong":(r.o.includes(k)?"out":""));
+        return `<button class="qopt ${c}" data-q="${i}" data-o="${k}" ${r.done||r.x.includes(k)||r.o.includes(k)?"disabled":""}>${esc(o)}</button>`; }).join("")}</div>
+      ${r.w && !r.done ? `<p class="tryagain">No, prova ancora!</p>` : ""}
+      ${r.done ? `<span class="qtag good">${esc(st.tag)}</span>${para(st.solved, st.solvedEn)}` : `<button class="hintbtn js-hint" data-q="${i}" ${canHint?"":"disabled"}>Give me a hint</button>`}`;
+  }
+  if(st.q==="ordina"){
+    const o = (a && a.o) || [], done = o.length===st.target.length, right = done && o.every((t,p)=>t===st.target[p]);
+    return (st.pre ? "" : pagebar()) + `<h3 class="qtitle">${esc(st.head)}</h3>
+      <div class="ordline">${o.length ? o.map(t=>`<button class="tile ${done?(right?"ok":"no"):""}" data-or="${i}" data-t="${t}" data-placed="1" ${done?"disabled":""}>${esc(st.tiles[t])}</button>`).join("") : `<span class="ordhint">Tocca le parole in ordine</span>`}</div>
+      <div class="bank">${st.shuffled.map(t=>{ const used = o.includes(t); return `<button class="tile ${used?"ghost":""}" data-or="${i}" data-t="${t}" ${used||done?"disabled":""}>${esc(st.tiles[t])}</button>`; }).join("")}</div>
+      ${done ? `<div class="qfb ${right?"good":"bad"}"><b>${right?"Giusto!":"Quasi! La frase giusta è:"}</b><p class="p" data-say="${esc(st.say)}">${hl(words(st.say), [st.hlw])}</p><p class="en" style="display:block">${esc(st.noteEn)}</p></div>` : ""}`;
+  }
+  if(st.q==="tocca"){
+    const done = a!=null, right = a===st.ok;
+    return pagebar() + `<h3 class="qtitle">${esc(st.ask)}</h3>
+      <p class="tocca">${st.toks.map((t,k)=>`<button class="tw ${done?(k===st.ok?"ok":(k===a?"no":"")):""}" data-q="${i}" data-o="${k}" ${dis}>${esc(t)}</button>`).join(" ")}</p>
+      <p class="en">${esc(st.en)}</p>
+      ${done ? `<div class="qfb ${right?"good":"bad"}"><b>${esc(right?st.good:st.bad)}</b></div>` : ""}`;
+  }
+  if(st.q==="stima"){
+    const done = a!=null, v = done ? st.truth : (STV[i] ?? st.start), n = Math.round(v/100), moved = !!STT[i];
+    const good = done && Math.abs(a.g - st.truth) <= st.near;
+    return pagebar() + qhead(st.ask, st.askEn) + `
+      <div class="stima">
+        <div class="sgrid" aria-hidden="true">${Array.from({length:st.max/100},(_,k)=>`<i class="${k<n?"on":""}"></i>`).join("")}</div>
+        <div class="slegend"><i></i> = 100</div>
+        <div class="sval">${done?"più di ":""}${v.toLocaleString("it-IT")}</div>
+        <div class="srange"><input type="range" min="${st.min}" max="${st.max}" step="${st.step}" value="${v}" data-st="${i}" aria-label="Quanti metalupi?" ${done?"disabled":""}>${!done && !moved ? `<span class="shand" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0-.5V4.5a1.5 1.5 0 013 0V10m0-1a1.5 1.5 0 013 0v4.5a6.5 6.5 0 01-6.5 6.5H11a6 6 0 01-4.8-2.4L3.6 14a1.6 1.6 0 012.4-2.1L9 14.5" fill="#fff" stroke="#231d19" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>` : ""}</div>
+      </div>
+      ${done ? `<span class="qtag ${good?"good":"bad"}">${good?"Bravissimo!":"Tu: "+a.g.toLocaleString("it-IT")}</span>${para(st.fact, st.factEn)}`
+             : `<button class="go small js-check" data-q="${i}" ${moved?"":"disabled"}>Controlla</button>`}`;
+  }
+  if(st.q==="chat"){
+    const c = Object.assign({ t:0, w:{} }, a || {}), msgs = [];
+    for(let t=0; t<=Math.min(c.t, st.turns.length-1); t++){
+      msgs.push(Object.assign({ fox:1 }, st.turns[t].fox));
+      if(t < c.t){ const ok = st.turns[t].opts.find(o=>o.ok); msgs.push({ it:ok.it, en:ok.en }); }
+    }
+    if(c.t >= st.turns.length) msgs.push(Object.assign({ fox:1 }, st.end));
+    const cur = c.t < st.turns.length ? st.turns[c.t] : null;
+    return `<div class="chat">${msgs.map(m=> m.fox
+        ? `<div class="cfox"><img class="foximg" src="${FOX_SRC}" alt=""><button class="cb fox" data-say="${esc(m.it)}">${esc(m.it)}<span class="en">${esc(m.en)}</span></button></div>`
+        : `<button class="cb me" data-say="${esc(m.it)}">${esc(m.it)}<span class="en">${esc(m.en)}</span></button>`).join("")}</div>
+      ${cur ? `<div class="copts">${cur.opts.map((o,k)=>{ const w = c.w[c.t+"-"+k]; return `<button class="copt ${w?"no":""}" data-q="${i}" data-o="${k}" ${w?"disabled":""}>${esc(o.it)}${w?`<span class="en" style="display:block">${esc(o.en)}</span>`:""}</button>`; }).join("")}</div>` : ""}`;
+  }
   return "";
 }
 function answer(i, val, row){
   const st = STEPS[i];
+  if(typeof val==="string" && /^\d+$/.test(val)) val = +val;
+  if(st.q==="riddle"){
+    const r = Object.assign({ h:0, x:[], o:[] }, S.qa[i] || {});
+    if(r.done || r.x.includes(val)) return;
+    if(val===st.ok){ r.done = true; r.w = false; SFX.pick(); say(st.solved); }
+    else { r.x = [...r.x, val]; r.w = true; SFX.tap(); say(st.opts[val]); }
+    S.qa[i] = r; save(); rerenderQ(i); return;
+  }
+  if(st.q==="chat"){
+    const c = Object.assign({ t:0, w:{} }, S.qa[i] || {});
+    if(c.t >= st.turns.length) return;
+    const o = st.turns[c.t].opts[val];
+    if(o.ok){ c.t++; SFX.pick(); sayList([o.it, c.t < st.turns.length ? st.turns[c.t].fox.it : st.end.it]); }
+    else { c.w = Object.assign({}, c.w, { [c.t+"-"+val]:1 }); SFX.tap(); say(o.it); }
+    S.qa[i] = c; save(); rerenderQ(i);
+    const sec = document.querySelector(`section.step[data-i="${i}"]`), last = sec && [...sec.querySelectorAll(".cb")].pop();
+    if(last && o.ok) last.scrollIntoView({ block:"nearest", behavior:"smooth" });
+    return;
+  }
   if(st.q==="grammar"){
     const arr = Array.isArray(S.qa[i]) ? S.qa[i].slice() : [];
     if(arr[row]!=null) return;
     arr[row] = val; S.qa[i] = arr;
     const r = st.rows[row];
     (val===r.ok ? SFX.pick : SFX.tap)();
-    say(r.a+" "+r.ok+" "+r.b);
+    say((r.a+" "+r.ok+" "+r.b).trim());
   } else {
     if(S.qa[i]!=null) return;
     S.qa[i] = val;
@@ -1147,30 +1769,73 @@ function answer(i, val, row){
       if(st.q==="completa") say(st.say);
       else if(st.q==="numero") say(st.fact);
       else if(st.q==="ascolta") say(st.line);
+      else if(st.q==="scegli" || st.q==="vf" || st.q==="foto") say(st.fact);
+      else if(st.q==="tocca") say(st.say);
     }
   }
-  save();
+  save(); rerenderQ(i);
+}
+function rerenderQ(i){
+  const st = STEPS[i];
   const sec = document.querySelector(`section.step[data-i="${i}"]`);
   if(sec){
     (sec.querySelector(".qbody") || sec).innerHTML = quizHTML(st, i); wire(sec);
-    if(sec.classList.contains("show-en")){ const b = sec.querySelector(".js-enall"); if(b){ b.classList.add("on"); b.setAttribute("aria-pressed", true); } }
+    if(sec.classList.contains("show-en")){ const b = sec.querySelector(".qbody .js-enall"); if(b){ b.classList.add("on"); b.setAttribute("aria-pressed", true); } }
   }
   updateChrome();
+}
+function abTap(i, side, k){
+  const st = STEPS[i], m = ((S.qa[i] && S.qa[i].m) || []).slice();
+  if(m.includes(k)) return;
+  ABW = null;
+  if(!ABB || ABB.i!==i || ABB.side===side){ ABB = { i, side, k }; SFX.tap(); if(side==="it") say(st.pairs[k][0]); }
+  else if(ABB.k===k){ m.push(k); S.qa[i] = { m }; ABB = null; SFX.pick(); say(st.pairs[k][0]); save(); }
+  else { ABW = { i }; ABW[ABB.side] = ABB.k; ABW[side] = k; ABB = null; SFX.tap(); setTimeout(()=>{ if(ABW && ABW.i===i){ ABW = null; rerenderQ(i); } }, 800); }
+  rerenderQ(i);
+}
+function hint(i){
+  const st = STEPS[i], r = Object.assign({ h:0, x:[], o:[] }, S.qa[i] || {});
+  if(r.done) return;
+  if(1 + r.h < st.clues.length){ r.h++; say(st.clues[r.h]); }
+  else { const k = st.opts.findIndex((o,k)=>k!==st.ok && !r.x.includes(k) && !r.o.includes(k)); if(k<0) return; r.o = [...r.o, k]; }
+  r.w = false; SFX.tap(); S.qa[i] = r; save(); rerenderQ(i);
+}
+function ordTap(i, t, placed){
+  const st = STEPS[i], o = ((S.qa[i] && S.qa[i].o) || []).slice();
+  if(o.length===st.target.length) return;
+  if(placed){ o.splice(o.indexOf(t), 1); SFX.tap(); }
+  else if(!o.includes(t)){
+    o.push(t); say(st.tiles[t].replace(/[.,!?]/g,""));
+    if(o.length===st.target.length){ const right = o.every((x,p)=>x===st.target[p]); setTimeout(()=>{ (right?SFX.pick:SFX.tap)(); say(st.say); }, 450); }
+    else SFX.tap();
+  }
+  S.qa[i] = o.length ? { o } : null; save(); rerenderQ(i);
+}
+function stimaMove(i, v, input){
+  STV[i] = v; const first = !STT[i]; STT[i] = true;
+  const sec = input.closest(".qbody"), n = Math.round(v/100);
+  sec.querySelectorAll(".sgrid i").forEach((x,k)=>x.classList.toggle("on", k<n));
+  sec.querySelector(".sval").textContent = v.toLocaleString("it-IT");
+  if(first){ const h = sec.querySelector(".shand"); if(h) h.remove(); const b = sec.querySelector(".js-check"); if(b) b.disabled = false; }
+}
+function checkStima(i){
+  const st = STEPS[i]; if(!STT[i] || S.qa[i]!=null) return;
+  S.qa[i] = { g: STV[i] ?? st.start };
+  (Math.abs(S.qa[i].g - st.truth) <= st.near ? SFX.pick : SFX.tap)(); say(st.fact);
+  save(); rerenderQ(i);
 }
 
 /* Grammar Spotlight card */
 function hl(html, forms){ forms.forEach(f=>{ html = html.split(`data-w="${f}">`).join(`data-w="${f}" data-hl="1">`); }); return html.replace(/<span class="w" (data-w="[^"]+") data-hl="1">/g,'<span class="w hlw" $1>'); }
 function noteHTML(){
-  const rule = "Per un animale che non c'è più usiamo era e aveva.";
-  const ex1 = "Il mammut era grande.", ex2 = "Il mammut aveva il pelo lungo.";
+  const N = LESSON.note;
   return `<div class="note">
     <div class="nt"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>Grammar Spotlight</div>
-    <h3>era · aveva</h3>
-    <p class="rule" data-say="${esc(rule)}">${hl(words(rule),["era","aveva"])}</p>
-    <p class="en">For an animal that no longer exists we use “was” (era) and “had” (aveva).</p>
-    <div class="npairs">
-      <div class="npair"><div class="nw">era</div><div class="nm">was</div><div class="nex" data-say="${esc(ex1)}">${hl(words(ex1),["era"])}</div><p class="en">The mammoth was big.</p></div>
-      <div class="npair"><div class="nw">aveva</div><div class="nm">had</div><div class="nex" data-say="${esc(ex2)}">${hl(words(ex2),["aveva"])}</div><p class="en">The mammoth had long fur.</p></div>
+    <h3>${esc(N.title)}</h3>
+    <p class="rule" data-say="${esc(N.rule)}">${hl(words(N.rule), N.hl)}</p>
+    <p class="en">${esc(N.ruleEn)}</p>
+    <div class="npairs ${N.pairs.length>2?"three":""}">
+      ${N.pairs.map(p=>`<div class="npair"><div class="nw">${esc(p.w)}</div><div class="nm">${esc(p.m)}</div><div class="nex" data-say="${esc(p.ex)}">${hl(words(p.ex), p.hl || N.hl)}</div><p class="en">${esc(p.exEn)}</p></div>`).join("")}
     </div>
     <div class="ntools">${canSpeak?`<button class="chip icon js-sayall" aria-label="Ascolta">${ICON.speak}</button>`:""}<button class="chip js-enall" aria-pressed="false">EN</button></div>
   </div>`;
@@ -1194,38 +1859,73 @@ function renderStepRest(st, el){
       `;
   }
   else if(st.type==="end"){
-    const got = S.found.includes("zanna");
+    const got = S.found.includes(LESSON.found), beast = LESSON.kind==="beast", ef = LESSON.endFox || { it:"Ho trovato qualcosa nella neve… Che cos'è?", en:"I found something in the snow… What is it?" };
     el.innerHTML = `<div class="end">
       <h2>Lezione completata!</h2>
-      ${fox("Ho trovato qualcosa nella neve… Che cos'è?", "I found something in the snow… What is it?")}
+      ${fox(ef.it, ef.en)}
       <div class="chestwrap">
         <button class="chest wiggle" id="chest" aria-label="Apri lo scrigno">${chestSVG(COURSE.chest)}</button>
       </div>
       <div class="disc" id="disc">
+        ${beast ? `<div class="ft">Bestiary · new page</div>` : ""}
         <h3>${esc(DISCOVERY.it)}</h3>
         <div class="fen">${esc(DISCOVERY.en)}</div>
         <div class="fd" data-say="${esc(DISCOVERY.fact)}">${words(DISCOVERY.fact)}</div>
         <div class="fden">${esc(DISCOVERY.factEn)}</div>
-        <button class="mbtn add" id="addDisc">${got?"✓ In your Discoveries":"+ Add to Discoveries"}</button>
+        <button class="mbtn add" id="addDisc">${got?(beast?"✓ In your Bestiary":"✓ In your Discoveries"):(beast?"+ Add to Bestiary":"+ Add to Discoveries")}</button>
       </div>
       <div class="after" id="after" hidden>
-        <div class="nextbig">
+        ${LESSON.last ? completeHTML() : `<div class="nextbig">
           <div class="nxcard">
             <img src="${NEXT.img}" alt="${esc(NEXT.alt)}" style="object-position:${NEXT.pos||"50% 50%"}">
             <div class="nxbody">
               <div class="nx-t">${esc(NEXT.it)}</div>
               <div class="ten">${esc(NEXT.en)}</div>
               <p class="nxq">${esc(NEXT.qEn)}</p>
-              <button class="go nudge" id="nextLesson">Inizia la lezione 2 <span class="arr" aria-hidden="true">→</span></button>
+              <button class="go nudge" id="nextLesson">Inizia la lezione ${LESSON.n+1} <span class="arr" aria-hidden="true">→</span></button>
               <div class="credit">Foto: ${NEXT.url?`<a href="${NEXT.url}" target="_blank" rel="noopener">${esc(NEXT.credit)}</a>`:esc(NEXT.credit)}</div>
             </div>
           </div>
-        </div>
+        </div>`}
       </div>
     </div>`;
   }
 }
 
+/* the last lesson: course complete, and a new fox look to put on */
+const ICE_LOOK = {"d": "<linearGradient id=\"lIceP\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#5fb0d4\"/><stop offset=\"1\" stop-color=\"#245a80\"/></linearGradient><linearGradient id=\"lIceH\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#6cbbdd\"/><stop offset=\"1\" stop-color=\"#2f6d95\"/></linearGradient><linearGradient id=\"lIceF\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#e2d6c0\"/></linearGradient><linearGradient id=\"lIceG\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fff4c2\"/><stop offset=\".35\" stop-color=\"#f6b24a\"/><stop offset=\".7\" stop-color=\"#d1612a\"/><stop offset=\"1\" stop-color=\"#7a2c14\"/></linearGradient>", "b": "<path d=\"M3 112 Q-1 34 50 28 Q101 34 97 112Z\" fill=\"url(#lIceH)\"/><path d=\"M3 112 Q-1 34 50 28 Q101 34 97 112Z\" fill=\"#000\" opacity=\".12\"/>", "c": "<path d=\"M6 112 C6 88 26 76 50 76 C74 76 94 88 94 112Z\" fill=\"url(#lIceP)\"/>\n  <g fill=\"none\" stroke=\"#173f5c\" stroke-opacity=\".35\" stroke-width=\"1.1\" stroke-linecap=\"round\"><path d=\"M10 98 Q30 94 44 97\"/><path d=\"M56 97 Q70 94 90 98\"/><path d=\"M8 108 Q28 104 44 107\"/><path d=\"M56 107 Q72 104 92 108\"/></g>\n  <g fill=\"none\" stroke=\"#fff\" stroke-opacity=\".22\" stroke-width=\"1.4\" stroke-linecap=\"round\"><path d=\"M14 95 Q28 91 40 93\"/><path d=\"M60 93 Q72 91 86 95\"/></g>\n  <path d=\"M50 84 V112\" stroke=\"#173f5c\" stroke-width=\"1.6\"/><path d=\"M48.6 86 V112 M51.4 86 V112\" stroke=\"#cfe4ef\" stroke-opacity=\".55\" stroke-width=\".5\" stroke-dasharray=\".9 .9\"/>\n  <rect x=\"47.6\" y=\"91\" width=\"4.8\" height=\"7\" rx=\"1.6\" fill=\"#e9eef1\" stroke=\"#173f5c\" stroke-width=\".7\"/>\n  <path d=\"M14.0 84.0 L17.3 82.4 L20.5 81.0 L23.8 79.8 L27.1 78.6 L30.4 77.7 L33.6 76.9 L36.9 76.2 L40.2 75.7 L43.5 75.3 L46.7 75.1 L50.0 75.0 L53.3 75.1 L56.5 75.3 L59.8 75.7 L63.1 76.2 L66.4 76.9 L69.6 77.7 L72.9 78.6 L76.2 79.8 L79.5 81.0 L82.7 82.4 L86.0 84.0\" fill=\"none\" stroke=\"url(#lIceF)\" stroke-width=\"7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g fill=\"url(#lIceF)\"><circle cx=\"13.2\" cy=\"82.3\" r=\"3.52\"/><circle cx=\"16.4\" cy=\"84.9\" r=\"4.35\"/><circle cx=\"16.5\" cy=\"80.7\" r=\"4.07\"/><circle cx=\"19.6\" cy=\"83.4\" r=\"3.52\"/><circle cx=\"19.9\" cy=\"79.3\" r=\"4.62\"/><circle cx=\"22.8\" cy=\"82.1\" r=\"4.07\"/><circle cx=\"23.2\" cy=\"78.0\" r=\"3.80\"/><circle cx=\"26.1\" cy=\"81.0\" r=\"4.62\"/><circle cx=\"26.6\" cy=\"76.9\" r=\"4.35\"/><circle cx=\"29.3\" cy=\"79.9\" r=\"3.80\"/><circle cx=\"29.9\" cy=\"75.9\" r=\"3.52\"/><circle cx=\"32.4\" cy=\"79.1\" r=\"4.35\"/><circle cx=\"33.3\" cy=\"75.0\" r=\"4.07\"/><circle cx=\"35.6\" cy=\"78.3\" r=\"3.52\"/><circle cx=\"36.6\" cy=\"74.4\" r=\"4.62\"/><circle cx=\"38.8\" cy=\"77.8\" r=\"4.07\"/><circle cx=\"40.0\" cy=\"73.8\" r=\"3.80\"/><circle cx=\"42.0\" cy=\"77.3\" r=\"4.62\"/><circle cx=\"43.3\" cy=\"73.5\" r=\"4.35\"/><circle cx=\"45.2\" cy=\"77.0\" r=\"3.80\"/><circle cx=\"46.7\" cy=\"73.2\" r=\"3.52\"/><circle cx=\"48.4\" cy=\"76.9\" r=\"4.35\"/><circle cx=\"50.0\" cy=\"73.2\" r=\"4.07\"/><circle cx=\"51.6\" cy=\"76.9\" r=\"3.52\"/><circle cx=\"53.4\" cy=\"73.2\" r=\"4.62\"/><circle cx=\"54.8\" cy=\"77.0\" r=\"4.07\"/><circle cx=\"56.8\" cy=\"73.5\" r=\"3.80\"/><circle cx=\"58.0\" cy=\"77.3\" r=\"4.62\"/><circle cx=\"60.1\" cy=\"73.8\" r=\"4.35\"/><circle cx=\"61.2\" cy=\"77.8\" r=\"3.80\"/><circle cx=\"63.5\" cy=\"74.4\" r=\"3.52\"/><circle cx=\"64.4\" cy=\"78.3\" r=\"4.35\"/><circle cx=\"66.8\" cy=\"75.1\" r=\"4.07\"/><circle cx=\"67.6\" cy=\"79.1\" r=\"3.52\"/><circle cx=\"70.2\" cy=\"75.9\" r=\"4.62\"/><circle cx=\"70.7\" cy=\"79.9\" r=\"4.07\"/><circle cx=\"73.5\" cy=\"76.9\" r=\"3.80\"/><circle cx=\"73.9\" cy=\"81.0\" r=\"4.62\"/><circle cx=\"76.8\" cy=\"78.0\" r=\"4.35\"/><circle cx=\"77.2\" cy=\"82.1\" r=\"3.80\"/><circle cx=\"80.2\" cy=\"79.3\" r=\"3.52\"/><circle cx=\"80.4\" cy=\"83.4\" r=\"4.35\"/><circle cx=\"83.5\" cy=\"80.8\" r=\"4.07\"/><circle cx=\"83.6\" cy=\"84.9\" r=\"3.52\"/></g><g fill=\"#fff\" opacity=\".8\"><circle cx=\"12.8\" cy=\"82.5\" r=\"1.41\"/><circle cx=\"19.3\" cy=\"79.5\" r=\"1.41\"/><circle cx=\"25.9\" cy=\"77.1\" r=\"1.41\"/><circle cx=\"32.4\" cy=\"75.4\" r=\"1.41\"/><circle cx=\"39.0\" cy=\"74.2\" r=\"1.41\"/><circle cx=\"45.5\" cy=\"73.6\" r=\"1.41\"/><circle cx=\"52.1\" cy=\"73.6\" r=\"1.41\"/><circle cx=\"58.6\" cy=\"74.2\" r=\"1.41\"/><circle cx=\"65.2\" cy=\"75.4\" r=\"1.41\"/><circle cx=\"71.7\" cy=\"77.1\" r=\"1.41\"/><circle cx=\"78.3\" cy=\"79.5\" r=\"1.41\"/><circle cx=\"84.8\" cy=\"82.5\" r=\"1.41\"/></g><g fill=\"none\" stroke=\"#b9a989\" stroke-opacity=\".5\" stroke-width=\".5\" stroke-linecap=\"round\"><path d=\"M16.3 84.0 q1.2 1 2.4 0\"/><path d=\"M22.8 81.4 q1.2 1 2.4 0\"/><path d=\"M29.4 79.3 q1.2 1 2.4 0\"/><path d=\"M35.9 77.8 q1.2 1 2.4 0\"/><path d=\"M42.5 76.9 q1.2 1 2.4 0\"/><path d=\"M49.0 76.6 q1.2 1 2.4 0\"/><path d=\"M55.5 76.9 q1.2 1 2.4 0\"/><path d=\"M62.1 77.8 q1.2 1 2.4 0\"/><path d=\"M68.6 79.3 q1.2 1 2.4 0\"/><path d=\"M75.2 81.4 q1.2 1 2.4 0\"/><path d=\"M81.7 84.0 q1.2 1 2.4 0\"/></g>\n  <circle cx=\"71\" cy=\"100\" r=\"6.4\" fill=\"#f3e8d2\" stroke=\"#c9a96a\" stroke-width=\"1\"/>\n  <g transform=\"translate(64.6 95.4) scale(.053)\"><path fill=\"#6b4630\" d=\"M34 64 C34 40 62 30 96 30 C116 30 128 20 146 14 C162 9 180 14 188 30 C194 42 193 54 190 64 C196 78 200 98 199 116 C198 128 194 138 186 142 C181 145 177 141 180 136 C185 128 186 116 183 104 C181 94 178 86 174 80 C170 86 166 90 162 92 L162 150 C162 155 158 158 152 158 L140 158 C135 158 132 155 132 150 L132 110 C112 114 96 114 80 112 L80 150 C80 155 76 158 70 158 L58 158 C53 158 50 155 50 150 L50 110 C40 100 34 84 34 64 Z\"/><path d=\"M168 84 C174 112 196 124 214 112\" fill=\"none\" stroke=\"#fffaf0\" stroke-width=\"10\" stroke-linecap=\"round\"/></g>", "h": "<path d=\"M12 64 Q6 -2 50 0 Q94 -2 88 64 Q84 26 50 24 Q16 26 12 64Z\" fill=\"url(#lIceH)\"/>\n  <path d=\"M30 6 Q50 0 70 6\" stroke=\"#fff\" stroke-opacity=\".28\" stroke-width=\"2.2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <path d=\"M14.0 62.0 L13.7 57.1 L13.7 52.6 L14.0 48.3 L14.8 44.4 L15.8 40.7 L17.2 37.3 L18.9 34.3 L21.0 31.5 L23.4 29.0 L26.2 26.8 L29.3 25.0 L32.8 23.4 L36.5 22.1 L40.7 21.1 L45.2 20.4 L50.0 20.0 L54.8 20.4 L59.3 21.1 L63.5 22.1 L67.2 23.4 L70.7 25.0 L73.8 26.8 L76.6 29.0 L79.0 31.5 L81.1 34.3 L82.8 37.3 L84.2 40.7 L85.2 44.4 L86.0 48.3 L86.3 52.6 L86.3 57.1 L86.0 62.0\" fill=\"none\" stroke=\"url(#lIceF)\" stroke-width=\"8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><g fill=\"url(#lIceF)\"><circle cx=\"11.9\" cy=\"62.1\" r=\"4.00\"/><circle cx=\"15.9\" cy=\"59.4\" r=\"4.94\"/><circle cx=\"11.6\" cy=\"57.1\" r=\"4.62\"/><circle cx=\"15.8\" cy=\"54.9\" r=\"4.00\"/><circle cx=\"11.6\" cy=\"52.4\" r=\"5.25\"/><circle cx=\"16.0\" cy=\"50.6\" r=\"4.62\"/><circle cx=\"12.0\" cy=\"48.0\" r=\"4.31\"/><circle cx=\"16.5\" cy=\"46.7\" r=\"5.25\"/><circle cx=\"12.7\" cy=\"43.8\" r=\"4.94\"/><circle cx=\"17.3\" cy=\"43.1\" r=\"4.31\"/><circle cx=\"13.9\" cy=\"39.9\" r=\"4.00\"/><circle cx=\"18.4\" cy=\"39.8\" r=\"4.94\"/><circle cx=\"15.4\" cy=\"36.3\" r=\"4.62\"/><circle cx=\"19.9\" cy=\"36.8\" r=\"4.00\"/><circle cx=\"17.2\" cy=\"33.0\" r=\"5.25\"/><circle cx=\"21.6\" cy=\"34.1\" r=\"4.62\"/><circle cx=\"19.5\" cy=\"30.0\" r=\"4.31\"/><circle cx=\"23.7\" cy=\"31.7\" r=\"5.25\"/><circle cx=\"22.1\" cy=\"27.4\" r=\"4.94\"/><circle cx=\"26.1\" cy=\"29.6\" r=\"4.31\"/><circle cx=\"25.1\" cy=\"25.0\" r=\"4.00\"/><circle cx=\"28.8\" cy=\"27.7\" r=\"4.94\"/><circle cx=\"28.4\" cy=\"23.1\" r=\"4.62\"/><circle cx=\"31.9\" cy=\"26.1\" r=\"4.00\"/><circle cx=\"32.1\" cy=\"21.4\" r=\"5.25\"/><circle cx=\"35.3\" cy=\"24.7\" r=\"4.62\"/><circle cx=\"36.1\" cy=\"20.0\" r=\"4.31\"/><circle cx=\"39.1\" cy=\"23.6\" r=\"5.25\"/><circle cx=\"40.4\" cy=\"19.0\" r=\"4.94\"/><circle cx=\"43.3\" cy=\"22.8\" r=\"4.31\"/><circle cx=\"45.0\" cy=\"18.3\" r=\"4.00\"/><circle cx=\"47.8\" cy=\"22.3\" r=\"4.94\"/><circle cx=\"50.2\" cy=\"17.9\" r=\"4.62\"/><circle cx=\"52.2\" cy=\"22.3\" r=\"4.00\"/><circle cx=\"55.1\" cy=\"18.3\" r=\"5.25\"/><circle cx=\"56.7\" cy=\"22.8\" r=\"4.62\"/><circle cx=\"59.8\" cy=\"19.1\" r=\"4.31\"/><circle cx=\"60.9\" cy=\"23.6\" r=\"5.25\"/><circle cx=\"64.1\" cy=\"20.1\" r=\"4.94\"/><circle cx=\"64.7\" cy=\"24.7\" r=\"4.31\"/><circle cx=\"68.1\" cy=\"21.5\" r=\"4.00\"/><circle cx=\"68.1\" cy=\"26.1\" r=\"4.94\"/><circle cx=\"71.8\" cy=\"23.2\" r=\"4.62\"/><circle cx=\"71.2\" cy=\"27.7\" r=\"4.00\"/><circle cx=\"75.1\" cy=\"25.2\" r=\"5.25\"/><circle cx=\"73.9\" cy=\"29.6\" r=\"4.62\"/><circle cx=\"78.1\" cy=\"27.6\" r=\"4.31\"/><circle cx=\"76.3\" cy=\"31.7\" r=\"5.25\"/><circle cx=\"80.7\" cy=\"30.2\" r=\"4.94\"/><circle cx=\"78.4\" cy=\"34.1\" r=\"4.31\"/><circle cx=\"82.9\" cy=\"33.2\" r=\"4.00\"/><circle cx=\"80.1\" cy=\"36.8\" r=\"4.94\"/><circle cx=\"84.8\" cy=\"36.5\" r=\"4.62\"/><circle cx=\"81.6\" cy=\"39.8\" r=\"4.00\"/><circle cx=\"86.2\" cy=\"40.1\" r=\"5.25\"/><circle cx=\"82.7\" cy=\"43.1\" r=\"4.62\"/><circle cx=\"87.3\" cy=\"44.0\" r=\"4.31\"/><circle cx=\"83.5\" cy=\"46.7\" r=\"5.25\"/><circle cx=\"88.0\" cy=\"48.2\" r=\"4.94\"/><circle cx=\"84.0\" cy=\"50.6\" r=\"4.31\"/><circle cx=\"88.4\" cy=\"52.6\" r=\"4.00\"/><circle cx=\"84.2\" cy=\"54.9\" r=\"4.94\"/><circle cx=\"88.4\" cy=\"57.3\" r=\"4.62\"/><circle cx=\"84.1\" cy=\"59.4\" r=\"4.00\"/></g><g fill=\"#fff\" opacity=\".8\"><circle cx=\"12.8\" cy=\"60.5\" r=\"1.60\"/><circle cx=\"12.5\" cy=\"51.1\" r=\"1.60\"/><circle cx=\"13.6\" cy=\"42.9\" r=\"1.60\"/><circle cx=\"16.0\" cy=\"35.8\" r=\"1.60\"/><circle cx=\"19.8\" cy=\"30.0\" r=\"1.60\"/><circle cx=\"25.0\" cy=\"25.3\" r=\"1.60\"/><circle cx=\"31.6\" cy=\"21.9\" r=\"1.60\"/><circle cx=\"39.5\" cy=\"19.6\" r=\"1.60\"/><circle cx=\"48.8\" cy=\"18.5\" r=\"1.60\"/><circle cx=\"58.1\" cy=\"19.6\" r=\"1.60\"/><circle cx=\"66.0\" cy=\"21.9\" r=\"1.60\"/><circle cx=\"72.6\" cy=\"25.3\" r=\"1.60\"/><circle cx=\"77.8\" cy=\"30.0\" r=\"1.60\"/><circle cx=\"81.6\" cy=\"35.8\" r=\"1.60\"/><circle cx=\"84.0\" cy=\"42.9\" r=\"1.60\"/><circle cx=\"85.1\" cy=\"51.1\" r=\"1.60\"/><circle cx=\"84.8\" cy=\"60.5\" r=\"1.60\"/></g><g fill=\"none\" stroke=\"#b9a989\" stroke-opacity=\".5\" stroke-width=\".5\" stroke-linecap=\"round\"><path d=\"M12.7 58.7 q1.2 1 2.4 0\"/><path d=\"M13.0 49.9 q1.2 1 2.4 0\"/><path d=\"M14.8 42.3 q1.2 1 2.4 0\"/><path d=\"M17.9 35.9 q1.2 1 2.4 0\"/><path d=\"M22.4 30.6 q1.2 1 2.4 0\"/><path d=\"M28.3 26.6 q1.2 1 2.4 0\"/><path d=\"M35.5 23.7 q1.2 1 2.4 0\"/><path d=\"M44.2 22.0 q1.2 1 2.4 0\"/><path d=\"M53.8 22.0 q1.2 1 2.4 0\"/><path d=\"M62.5 23.7 q1.2 1 2.4 0\"/><path d=\"M69.7 26.6 q1.2 1 2.4 0\"/><path d=\"M75.6 30.6 q1.2 1 2.4 0\"/><path d=\"M80.1 35.9 q1.2 1 2.4 0\"/><path d=\"M83.2 42.3 q1.2 1 2.4 0\"/><path d=\"M85.0 49.9 q1.2 1 2.4 0\"/><path d=\"M85.3 58.7 q1.2 1 2.4 0\"/></g>\n  <path d=\"M22 16 Q50 2 78 16\" stroke=\"#2b2420\" stroke-width=\"3.2\" fill=\"none\" stroke-linecap=\"round\"/>\n  <g><rect x=\"31\" y=\"3\" width=\"38\" height=\"13\" rx=\"6.5\" fill=\"#2b2420\"/>\n  <ellipse cx=\"41\" cy=\"9.5\" rx=\"8\" ry=\"5.2\" fill=\"url(#lIceG)\"/><ellipse cx=\"59\" cy=\"9.5\" rx=\"8\" ry=\"5.2\" fill=\"url(#lIceG)\"/>\n  <path d=\"M35.5 8 Q38 5.6 41.5 5.6 M53.5 8 Q56 5.6 59.5 5.6\" stroke=\"#fff\" stroke-opacity=\".85\" stroke-width=\"1.3\" fill=\"none\" stroke-linecap=\"round\"/>\n  <rect x=\"48\" y=\"7.6\" width=\"4\" height=\"3.8\" rx=\"1\" fill=\"#4a3d35\"/></g>"};
+const LOOK_NAME = "Ice Explorer", LOOK_KEY = "lingualecta:foxlook";
+function lookWorn(){ try{ return localStorage.getItem(LOOK_KEY)===LOOK_NAME; }catch(e){ return false; } }
+function iceLookSVG(){
+  const L = ICE_LOOK;
+  return `<svg viewBox="0 0 100 112" role="img" aria-label="La volpe con il look Ice Explorer: parka con cappuccio di pelo e occhiali da neve"><defs>${L.d}</defs><g transform="translate(0 7)">${L.b}</g>${L.c}<g transform="translate(0 7)"><image href="${FOX_SRC}" x="14" y="6" width="72" height="72"/>${L.h}</g></svg>`;
+}
+function completeHTML(){
+  if(!allDone()){
+    const left = COURSE.lessons.filter(l=>!lessonState(l.id).done && l.id!==LESSON.id);
+    return `<div class="nextbig"><div class="cdone">
+      <div class="ck">Quasi! · Almost!</div>
+      <h2>Ultima lezione finita!</h2>
+      <p class="cen">Finisci tutte le lezioni del corso per il premio finale.</p><p class="cen2">Finish every lesson in the course for the final prize.</p>
+      ${left.map(l=>`<button class="go ice small" data-open="${l.id}">${esc(l.it)} <span class="arr" aria-hidden="true">→</span></button>`).join("")}
+    </div></div>`;
+  }
+  const worn = lookWorn();
+  return `<div class="nextbig"><div class="cdone">
+    <div class="ck">Course complete!!!</div>
+    <h2>Corso completato!</h2>
+    <p class="cen">Congratulazioni! Hai scoperto i giganti dell'era glaciale.</p><p class="cen2">Congratulations! You've discovered the giants of the Ice Age.</p>
+    <div class="lookwrap"><div class="lookfox" id="lookFox">${iceLookSVG()}</div></div>
+    <div class="lookname"><span>New fox look</span><b>${LOOK_NAME}</b></div>
+    <p class="lookdesc">Un parka caldo e gli occhiali da neve: perfetto per esplorare i ghiacci.<span>A warm parka and snow goggles: perfect for exploring the ice.</span></p>
+    <button class="go nudge ${worn?"worn":""}" id="wearLook">${worn?"✓ You're wearing it":"Put it on"}</button>
+    <a class="backlink2" href="../../?go=library">Tutti i corsi →</a>
+  </div></div>`;
+}
+function lootSVG(){
+  if(LESSON.loot==="claw") return `<g transform="translate(66 -46) scale(1.25)"><use href="#claw" width="100" height="100"/></g>`;
+  return `<g transform="translate(28 -52) scale(.8)"><use href="#${LESSON.loot==="direwolf"?"direwolf":"smilodon"}" width="240" height="170"/></g>`;
+}
 function chestSVG(theme){
   const ice = theme==="ice";
   // geometry: body side A-B-C-D, front B-E-F-C, lid = half barrel over A,B,E,H
@@ -1306,7 +2006,7 @@ function chestSVG(theme){
       <g fill="#cfe8f5"><path d="M92 136 l4 16 l4 -16z"/><path d="M118 134 l3 11 l3 -11z"/><path d="M174 131 l4 15 l4 -15z"/><path d="M200 130 l3 10 l3 -10z"/><path d="M66 130 l3 12 l3 -12z"/></g>`:""}
   </g>
   <!-- loot rises out of the chest -->
-  <g clip-path="url(#cw-out)"><g class="loot">${tusk}</g></g>
+  <g clip-path="url(#cw-out)"><g class="loot">${LESSON.loot==="tusk" ? tusk : lootSVG()}</g></g>
   <!-- sparkles -->
   <g class="twk" fill="#f3c55a"><path d="M24 48 l3.5 9 l9 3.5 l-9 3.5 l-3.5 9 l-3.5 -9 l-9 -3.5 l9 -3.5z"/><path d="M236 40 l2.5 6.5 l6.5 2.5 l-6.5 2.5 l-2.5 6.5 l-2.5 -6.5 l-6.5 -2.5 l6.5 -2.5z"/><path d="M46 20 l2 5 l5 2 l-5 2 l-2 5 l-2 -5 l-5 -2 l5 -2z"/></g>
 </svg>`;
@@ -1316,11 +2016,8 @@ function chestSVG(theme){
 function addToAppDiscoveries(){
   try{
     const d = appData(); d.atlas = d.atlas || [];
-    if(!d.atlas.some(x=>x.id===DISCOVERY.id)) d.atlas.push({ id:DISCOVERY.id, kind:"fact", lessonId:"animali-glaciali/mammut-lanoso", title:DISCOVERY.it,
-      fact:"A mammoth tusk could be up to four metres long.", topic:"Natura", place:"Siberia", era:"Era glaciale", href:"/courses/animali-glaciali",
-      image:{ src:"images/ig-mammut-909a3b.jpg", alt:"A life-size model of a woolly mammoth with long brown hair and curved tusks", title:"Woolly mammoth model Royal BC Museum in Victoria.jpg",
-        creator:"Thomas Quine", license:"CC BY 2.0", sourceUrl:"https://commons.wikimedia.org/wiki/File:Woolly_mammoth_model_Royal_BC_Museum_in_Victoria.jpg" },
-      sources:[], savedAt:new Date().toISOString() });
+    const A = LESSON.app;
+    if(!d.atlas.some(x=>x.id===A.id)) d.atlas.push(Object.assign({ kind:"fact", sources:[], savedAt:new Date().toISOString() }, A));
     localStorage.setItem("linguaviva:v1", JSON.stringify(d));
   }catch(e){}
 }
@@ -1406,8 +2103,9 @@ function next(){
   watchEnd();
   updateChrome();
   if(st.type==="reveal"){ SFX.reveal(); }
-  else if(st.type==="end"){ $("#feed").classList.add("finished"); S.done = true; save(); SFX.done(); confetti(); }
+  else if(st.type==="end"){ $("#feed").classList.add("finished"); S.done = true; save(); saveCourse(LESSON.nextId || LESSON.id); SFX.done(); confetti(); }
   else SFX.next();
+  if(st.type==="quiz" && st.q==="chat") setTimeout(()=>say(st.turns[0].fox.it), 700);
   stopSnowSoon();
   // the app scrolls for you
   requestAnimationFrame(()=>{
@@ -1458,12 +2156,13 @@ function wire(root){
     const ad = $("#addDisc");
     if(!ad || ad.dataset.done) return;
     ad.dataset.done = "1"; ad.disabled = true;
-    if(!S.found.includes("zanna")){ S.found.push("zanna"); save(); }
+    if(!S.found.includes(LESSON.found)){ S.found.push(LESSON.found); save(); }
     addToAppDiscoveries();
-    ad.textContent = "✓ In your Discoveries";
-    SFX.done(); confetti(); sparkle(ch); say("Aggiunta alle tue scoperte!");
+    ad.textContent = LESSON.kind==="beast" ? "✓ In your Bestiary" : "✓ In your Discoveries";
+    SFX.done(); confetti(); sparkle(ch); say(LESSON.addSay || "Aggiunta alle tue scoperte!");
     setTimeout(()=>{
       const after = $("#after"); after.hidden = false;
+      if(LESSON.last && allDone()){ setTimeout(()=>{ SFX.reveal(); confetti(); say("Corso completato! Congratulazioni!"); }, 700); }
       const y = after.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6;
       scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }, 1400);
@@ -1481,13 +2180,28 @@ function wire(root){
   const ad = root.querySelector("#addDisc");
   if(ad) ad.onclick = collect;
   const nl = root.querySelector("#nextLesson");
-  if(nl) nl.onclick = ()=>{ SFX.next(); if(NEXT_LESSON_URL) location.href = NEXT_LESSON_URL; else toast("La lezione 2 arriva presto! · Coming soon"); };
+  if(nl) nl.onclick = ()=>{ SFX.next(); if(LESSON.nextId) openLesson(LESSON.nextId); };
+  root.querySelectorAll(".cdone [data-open]").forEach(b=>b.onclick=()=>{ SFX.next(); openLesson(b.dataset.open); });
+  const wl = root.querySelector("#wearLook");
+  if(wl) wl.onclick = ()=>{
+    try{ localStorage.setItem(LOOK_KEY, LOOK_NAME); }catch(e){}
+    wl.textContent = "✓ You're wearing it"; wl.classList.add("worn"); wl.classList.remove("nudge");
+    const f = $("#lookFox"); if(f){ f.classList.remove("hop"); void f.offsetWidth; f.classList.add("hop"); }
+    SFX.done(); confetti(); say("Che bello! Ora sei un esploratore dei ghiacci.");
+  };
   root.querySelectorAll(".js-saytext").forEach(b=>b.onclick=()=>say(b.dataset.t));
-  root.querySelectorAll(".qopt").forEach(b=>b.onclick=()=>{
+  root.querySelectorAll(".qopt[data-q]").forEach(b=>b.onclick=()=>{
     const i = +b.dataset.q;
     if(b.dataset.row!=null) answer(i, b.dataset.c, +b.dataset.row);
-    else answer(i, +b.dataset.o);
+    else answer(i, b.dataset.o);
   });
+  root.querySelectorAll(".foto,.tw,.copt").forEach(b=>b.onclick=()=>answer(+b.dataset.q, b.dataset.o));
+  root.querySelectorAll("[data-ab]").forEach(b=>b.onclick=()=>abTap(+b.dataset.ab, b.dataset.side, +b.dataset.k));
+  root.querySelectorAll(".js-hint").forEach(b=>b.onclick=()=>hint(+b.dataset.q));
+  root.querySelectorAll("[data-or]").forEach(b=>b.onclick=()=>ordTap(+b.dataset.or, +b.dataset.t, !!b.dataset.placed));
+  root.querySelectorAll("input[data-st]").forEach(r=>r.oninput=()=>stimaMove(+r.dataset.st, +r.value, r));
+  root.querySelectorAll(".js-check").forEach(b=>b.onclick=()=>checkStima(+b.dataset.q));
+  root.querySelectorAll(".cb").forEach(b=>b.onclick=()=>{ b.classList.toggle("on"); say(b.dataset.say); });
   root.querySelectorAll(".js-skip").forEach(b=>b.onclick=()=>answer(+b.dataset.q, "skip"));
   root.querySelectorAll(".js-play").forEach(b=>b.onclick=()=>{
     if(!canSpeak) return;
@@ -1623,6 +2337,9 @@ function course(){
   S.view = "course"; save(); snowOn=false; closePop();
   $(".bar").style.visibility = "hidden";
   $("#top").classList.remove("dark");
+  const finished = st => st.done && st.step >= ((st===S ? STEPS.length : st.total) || 99) - 1;
+  const SHELF = [ ["mammut","zanna",'<svg viewBox="0 0 200 120"><use href="#tusk"/></svg>'], ["smilodonte","smilodonte",'<svg viewBox="0 0 240 170"><use href="#smilodon"/></svg>'],
+    ["bradipo","artiglio",'<svg viewBox="0 0 100 100"><use href="#claw"/></svg>'], ["metalupo","metalupo",'<svg viewBox="0 0 240 170"><use href="#direwolf"/></svg>'] ];
   view.innerHTML = `<div class="course">
     <a class="backlink" href="../../?go=library">${ICON.back} Tutti i corsi</a>
     <div class="chead">
@@ -1631,23 +2348,24 @@ function course(){
       <h1>${COURSE.title}</h1>
       <p>${COURSE.en}</p>
     </div>
-    ${COURSE.lessons.map((l,i)=>`<button class="lrow ${l.ready?"":"locked"}" ${l.ready?'data-open="1"':"disabled"}>
-        <div class="n ${i===0&&S.done?"done":""}">${i===0&&S.done?"✓":i+1}</div>
+    ${COURSE.lessons.map((l,i)=>{ const st = lessonState(l.id), here = l.id===LESSON.id;
+      return `<button class="lrow ${here?"here":""}" data-lesson="${l.id}">
+        <div class="n ${st.done?"done":""}">${st.done?"✓":i+1}</div>
         <div><div class="lt">${esc(l.it)}</div><div class="ls">${esc(l.en)}</div></div>
-        <div class="go2">${l.ready?(S.done && S.step >= STEPS.length-1?"Ricomincia":(S.step>0?"Continua":"Inizia")):"In arrivo"}</div>
-      </button>`).join("")}
-    ${S.step>0 && !(S.done && S.step>=STEPS.length-1) ? `<button class="restart" data-restart>↺ Ricomincia da capo <span>· Start again</span></button>` : ""}
+        <div class="go2">${finished(st)?"Ricomincia":(st.step>0?"Continua":"Inizia")}</div>
+      </button>`; }).join("")}
+    ${S.step>0 && !finished(S) ? `<button class="restart" data-restart>↺ ${esc(LESSON.it)}: ricomincia da capo <span>· Start again</span></button>` : ""}
     <div class="h3">Your discoveries</div>
-    <div class="shelf">
-      <div class="slot ${S.found.includes("zanna")?"got":""}">${S.found.includes("zanna")?'<svg viewBox="0 0 200 120"><use href="#tusk"/></svg>':"?"}</div>
-      <div class="slot">?</div><div class="slot">?</div><div class="slot">?</div>
-    </div>
+    <div class="shelf">${SHELF.map(([id,f,art])=>{ const got = (lessonState(id).found||[]).includes(f); return `<div class="slot ${got?"got":""}">${got?art:"?"}</div>`; }).join("")}</div>
     <p style="font-size:14px;color:var(--muted);margin-top:10px">Finisci ogni lezione per trovare una scoperta. <i>Finish each lesson to find a discovery.</i></p>
   </div>`;
   const rs = view.querySelector("[data-restart]");
   if(rs) rs.onclick = ()=>{ SFX.next(); restartLesson(); lesson(); window.scrollTo(0,0); };
-  const o = view.querySelector("[data-open]");
-  o.onclick = ()=>{ SFX.next(); if(S.done && S.step >= STEPS.length-1) restartLesson(); lesson(); window.scrollTo(0,0); };
+  view.querySelectorAll("[data-lesson]").forEach(o=>o.onclick = ()=>{
+    SFX.next();
+    if(o.dataset.lesson!==LESSON.id){ openLesson(o.dataset.lesson); return; }
+    if(finished(S)) restartLesson(); lesson(); window.scrollTo(0,0);
+  });
   window.scrollTo(0,0);
 }
 
