@@ -1024,10 +1024,12 @@ smilodonte: {
       { k:"p", it:"Lo smilodonte non c'è più. Ma ha dei lontani parenti: il leone, la tigre… e anche il tuo gatto!", en:"Smilodon is gone. But it has some distant relatives: the lion, the tiger… and your cat too!" },
       { k:"p", it:"Però era diverso da loro: aveva le zampe davanti molto forti e la coda corta.", en:"But it was different from them: it had very strong front legs and a short tail." }
     ]},
-    /* question 4 · format I "Quale foto?" */
-    { type:"quiz", q:"foto", cta:"Continua", ask:"Dov'è lo smilodonte?", askEn:"Where is the sabre-toothed cat?",
-      photos:["tiger","smiloq","lion"], ok:1, good:"Giusto!", bad:"Quasi!",
-      fact:"Guarda i denti: lunghi e piatti, fuori dalla bocca.", factEn:"Look at the teeth: long and flat, outside the mouth." },
+    /* question 4 · format C "Chi sono?" (replaces the photo question, which was too easy): a part of Smilodon talks, you need the story to answer */
+    { type:"quiz", q:"riddle", cta:"Continua", title:"Chi sono?", titleEn:"Who am I? A part of Smilodon is talking.",
+      clues:[ "Sono corta.", "Il leone e la tigre mi hanno lunga.", "Sono dietro, alla fine del corpo." ],
+      cluesEn:[ "I'm short.", "The lion and the tiger have me long.", "I'm at the back, at the end of the body." ],
+      opts:["la zampa","la coda","la bocca"], ok:1, tag:"Bravissimo!",
+      solved:"Sono la coda! Lo smilodonte aveva la coda corta, non lunga come il leone.", solvedEn:"I'm the tail! Smilodon had a short tail, not a long one like the lion." },
     { type:"story", cta:"Finisci la lezione", blocks:[
       { k:"h", t:"Gli ultimi smilodonti" },
       { k:"amap", f:"smilo" },
