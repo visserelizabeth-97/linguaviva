@@ -82,8 +82,10 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .vhint{font-size:15px;color:var(--muted);margin:-6px 0 14px}.vsaved{color:#2f6b3f;font-weight:700}
 .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
 .vcell{position:relative;min-width:0}.vcell>.vcard{display:block;width:100%}
-.vadd{position:absolute;left:50%;bottom:14px;transform:translate(-50%,4px);opacity:0;pointer-events:none;transition:opacity .25s ease .35s,transform .25s ease .35s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;min-height:30px;padding:0 11px;border-radius:999px;border:1.5px solid var(--line,#e2d7c4);background:#fff;color:var(--ink,#1f1a15);font:600 12.5px/1 var(--sans,Inter,system-ui,sans-serif);cursor:pointer}
+.vadd{position:absolute;left:50%;bottom:24px;transform:translate(-50%,4px);opacity:0;pointer-events:none;transition:opacity .25s ease .35s,transform .25s ease .35s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;min-height:32px;padding:0 12px 0 4px;border-radius:999px;box-shadow:0 2px 6px rgba(31,26,21,.12);border:1.5px solid var(--line,#e2d7c4);background:#fff;color:var(--ink,#1f1a15);font:600 12.5px/1 var(--sans,Inter,system-ui,sans-serif);cursor:pointer}
 .vadd svg{width:13px;height:13px}
+.vplus{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent,#b5532f);color:#fff;font:700 17px/1 var(--sans,Inter,system-ui,sans-serif)}
+.vadd.done{padding:0 12px}
 .vcell.on .vadd{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
 .vadd.done{border-color:#2f6b3f;background:#e3f0e3;color:#2f6b3f;cursor:default}
 .vcell.on .vback{justify-content:flex-start;padding-top:16px;gap:2px}.vcell .vback .vit{font-size:22px;white-space:nowrap}.vcell .vback .ven{font-size:15px}
@@ -1706,7 +1708,7 @@ function renderStep(i){
         <span class="vin">
           <span class="vface vfront">${FLAKE}<span class="vit">${esc(w.it)}</span><span class="vtap">${ICON.speak}Tocca</span></span>
           <span class="vface vback"><span class="vit" style="color:var(--ink)">${esc(w.it)}</span><span class="ven">${esc(w.en)}</span></span>
-        </span></button>${inMyWords(w.it)?`<button type="button" class="vadd done" data-v="${i}" disabled>${ICON.check||"✓"} In My Words</button>`:`<button type="button" class="vadd" data-v="${i}" aria-label="Add ${esc(w.it)} to My Words">+ My Words</button>`}</div>`).join("")}</div>`;
+        </span></button>${inMyWords(w.it)?`<button type="button" class="vadd done" data-v="${i}" disabled>${ICON.check||"✓"} In My Words</button>`:`<button type="button" class="vadd" data-v="${i}" aria-label="Add ${esc(w.it)} to My Words"><span class="vplus" aria-hidden="true">+</span>My Words</button>`}</div>`).join("")}</div>`;
   }
   else if(st.type==="question"){
     el.innerHTML = `<div class="q" style="margin-top:28px">
