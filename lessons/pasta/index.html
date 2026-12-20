@@ -734,6 +734,62 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .fig.venice{background:none;padding:0}
 .fig.venice svg{display:block;width:100%;height:auto;border-radius:14px}
 .fig.venice .cap{font-size:12.5px;color:var(--muted);margin-top:6px}
+
+.pkgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 6px}
+.pkc{position:relative;background:#fffdf9;border:1.5px solid var(--line);border-radius:16px;padding:8px 4px 9px;text-align:center;font:inherit;color:var(--ink);cursor:pointer;box-shadow:0 3px 0 var(--line);transition:transform .15s,background .2s,border-color .2s}
+.pkc:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.pkc svg,.pkc img{width:100%;height:40px;object-fit:contain;display:block}
+.pkc b{display:block;font-size:12.5px;line-height:1.15;margin-top:4px}
+.pkc .le{display:block;font-size:10.5px;color:var(--muted);font-style:italic;line-height:1.15}
+.pkc.right{background:#e3f1e2;border-color:#2f7a3b;box-shadow:0 3px 0 #9fc2a4;animation:lpop .35s ease}
+.pkc.wrong{background:#fbe6e1;border-color:#c4452f;box-shadow:0 3px 0 #e6b0a6;animation:cshake .35s}
+.pkc.dim{opacity:.45}
+.pkm{position:absolute;top:4px;right:6px;font-style:normal;font-weight:700;font-size:13px}
+.pkc.right .pkm{color:#2f7a3b}.pkc.wrong .pkm{color:#c4452f}
+.pkcount{text-align:center;font-weight:700;color:var(--muted);margin:4px 0 0;min-height:1em}
+
+/* practice after the lesson */
+.proffer{margin:18px 0 8px;background:#fffdf9;border:1px solid var(--line);border-radius:24px;padding:18px 18px 16px;text-align:center;box-shadow:0 10px 26px rgba(90,60,20,.10);animation:ptin .5s ease both}
+.proffer.gone{display:none}
+.proffer h3{font-family:var(--serif);font-size:26px;margin:6px 0 4px}
+.prsub{margin:0 0 14px;color:var(--ink)}
+.prsub span{display:block;color:var(--muted);font-size:14px;font-style:italic;margin-top:3px}
+.proffer .go{width:100%;margin-top:8px}
+.go.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
+.prfox{display:flex;align-items:center;justify-content:center;gap:10px}
+.prfox .foximg{width:52px;height:52px}
+.prfox.big .foximg{width:84px;height:84px}
+.prfox .bubble{margin:0}
+body.prop{overflow:hidden}
+.prbox{position:fixed;inset:0;z-index:60;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:fade .25s ease both}
+.prbox[hidden]{display:none}
+.prtop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:var(--paper);max-width:480px;margin:0 auto}
+.prtop .bar{flex:1;height:10px;border-radius:99px;background:#eadfcf;overflow:hidden}
+.prtop .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e8a25a,#b5532e);transition:width .35s ease}
+.prn{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.prbody{max-width:480px;margin:0 auto;padding:10px 20px 40px}
+.prbody .go{width:100%;margin-top:16px}
+.prterm{font-family:var(--serif);font-size:32px;font-weight:600;text-align:center;margin:18px 0 16px}
+.prend{text-align:center;padding-top:30px}
+.prend h2{font-family:var(--serif);font-size:34px;margin:10px 0 2px}
+.prscore{font-size:20px;margin:0 0 8px;color:var(--muted)}
+.prscore b{font-size:44px;color:var(--ink);font-family:var(--serif)}
+.go.ghost{text-decoration:none}
+
+.pzl{position:relative;margin-top:12px;border-radius:20px;overflow:hidden;background:#2a1a10;aspect-ratio:3/2}
+.pzl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pzg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+.pzt{border:0;padding:0;margin:0;background:#4a2c17;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);transition:opacity .35s,transform .35s;cursor:pointer}
+.pzt:nth-child(odd){background:#5a3820}
+.pzt:nth-child(4n+1):nth-child(even),.pzt:nth-child(4n+3):nth-child(even){background:#5a3820}
+.pzt.off{opacity:0;transform:scale(.85);pointer-events:none}
+.tcf{position:relative;margin-top:12px;border-radius:18px;overflow:hidden}
+.tcfb{display:block;width:100%;border:0;padding:0;background:none;cursor:crosshair}
+.tcfb img{display:block;width:100%;height:auto}
+.tcmiss{position:absolute;width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:#c4452f;transform:translate(-50%,-50%);pointer-events:none}
+.tcring{position:absolute;width:56px;height:56px;border-radius:50%;border:3px solid #fff;transform:translate(-50%,-50%);animation:ringp 1.4s ease-out infinite;pointer-events:none}
+.tclab{position:absolute;transform:translate(14px,-50%);padding:5px 11px;border-radius:12px;background:#fffdf9;font-weight:600;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.2);pointer-events:none}
+@keyframes ringp{0%{transform:translate(-50%,-50%) scale(.7);opacity:1}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
 </style>
 </head>
 <body>
@@ -1140,15 +1196,20 @@ carbonara: {
     ]},
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Solo cinque ingredienti" },
-      { k:"fig", f:"ingredienti" },
-      { k:"p", it:"Per la carbonara servono solo cinque cose: la pasta, il guanciale, le uova, il pecorino e il pepe nero.", en:"For carbonara you only need five things: pasta, guanciale, eggs, pecorino and black pepper." },
-      { k:"p", it:"Il guanciale è la guancia del maiale. Il pecorino è un formaggio di pecora.", en:"Guanciale is pork cheek. Pecorino is a sheep's cheese." }
+      { k:"p", it:"Per la carbonara servono solo cinque ingredienti. Niente di più!", en:"For carbonara you only need five ingredients. Nothing more!" },
+      { k:"p", it:"Ma quali? Attenzione: a Roma qualcuno si arrabbia se sbagli!", en:"But which ones? Careful: in Rome someone gets angry if you get it wrong!" }
     ]},
-    /* question 1 · format 2 "Vero o falso" */
-    { type:"quiz", q:"vf", cta:"Continua", stmt:"Nella carbonara c'è la panna.", en:"There's cream in carbonara.", ok:"f",
-      good:"Giusto! È falso.", bad:"No, è falso!", fact:"Niente panna! La crema la fanno le uova con il formaggio.", factEn:"No cream! The eggs and the cheese make it creamy." },
+    /* question 1 · story game "Scegli gli ingredienti": 5 right ones out of 8 */
+    { type:"quiz", q:"pick", cta:"Continua", ask:"Quali sono i cinque ingredienti della carbonara?", askEn:"Which are the five ingredients of carbonara? Tap them.",
+      items:[ { k:"guanciale", it:"il guanciale", en:"pork cheek", ok:1 }, { k:"panna", it:"la panna", en:"cream", why:"Niente panna! La crema la fanno le uova.", whyEn:"No cream! The eggs make it creamy." },
+              { k:"uova", it:"le uova", en:"eggs", ok:1 }, { k:"aglio", it:"l'aglio", en:"garlic", why:"Niente aglio: il sapore viene dal guanciale e dal pepe.", whyEn:"No garlic: the flavour comes from the guanciale and the pepper." },
+              { k:"spaghetti", it:"la pasta", en:"pasta", ok:1 }, { k:"cipolla", it:"la cipolla", en:"onion", why:"La cipolla non c'è. A Roma qualcuno si arrabbia!", whyEn:"No onion. Someone in Rome would get angry!" },
+              { k:"pecorino", it:"il pecorino", en:"sheep's cheese", ok:1 }, { k:"pepe", it:"il pepe nero", en:"black pepper", ok:1 } ],
+      fact:"Ecco i cinque ingredienti: la pasta, il guanciale, le uova, il pecorino e il pepe nero. Niente panna: la crema la fanno le uova!",
+      factEn:"Here are the five ingredients: pasta, guanciale, eggs, pecorino and black pepper. No cream: the eggs make it creamy!" },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Si comincia!" },
+      { k:"p", it:"Il guanciale è la guancia del maiale. Il pecorino è un formaggio di pecora.", en:"Guanciale is pork cheek. Pecorino is a sheep's cheese." },
       { k:"fig", f:"pentola" },
       { k:"p", it:"Prima metti sul fuoco una pentola d'acqua. Quando l'acqua bolle, aggiungi il sale.", en:"First put a pot of water on the heat. When the water boils, add the salt." },
       { k:"p", it:"Poi taglia il guanciale a pezzetti e cuocilo in padella, senza olio, finché è croccante.", en:"Then cut the guanciale into small pieces and cook it in a pan, without oil, until it's crisp." }
@@ -1206,7 +1267,7 @@ carbonara: {
 };
 
 /* tap-to-translate glossary (lower case) */
-const GLOSS = {"siamo": "we are","a": "to, at, in","venezia": "Venice","nel": "in the","un": "a","mercante": "merchant","torna": "comes back","casa": "home, house","dopo": "after","viaggio": "journey, trip","lunghissimo": "very long","è": "is","partito": "left (partire = to leave)","ed": "and (before a vowel)","stato": "been (è stato = he was, he went)","in": "in, to","cina": "China","ventiquattro": "twenty-four","anni": "years","di": "of","si": "himself, herself, itself (si chiama = is called)","chiama": "calls (si chiama = is called)","marco": "Marco (a name)","polo": "Polo (a name)","questo": "this","mosaico": "mosaic","ha": "has","cappello": "hat, cap","rosso": "red","la": "the","barba": "beard","lunga": "long","e": "and","libro": "book","molte": "many","persone": "people","raccontano": "tell","una": "a, one","storia": "story; history","portato": "brought (portare = to bring)","pasta": "pasta","dalla": "from the","italia": "Italy","secondo": "according to","che": "that, which, what","cosa": "thing (che cosa = what)","questa": "this","leggenda": "legend","non": "not","vera": "true","nata": "born (nascere = to be born)","america": "America","rivista": "magazine","dei": "of the","produttori": "producers, makers","nella": "in the","c'è": "there is","marinaio": "sailor","il": "the","suo": "his, her, its","nome": "name","spaghetti": "spaghetti","lo sai": "do you know? (lo sai? = did you know?)","era": "was","per": "for, to, in order to","vendere": "to sell","più": "more","della": "of the","realtà": "reality (in realtà = in fact)","c'era": "there was","già": "already","prima": "before; first","del": "of the","geografo": "geographer","arabo": "Arab","al": "to the, at the, in the (al-Idrisi: a name)","idrisi": "Idrisi (al-Idrisi, a name)","scrive": "writes","paese": "town, village; country","sicilia": "Sicily","trabia": "Trabia (a town in Sicily)","fanno": "they make, they do","tanta": "a lot of, much","secca": "dry, dried","mandano": "they send","con": "with","le": "the","navi": "ships","altri": "other","paesi": "countries","anche": "also, too, even","lì": "there","mangiano": "they eat","i": "the","noodles": "noodles","da": "from; for (da tanto tempo = for a long time)","tanto": "so much, a lot (da tanto tempo = for a long time)","tempo": "time","quanti": "how many","hanno": "they have (quanti anni hanno? = how old are they?)","antichi": "old, ancient","mondo": "world","nasce": "is born","nessuno": "nobody, no one","solo": "only; alone (da solo = on his own)","tante": "many, lots of","tanti": "many, lots of","posti": "places","fatto": "made, done (fare = to make)","oggi": "today","simbolo": "symbol","dell'": "of the","ma": "but","come": "how; like, as","diventata": "become (diventare = to become)","così": "so, like this","famosa": "famous","tutto": "everything, all","comincia": "begins, starts","città": "city, town","sud": "south","napoli": "Naples","ho": "I have","trovato": "found (trovare = to find)","qualcosa": "something","molto": "very; a lot","antico": "old, ancient","che cos'è": "what is it?","circa": "about, around","cinquecento": "five hundred (il Cinquecento = the 1500s)","grande": "big, large","gente": "people","napoletani": "people of Naples, Neapolitans","verdura": "vegetables","soprattutto": "above all, mostly","broccoli": "broccoli","foglie": "leaves","verdi": "green","soprannome": "nickname","mangiafoglia": "leaf-eaters (a nickname)","seicento": "six hundred (il Seicento = the 1600s)","arriva": "arrives","macchina": "machine; car","torchio": "press (a machine that pushes out pasta)","esce": "comes out","sottile": "thin","fili": "threads, strings","fare": "to make, to do","facile": "easy","veloce": "fast, quick","costa": "costs","poco": "little, not much","strade": "streets","appesa": "hung, hanging","ad": "to (before a vowel)","asciugare": "to dry","sole": "sun","vento": "wind","dura": "lasts","perfetta": "perfect","povera": "poor","ora": "now; hour","tutti": "everyone, all","nuovo": "new","mangiamaccheroni": "macaroni-eaters (a nickname)","strada": "street, road","mani": "hands","alzano": "they lift, they raise","gli": "the","li": "them","scendere": "to go down, to drop","bocca": "mouth","turisti": "tourists","uno": "a, one","spettacolo": "show, spectacle","chi": "who","sono": "I am; they are","dieci": "ten","re": "king","mangiava": "ate, used to eat","maccheroni": "macaroni","dita": "fingers","teatro": "theatre","davanti": "in front (davanti a = in front of)","per fortuna": "luckily","usiamo": "we use","forchetta": "fork","va": "goes (va bene = it's fine, goes well)","tutta": "all, the whole","l'": "the","nascono": "are born","forme": "shapes","diverse": "different","guarda": "look!","nello": "in the","scrigno": "treasure chest","diventa": "becomes","economica": "cheap","ci": "there (ci sono = there are)","tipi": "kinds, types","corta": "short","piccola": "small","liscia": "smooth","o": "or","rigata": "ridged, with lines","ogni": "every, each","forma": "shape","orecchiette": "orecchiette (pasta: 'little ears')","farfalle": "butterflies; farfalle (bow-tie pasta)","conchiglie": "shells; conchiglie (shell pasta)","fusilli": "fusilli (spiral pasta)","molti": "many","nomi": "names","divertenti": "funny, fun","piccole": "small, little","orecchie": "ears","mare": "sea","quale": "which","foto": "photo","belle": "beautiful, pretty","servono": "they're needed, they serve","sugo": "sauce","penne": "penne (short tube pasta)","va bene": "goes well; it's fine","denso": "thick","ragù": "ragù (meat sauce)","leggero": "light","brodo": "broth","paccheri": "paccheri (big tube pasta)","grandissimi": "huge, very big","tubi": "tubes","larghi": "wide","a volte": "sometimes","pieni": "full, filled","stelline": "little stars; stelline (tiny star pasta)","invece": "instead, on the other hand","piccolissime": "tiny, very small","stelle": "stars","chili": "kilos","mangia": "eats","italiano": "Italian","anno": "year","alcune": "some","ancora": "still; again","mano": "hand","basta": "is enough (basta… = all you need is…)","un po'": "a little, some","farina": "flour","d'": "of (before a vowel)","acqua": "water","pollice": "thumb","tu": "you","preferisci": "you prefer","io": "I","preferisco": "I prefer","prossima": "next","lezione": "lesson","cuciniamo": "we cook, let's cook","speciale": "special","roma": "Rome","piatto": "dish; plate","famoso": "famous","carbonara": "carbonara","ricetta": "recipe","antica": "old, ancient","negli": "in the","cinquanta": "fifty (gli anni Cinquanta = the 1950s)","guanciale": "guanciale (cured pork cheek)","uova": "eggs","pecorino": "pecorino (sheep's cheese)","pepe": "pepper","nero": "black","cinque": "five","cose": "things","guancia": "cheek","maiale": "pig, pork","formaggio": "cheese","pecora": "sheep","panna": "cream","metti": "put! (mettere = to put)","sul": "on the","fuoco": "heat, fire, flame","pentola": "pot","quando": "when","bolle": "boils","aggiungi": "add! (aggiungere = to add)","sale": "salt","poi": "then","taglia": "cut! (tagliare = to cut)","pezzetti": "small pieces","cuocilo": "cook it! (cuocere = to cook)","padella": "frying pan","senza": "without","olio": "oil","finché": "until","croccante": "crisp, crunchy","ciotola": "bowl","sbatti": "beat! (sbattere = to beat)","intanto": "meanwhile","cuoci": "cook! (cuocere = to cook)","al dente": "al dente (firm to the bite)","morbidi": "soft","troppo": "too, too much","spento": "off, turned off (a fuoco spento = with the heat off)","mescola": "stir! mix!","ecco": "here is, there it is","crema": "cream, creamy sauce","servi": "serve! (servire = to serve)","subito": "straight away, at once","buon appetito": "enjoy your meal!","minuti": "minutes","pronta": "ready","lo": "it, him","sa": "knows","con certezza": "for sure","forse": "maybe, perhaps","viene": "comes","dai": "from the","carbonari": "charcoal makers","uomini": "men","facevano": "made, used to make","carbone": "charcoal, coal","nei": "in the","boschi": "woods, forests","sulla": "on the","sembra": "looks like, seems","profumo": "smell, scent","ingredienti": "ingredients","niente": "nothing, no","adesso": "now","aggiungiamo": "we add, let's add","all'": "to the, at the","allora": "so, then","altrimenti": "otherwise","archeologi": "archaeologists","bene": "well, good","bravo": "well done!","buco": "hole","caffè": "coffee","calda": "hot, warm","caldo": "hot; heat (fa caldo = it's hot)","centro": "centre, middle","coppie": "pairs","cucinano": "they cook","cuocere": "to cook","devono": "must, have to (they)","dice": "says","dire": "to say (vuol dire = means)","esatto": "exactly!","fa": "makes, does (fa caldo = it's hot)","facciamo": "we do, let's do","falso": "false","fresca": "fresh","frigo": "fridge","frittata": "omelette","giusto": "right, correct","grandi": "big","hai": "you have (hai sentito = you heard)","ingrediente": "ingredient","inventata": "invented","inventore": "inventor","italiani": "Italians","lavoro": "work, job","metri": "metres","mettiamo": "we put, let's put","nessun": "no (nessun problema = no problem)","no": "no","nonni": "grandparents","nuova": "new","orecchio": "ear","pane": "bread","parola": "word","parole": "words","perché": "why; because","perfetto": "perfect","piccoli": "small, little","piedi": "feet","pizza": "pizza","prendevamo": "we picked up, we used to take","problema": "problem","pronti": "ready","puglia": "Puglia (a region in the south)","quasi": "almost","quattro": "four","ristorante": "restaurant","rotonde": "round","sei": "six; you are","sentito": "heard (sentire = to hear)","sera": "evening","sotto": "under","spegniamo": "we turn off, let's turn off","su": "on, out of","sulle": "on the","tardi": "late","tavola": "table (in tavola! = dinner's ready!)","terra": "earth, ground","thick": "(English: denso)","tocca": "tap! touch!","tre": "three","tutti i giorni": "every day","vuol": "wants (vuol dire = means)","aveva": "had","bianco": "white","branco": "pack","carne": "meat","centimetri": "centimetres","coda": "tail","delle": "some, of the","denti": "teeth","dorme": "sleeps","dove": "where","due": "two","elefante": "elephant","erano": "were","erba": "grass","forte": "strong","forti": "strong","gatti": "cats","gatto": "cat","giorno": "day","inverno": "winter","lago": "lake","leone": "lion","lunghe": "long","lunghi": "long","lupo": "wolf","lyuba": "Lyuba (Russian for “love”)","mammut": "mammoth","mese": "month","milione": "million","milioni": "millions","museo": "museum","neve": "snow","notte": "night","otto": "eight","parenti": "relatives","persona": "person","piatti": "plates, dishes","pinguino": "penguin","sette": "seven","smilodonte": "Smilodon, the sabre-toothed cat","spesso": "often","tigre": "tiger","tigri": "tigers","ultimi": "last","ultimo": "last","un'": "a","vive": "lives","viveva": "lived","vivevano": "lived","zampe": "paws, legs","zanna": "tusk","zanne": "tusks","abitanti": "inhabitants","agosto": "August","alle": "at (the)","antartide": "Antarctica","aprile": "April","are": "(-are verbs)","arrivati": "arrived","baffi": "whiskers","bambini": "children","bambino": "child","bosco": "wood, forest","caccia": "hunts","cacciano": "they hunt","calcio": "football","cammina": "walks","camminano": "they walk","campo": "field","capodanno": "New Year's Day","cento": "a hundred","chiuso": "closed","classe": "class","com'": "how (com'è = how is)","criniera": "mane","curiosi": "curious","data": "date","denta": "(wrong form: denti)","dente": "tooth","dicembre": "December","diciannove": "nineteen","diciassette": "seventeen","diciotto": "eighteen","dodici": "twelve","domani": "tomorrow","domenica": "Sunday","dormire": "to sleep","dormono": "they sleep","duemila": "two thousand","elefanti": "elephants","euro": "euros","faccia": "face","febbraio": "February","femminile": "feminine","foglia": "leaf","formi": "(wrong form: forme)","gennaio": "January","giocatori": "players","giorni": "days","giovedì": "Thursday","giugno": "June","grotte": "caves","has": "(English: ha)","have": "(English: hanno)","ieri": "yesterday","intelligenti": "clever","is": "(English: è)","letto": "bed","luglio": "July","luna": "moon","lunedì": "Monday","lupi": "wolves","maggio": "May","mangi": "you eat","mangiare": "to eat","mangiavano": "they ate, used to eat","mangio": "I eat","martedì": "Tuesday","marzo": "March","maschile": "masculine","mattina": "morning","meno": "less; minus","mercoledì": "Wednesday","mesi": "months","metro": "metre","mezza": "half (e mezza = half past)","mezzogiorno": "midday","mia": "my","mille": "a thousand","millennio": "millennium","mucca": "cow","muso": "muzzle, snout","natale": "Christmas","nelle": "in the","nevica": "it snows","nonna": "grandmother","novanta": "ninety","nove": "nine","novembre": "November","numero": "number","ore": "hours (che ore sono? = what time is it?)","orsi": "bears","orso": "bear","ottanta": "eighty","ottobre": "October","parte": "part; leaves","pecore": "sheep (many)","pesce": "fish","piatte": "(wrong form: piatti)","piccolo": "small","pipistrelli": "bats","plurale": "plural","pranziamo": "we have lunch","primo": "first","proboscide": "trunk","quand'": "when (quand'è = when is)","quante": "how many","quaranta": "forty","quattordici": "fourteen","quattromila": "four thousand","quattromille": "(wrong form: quattromila)","quindici": "fifteen","ragazze": "girls","ragazzi": "boys","ragno": "spider","rotta": "broken","sabato": "Saturday","scusa": "sorry, excuse me","sedici": "sixteen","sessanta": "sixty","settanta": "seventy","settembre": "September","settimana": "week","sopra": "on top, above","squadra": "team","stata": "been (è stata trovata = was found)","studenti": "students","tomba": "tomb","tornato": "come back (è tornato = came back)","trecento": "three hundred","tredici": "thirteen","tremila": "three thousand","treno": "train","trenta": "thirty","trentotto": "thirty-eight","trovata": "found","uccello": "bird","undici": "eleven","vacanza": "holiday","vado": "I go","vanno": "they go","vedi": "you see","venerdì": "Friday","venti": "twenty","venticinque": "twenty-five","ventuno": "twenty-one","vivo": "I live","vivono": "they live","zanni": "(wrong form: zanne)"};
+const GLOSS = {"siamo": "we are","a": "to, at, in","venezia": "Venice","nel": "in the","un": "a","mercante": "merchant","torna": "comes back","casa": "home, house","dopo": "after","viaggio": "journey, trip","lunghissimo": "very long","è": "is","partito": "left (partire = to leave)","ed": "and (before a vowel)","stato": "been (è stato = he was, he went)","in": "in, to","cina": "China","ventiquattro": "twenty-four","anni": "years","di": "of","si": "himself, herself, itself (si chiama = is called)","chiama": "calls (si chiama = is called)","marco": "Marco (a name)","polo": "Polo (a name)","questo": "this","mosaico": "mosaic","ha": "has","cappello": "hat, cap","rosso": "red","la": "the","barba": "beard","lunga": "long","e": "and","libro": "book","molte": "many","persone": "people","raccontano": "tell","una": "a, one","storia": "story; history","portato": "brought (portare = to bring)","pasta": "pasta","dalla": "from the","italia": "Italy","secondo": "according to","che": "that, which, what","cosa": "thing (che cosa = what)","questa": "this","leggenda": "legend","non": "not","vera": "true","nata": "born (nascere = to be born)","america": "America","rivista": "magazine","dei": "of the","produttori": "producers, makers","nella": "in the","c'è": "there is","marinaio": "sailor","il": "the","suo": "his, her, its","nome": "name","spaghetti": "spaghetti","lo sai": "do you know? (lo sai? = did you know?)","era": "was","per": "for, to, in order to","vendere": "to sell","più": "more","della": "of the","realtà": "reality (in realtà = in fact)","c'era": "there was","già": "already","prima": "before; first","del": "of the","geografo": "geographer","arabo": "Arab","al": "to the, at the, in the (al-Idrisi: a name)","idrisi": "Idrisi (al-Idrisi, a name)","scrive": "writes","paese": "town, village; country","sicilia": "Sicily","trabia": "Trabia (a town in Sicily)","fanno": "they make, they do","tanta": "a lot of, much","secca": "dry, dried","mandano": "they send","con": "with","le": "the","navi": "ships","altri": "other","paesi": "countries","anche": "also, too, even","lì": "there","mangiano": "they eat","i": "the","noodles": "noodles","da": "from; for (da tanto tempo = for a long time)","tanto": "so much, a lot (da tanto tempo = for a long time)","tempo": "time","quanti": "how many","hanno": "they have (quanti anni hanno? = how old are they?)","antichi": "old, ancient","mondo": "world","nasce": "is born","nessuno": "nobody, no one","solo": "only; alone (da solo = on his own)","tante": "many, lots of","tanti": "many, lots of","posti": "places","fatto": "made, done (fare = to make)","oggi": "today","simbolo": "symbol","dell'": "of the","ma": "but","come": "how; like, as","diventata": "become (diventare = to become)","così": "so, like this","famosa": "famous","tutto": "everything, all","comincia": "begins, starts","città": "city, town","sud": "south","napoli": "Naples","ho": "I have","trovato": "found (trovare = to find)","qualcosa": "something","molto": "very; a lot","antico": "old, ancient","che cos'è": "what is it?","circa": "about, around","cinquecento": "five hundred (il Cinquecento = the 1500s)","grande": "big, large","gente": "people","napoletani": "people of Naples, Neapolitans","verdura": "vegetables","soprattutto": "above all, mostly","broccoli": "broccoli","foglie": "leaves","verdi": "green","soprannome": "nickname","mangiafoglia": "leaf-eaters (a nickname)","seicento": "six hundred (il Seicento = the 1600s)","arriva": "arrives","macchina": "machine; car","torchio": "press (a machine that pushes out pasta)","esce": "comes out","sottile": "thin","fili": "threads, strings","fare": "to make, to do","facile": "easy","veloce": "fast, quick","costa": "costs","poco": "little, not much","strade": "streets","appesa": "hung, hanging","ad": "to (before a vowel)","asciugare": "to dry","sole": "sun","vento": "wind","dura": "lasts","perfetta": "perfect","povera": "poor","ora": "now; hour","tutti": "everyone, all","nuovo": "new","mangiamaccheroni": "macaroni-eaters (a nickname)","strada": "street, road","mani": "hands","alzano": "they lift, they raise","gli": "the","li": "them","scendere": "to go down, to drop","bocca": "mouth","turisti": "tourists","uno": "a, one","spettacolo": "show, spectacle","chi": "who","sono": "I am; they are","dieci": "ten","re": "king","mangiava": "ate, used to eat","maccheroni": "macaroni","dita": "fingers","teatro": "theatre","davanti": "in front (davanti a = in front of)","per fortuna": "luckily","usiamo": "we use","forchetta": "fork","va": "goes (va bene = it's fine, goes well)","tutta": "all, the whole","l'": "the","nascono": "are born","forme": "shapes","diverse": "different","guarda": "look!","nello": "in the","scrigno": "treasure chest","diventa": "becomes","economica": "cheap","ci": "there (ci sono = there are)","tipi": "kinds, types","corta": "short","piccola": "small","liscia": "smooth","o": "or","rigata": "ridged, with lines","ogni": "every, each","forma": "shape","orecchiette": "orecchiette (pasta: 'little ears')","farfalle": "butterflies; farfalle (bow-tie pasta)","conchiglie": "shells; conchiglie (shell pasta)","fusilli": "fusilli (spiral pasta)","molti": "many","nomi": "names","divertenti": "funny, fun","piccole": "small, little","orecchie": "ears","mare": "sea","quale": "which","foto": "photo","belle": "beautiful, pretty","servono": "they're needed, they serve","sugo": "sauce","penne": "penne (short tube pasta)","va bene": "goes well; it's fine","denso": "thick","ragù": "ragù (meat sauce)","leggero": "light","brodo": "broth","paccheri": "paccheri (big tube pasta)","grandissimi": "huge, very big","tubi": "tubes","larghi": "wide","a volte": "sometimes","pieni": "full, filled","stelline": "little stars; stelline (tiny star pasta)","invece": "instead, on the other hand","piccolissime": "tiny, very small","stelle": "stars","chili": "kilos","mangia": "eats","italiano": "Italian","anno": "year","alcune": "some","ancora": "still; again","mano": "hand","basta": "is enough (basta… = all you need is…)","un po'": "a little, some","farina": "flour","d'": "of (before a vowel)","acqua": "water","pollice": "thumb","tu": "you","preferisci": "you prefer","io": "I","preferisco": "I prefer","prossima": "next","lezione": "lesson","cuciniamo": "we cook, let's cook","speciale": "special","roma": "Rome","piatto": "dish; plate","famoso": "famous","carbonara": "carbonara","ricetta": "recipe","antica": "old, ancient","negli": "in the","cinquanta": "fifty (gli anni Cinquanta = the 1950s)","guanciale": "guanciale (cured pork cheek)","uova": "eggs","pecorino": "pecorino (sheep's cheese)","pepe": "pepper","nero": "black","cinque": "five","cose": "things","guancia": "cheek","maiale": "pig, pork","formaggio": "cheese","pecora": "sheep","panna": "cream","metti": "put! (mettere = to put)","sul": "on the","fuoco": "heat, fire, flame","pentola": "pot","quando": "when","bolle": "boils","aggiungi": "add! (aggiungere = to add)","sale": "salt","poi": "then","taglia": "cut! (tagliare = to cut)","pezzetti": "small pieces","cuocilo": "cook it! (cuocere = to cook)","padella": "frying pan","senza": "without","olio": "oil","finché": "until","croccante": "crisp, crunchy","ciotola": "bowl","sbatti": "beat! (sbattere = to beat)","intanto": "meanwhile","cuoci": "cook! (cuocere = to cook)","al dente": "al dente (firm to the bite)","morbidi": "soft","troppo": "too, too much","spento": "off, turned off (a fuoco spento = with the heat off)","mescola": "stir! mix!","ecco": "here is, there it is","crema": "cream, creamy sauce","servi": "serve! (servire = to serve)","subito": "straight away, at once","buon appetito": "enjoy your meal!","minuti": "minutes","pronta": "ready","lo": "it, him","sa": "knows","con certezza": "for sure","forse": "maybe, perhaps","viene": "comes","dai": "from the","carbonari": "charcoal makers","uomini": "men","facevano": "made, used to make","carbone": "charcoal, coal","nei": "in the","boschi": "woods, forests","sulla": "on the","sembra": "looks like, seems","profumo": "smell, scent","ingredienti": "ingredients","niente": "nothing, no","adesso": "now","aggiungiamo": "we add, let's add","all'": "to the, at the","allora": "so, then","altrimenti": "otherwise","archeologi": "archaeologists","bene": "well, good","bravo": "well done!","buco": "hole","caffè": "coffee","calda": "hot, warm","caldo": "hot; heat (fa caldo = it's hot)","centro": "centre, middle","coppie": "pairs","cucinano": "they cook","cuocere": "to cook","devono": "must, have to (they)","dice": "says","dire": "to say (vuol dire = means)","esatto": "exactly!","fa": "makes, does (fa caldo = it's hot)","facciamo": "we do, let's do","falso": "false","fresca": "fresh","frigo": "fridge","frittata": "omelette","giusto": "right, correct","grandi": "big","hai": "you have (hai sentito = you heard)","ingrediente": "ingredient","inventata": "invented","inventore": "inventor","italiani": "Italians","lavoro": "work, job","metri": "metres","mettiamo": "we put, let's put","nessun": "no (nessun problema = no problem)","no": "no","nonni": "grandparents","nuova": "new","orecchio": "ear","pane": "bread","parola": "word","parole": "words","perché": "why; because","perfetto": "perfect","piccoli": "small, little","piedi": "feet","pizza": "pizza","prendevamo": "we picked up, we used to take","problema": "problem","pronti": "ready","puglia": "Puglia (a region in the south)","quasi": "almost","quattro": "four","ristorante": "restaurant","rotonde": "round","sei": "six; you are","sentito": "heard (sentire = to hear)","sera": "evening","sotto": "under","spegniamo": "we turn off, let's turn off","su": "on, out of","sulle": "on the","tardi": "late","tavola": "table (in tavola! = dinner's ready!)","terra": "earth, ground","thick": "(English: denso)","tocca": "tap! touch!","tre": "three","tutti i giorni": "every day","vuol": "wants (vuol dire = means)","aveva": "had","bianco": "white","branco": "pack","carne": "meat","centimetri": "centimetres","coda": "tail","delle": "some, of the","denti": "teeth","dorme": "sleeps","dove": "where","due": "two","elefante": "elephant","erano": "were","erba": "grass","forte": "strong","forti": "strong","gatti": "cats","gatto": "cat","giorno": "day","inverno": "winter","lago": "lake","leone": "lion","lunghe": "long","lunghi": "long","lupo": "wolf","lyuba": "Lyuba (Russian for “love”)","mammut": "mammoth","mese": "month","milione": "million","milioni": "millions","museo": "museum","neve": "snow","notte": "night","otto": "eight","parenti": "relatives","persona": "person","piatti": "plates, dishes","pinguino": "penguin","sette": "seven","smilodonte": "Smilodon, the sabre-toothed cat","spesso": "often","tigre": "tiger","tigri": "tigers","ultimi": "last","ultimo": "last","un'": "a","vive": "lives","viveva": "lived","vivevano": "lived","zampe": "paws, legs","zanna": "tusk","zanne": "tusks","abitanti": "inhabitants","agosto": "August","alle": "at (the)","antartide": "Antarctica","aprile": "April","are": "(-are verbs)","arrivati": "arrived","baffi": "whiskers","bambini": "children","bambino": "child","bosco": "wood, forest","caccia": "hunts","cacciano": "they hunt","calcio": "football","cammina": "walks","camminano": "they walk","campo": "field","capodanno": "New Year's Day","cento": "a hundred","chiuso": "closed","classe": "class","com'": "how (com'è = how is)","criniera": "mane","curiosi": "curious","data": "date","denta": "(wrong form: denti)","dente": "tooth","dicembre": "December","diciannove": "nineteen","diciassette": "seventeen","diciotto": "eighteen","dodici": "twelve","domani": "tomorrow","domenica": "Sunday","dormire": "to sleep","dormono": "they sleep","duemila": "two thousand","elefanti": "elephants","euro": "euros","faccia": "face","febbraio": "February","femminile": "feminine","foglia": "leaf","formi": "(wrong form: forme)","gennaio": "January","giocatori": "players","giorni": "days","giovedì": "Thursday","giugno": "June","grotte": "caves","has": "(English: ha)","have": "(English: hanno)","ieri": "yesterday","intelligenti": "clever","is": "(English: è)","letto": "bed","luglio": "July","luna": "moon","lunedì": "Monday","lupi": "wolves","maggio": "May","mangi": "you eat","mangiare": "to eat","mangiavano": "they ate, used to eat","mangio": "I eat","martedì": "Tuesday","marzo": "March","maschile": "masculine","mattina": "morning","meno": "less; minus","mercoledì": "Wednesday","mesi": "months","metro": "metre","mezza": "half (e mezza = half past)","mezzogiorno": "midday","mia": "my","mille": "a thousand","millennio": "millennium","mucca": "cow","muso": "muzzle, snout","natale": "Christmas","nelle": "in the","nevica": "it snows","nonna": "grandmother","novanta": "ninety","nove": "nine","novembre": "November","numero": "number","ore": "hours (che ore sono? = what time is it?)","orsi": "bears","orso": "bear","ottanta": "eighty","ottobre": "October","parte": "part; leaves","pecore": "sheep (many)","pesce": "fish","piatte": "(wrong form: piatti)","piccolo": "small","pipistrelli": "bats","plurale": "plural","pranziamo": "we have lunch","primo": "first","proboscide": "trunk","quand'": "when (quand'è = when is)","quante": "how many","quaranta": "forty","quattordici": "fourteen","quattromila": "four thousand","quattromille": "(wrong form: quattromila)","quindici": "fifteen","ragazze": "girls","ragazzi": "boys","ragno": "spider","rotta": "broken","sabato": "Saturday","scusa": "sorry, excuse me","sedici": "sixteen","sessanta": "sixty","settanta": "seventy","settembre": "September","settimana": "week","sopra": "on top, above","squadra": "team","stata": "been (è stata trovata = was found)","studenti": "students","tomba": "tomb","tornato": "come back (è tornato = came back)","trecento": "three hundred","tredici": "thirteen","tremila": "three thousand","treno": "train","trenta": "thirty","trentotto": "thirty-eight","trovata": "found","uccello": "bird","undici": "eleven","vacanza": "holiday","vado": "I go","vanno": "they go","vedi": "you see","venerdì": "Friday","venti": "twenty","venticinque": "twenty-five","ventuno": "twenty-one","vivo": "I live","vivono": "they live","zanni": "(wrong form: zanne)","aglio": "garlic","arrabbia": "gets angry (si arrabbia)","attenzione": "careful!, attention","cipolla": "onion","dal": "from the","qualcuno": "someone","quali": "which (ones)","sapore": "flavour, taste","sbagli": "you get it wrong","se": "if"};
 const PHRASES = ["lo sai","che cos'è","c'è","c'era","al dente","per fortuna","mangiamaccheroni","mangiafoglia","va bene","con certezza","buon appetito","un po'","a volte","tutti i giorni","finché"];
 /* Words that can't be added to My Words: articles (un, il, la…) and names. Everything else can be added. */
 const FUNC = new Set(["il", "lo", "la", "i", "gli", "le", "l'", "un", "uno", "una", "un'", "venezia", "marco", "polo", "cina", "italia", "america", "sicilia", "trabia", "al-idrisi", "idrisi", "napoli", "roma", "spaghetti", "puglia"]);
@@ -1214,7 +1275,7 @@ const FUNC = new Set(["il", "lo", "la", "i", "gli", "le", "l'", "un", "uno", "un
 const CTX = new Set(["cos'", "che cos'è", "in", "e", "ed", "ma", "nella", "nel", "nei", "a", "al", "di", "con", "del", "della", "dell'", "dai", "dalla", "dall'", "da", "su", "sul", "sulle", "per", "che", "non", "così", "si", "c'", "all'", "tra", "come", "più", "sua", "suo", "o", "ogni", "solo", "già", "ancora", "molto", "poi", "quando", "dove", "anche", "lì", "li", "lo", "ne", "invece", "prima", "intanto", "finché", "ecco", "allora", "forse", "tanto", "tanta", "tante", "tanti"]);
 
 /* verbs: which verb each word form belongs to */
-const LEMMA = {"è": "essere", "era": "essere", "sono": "essere", "siamo": "essere", "stato": "essere", "c'è": "essere", "c'era": "essere", "nata": "nascere", "nasce": "nascere", "nascono": "nascere", "ha": "avere", "ho": "avere", "hanno": "avere", "fanno": "fare", "fatto": "fare", "fare": "fare", "facevano": "fare", "va": "andare", "va bene": "andare", "torna": "tornare", "partito": "partire", "chiama": "chiamarsi", "raccontano": "raccontare", "portato": "portare", "vendere": "vendere", "scrive": "scrivere", "mandano": "mandare", "mangiano": "mangiare", "mangia": "mangiare", "mangiava": "mangiare", "trovato": "trovare", "diventata": "diventare", "diventa": "diventare", "comincia": "cominciare", "arriva": "arrivare", "esce": "uscire", "costa": "costare", "asciugare": "asciugare", "dura": "durare", "alzano": "alzare", "scendere": "scendere", "usiamo": "usare", "servono": "servire", "servi": "servire", "basta": "bastare", "preferisci": "preferire", "preferisco": "preferire", "cuciniamo": "cucinare", "metti": "mettere", "bolle": "bollire", "aggiungi": "aggiungere", "taglia": "tagliare", "cuocilo": "cuocere", "cuoci": "cuocere", "sbatti": "sbattere", "mescola": "mescolare", "sa": "sapere", "lo sai": "sapere", "viene": "venire", "sembra": "sembrare", "guarda": "guardare", "spento": "spegnere", "aggiungiamo": "aggiungere", "cucinano": "cucinare", "cuocere": "cuocere", "devono": "dovere", "dice": "dire", "dire": "dire", "fa": "fare", "facciamo": "fare", "hai": "avere", "inventata": "inventare", "mettiamo": "mettere", "prendevamo": "prendere", "sentito": "sentire", "spegniamo": "spegnere", "vuol": "volere", "sei": "essere", "tocca": "toccare", "mangiavano": "mangiare", "mangi": "mangiare", "mangio": "mangiare", "mangiare": "mangiare", "vado": "andare", "vanno": "andare", "vedi": "vedere", "vivo": "vivere", "vivono": "vivere", "tornato": "tornare", "dormono": "dormire", "cammina": "camminare", "camminano": "camminare", "caccia": "cacciare", "cacciano": "cacciare", "nevica": "nevicare"};
+const LEMMA = {"è": "essere", "era": "essere", "sono": "essere", "siamo": "essere", "stato": "essere", "c'è": "essere", "c'era": "essere", "nata": "nascere", "nasce": "nascere", "nascono": "nascere", "ha": "avere", "ho": "avere", "hanno": "avere", "fanno": "fare", "fatto": "fare", "fare": "fare", "facevano": "fare", "va": "andare", "va bene": "andare", "torna": "tornare", "partito": "partire", "chiama": "chiamarsi", "raccontano": "raccontare", "portato": "portare", "vendere": "vendere", "scrive": "scrivere", "mandano": "mandare", "mangiano": "mangiare", "mangia": "mangiare", "mangiava": "mangiare", "trovato": "trovare", "diventata": "diventare", "diventa": "diventare", "comincia": "cominciare", "arriva": "arrivare", "esce": "uscire", "costa": "costare", "asciugare": "asciugare", "dura": "durare", "alzano": "alzare", "scendere": "scendere", "usiamo": "usare", "servono": "servire", "servi": "servire", "basta": "bastare", "preferisci": "preferire", "preferisco": "preferire", "cuciniamo": "cucinare", "metti": "mettere", "bolle": "bollire", "aggiungi": "aggiungere", "taglia": "tagliare", "cuocilo": "cuocere", "cuoci": "cuocere", "sbatti": "sbattere", "mescola": "mescolare", "sa": "sapere", "lo sai": "sapere", "viene": "venire", "sembra": "sembrare", "guarda": "guardare", "spento": "spegnere", "aggiungiamo": "aggiungere", "cucinano": "cucinare", "cuocere": "cuocere", "devono": "dovere", "dice": "dire", "dire": "dire", "fa": "fare", "facciamo": "fare", "hai": "avere", "inventata": "inventare", "mettiamo": "mettere", "prendevamo": "prendere", "sentito": "sentire", "spegniamo": "spegnere", "vuol": "volere", "sei": "essere", "tocca": "toccare", "mangiavano": "mangiare", "mangi": "mangiare", "mangio": "mangiare", "mangiare": "mangiare", "vado": "andare", "vanno": "andare", "vedi": "vedere", "vivo": "vivere", "vivono": "vivere", "tornato": "tornare", "dormono": "dormire", "cammina": "camminare", "camminano": "camminare", "caccia": "cacciare", "cacciano": "cacciare", "nevica": "nevicare", "arrabbia": "arrabbiarsi", "sbagli": "sbagliare"};
 const PERS = ["io","tu","lui, lei","noi","voi","loro"];
 const L = s => s.split(",").map(x=>x.trim());
 function are(st){ return [L(`${st}o,${st}i,${st}a,${st}iamo,${st}ate,${st}ano`), L(`ho ${st}ato,hai ${st}ato,ha ${st}ato,abbiamo ${st}ato,avete ${st}ato,hanno ${st}ato`),
@@ -1240,6 +1301,8 @@ const VERBS = (()=>{
   vivere:{ en:"to live", t:[L("vivo,vivi,vive,viviamo,vivete,vivono"),L("ho vissuto,hai vissuto,ha vissuto,abbiamo vissuto,avete vissuto,hanno vissuto"),L("vivevo,vivevi,viveva,vivevamo,vivevate,vivevano")] },
   dormire:{ en:"to sleep", t:ire("dorm") }, camminare:{ en:"to walk", t:are("cammin") }, cacciare:{ en:"to hunt", t:[L("caccio,cacci,caccia,cacciamo,cacciate,cacciano"),L("ho cacciato,hai cacciato,ha cacciato,abbiamo cacciato,avete cacciato,hanno cacciato"),L("cacciavo,cacciavi,cacciava,cacciavamo,cacciavate,cacciavano")] },
   nevicare:{ en:"to snow", t:[L("—,—,nevica,—,—,—"),L("—,—,è nevicato,—,—,—"),L("—,—,nevicava,—,—,—")] },
+  arrabbiarsi:{ en:"to get angry", t:[L("mi arrabbio,ti arrabbi,si arrabbia,ci arrabbiamo,vi arrabbiate,si arrabbiano"),L("mi sono arrabbiato/a,ti sei arrabbiato/a,si è arrabbiato/a,ci siamo arrabbiati/e,vi siete arrabbiati/e,si sono arrabbiati/e"),L("mi arrabbiavo,ti arrabbiavi,si arrabbiava,ci arrabbiavamo,vi arrabbiavate,si arrabbiavano")] },
+  sbagliare:{ en:"to make a mistake, to get wrong", t:[L("sbaglio,sbagli,sbaglia,sbagliamo,sbagliate,sbagliano"),L("ho sbagliato,hai sbagliato,ha sbagliato,abbiamo sbagliato,avete sbagliato,hanno sbagliato"),L("sbagliavo,sbagliavi,sbagliava,sbagliavamo,sbagliavate,sbagliavano")] },
   dovere:{ en:"must, to have to", t:[L("devo,devi,deve,dobbiamo,dovete,devono"),L("ho dovuto,hai dovuto,ha dovuto,abbiamo dovuto,avete dovuto,hanno dovuto"),L("dovevo,dovevi,doveva,dovevamo,dovevate,dovevano")] },
   venire:{ en:"to come", t:[L("vengo,vieni,viene,veniamo,venite,vengono"),L("sono venuto/a,sei venuto/a,è venuto/a,siamo venuti/e,siete venuti/e,sono venuti/e"),L("venivo,venivi,veniva,venivamo,venivate,venivano")] },
   uscire:{ en:"to come out, to go out", t:[L("esco,esci,esce,usciamo,uscite,escono"),L("sono uscito/a,sei uscito/a,è uscito/a,siamo usciti/e,siete usciti/e,sono usciti/e"),L("uscivo,uscivi,usciva,uscivamo,uscivate,uscivano")] },
@@ -1451,6 +1514,7 @@ const PHOTOS = {
   orecchiette:{ src:"../../images/25ef5818d158.jpg", alt:"Mani che tagliano piccoli pezzi di pasta su un tavolo di legno, accanto a un vassoio pieno di orecchiette fresche", pos:"60% 55%", cap:"Orecchiette fatte a mano, in Puglia.", credit:"Signorealex · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Orecchiette_pugliesi.JPG" },
   paccheri:{ src:"../../images/283e55e5dfe4.jpg", alt:"Tre grandi paccheri ripieni su un piatto bianco, con una salsa arancione", credit:"Franz Conde", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Paccheri_di_Gragnano.jpg" },
   carbonara:{ src:"../../images/4783cecb1a94.jpg", alt:"Un nido di spaghetti alla carbonara con guanciale e pepe nero in un piatto bianco", pos:"50% 55%", credit:"Luca Nebuloni", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Spaghetti_alla_carbonara_(32998643591).jpg" },
+  vongole:{ src:"../../images/9690873a7fc9.jpg", alt:"Un piatto di spaghetti alle vongole", credit:"Flickr user, retouched by AM", license:"CC BY 2.0", url:"https://commons.wikimedia.org/wiki/File:Spaghetti_alle_vongole.jpg" },
   colosseo:{ src:"../../images/b8bd7f6a3b99.jpg", alt:"Il Colosseo a Roma, nella luce del mattino", pos:"50% 40%", credit:"Paris Orlando", license:"CC BY-SA 4.0", url:"https://commons.wikimedia.org/wiki/File:Colosseo_2020.jpg" }
 };
 /* a photo without a caption: the credit stays in PHOTOS and on the image */
@@ -1465,6 +1529,11 @@ const ING = {
   pecorino:`<svg viewBox="0 0 80 60"><path d="M10 42 L64 20 L70 42Z" fill="#f2e4b8"/><path d="M10 42 L70 42 L70 50 L10 50Z" fill="#e3cf94"/><path d="M64 20 L70 42 L70 50" fill="none" stroke="#3d342e" stroke-width="3"/><path d="M10 42 L64 20" stroke="#3d342e" stroke-width="3"/><g fill="#e0cc8e"><circle cx="40" cy="36" r="2"/><circle cx="52" cy="33" r="1.6"/><circle cx="30" cy="40" r="1.4"/></g></svg>`,
   pepe:`<svg viewBox="0 0 80 60"><path d="M30 8 h20 l-3 10 h-14z" fill="#5b4a3e"/><rect x="28" y="18" width="24" height="34" rx="6" fill="#8a6a50"/><rect x="28" y="18" width="24" height="34" rx="6" fill="none" stroke="#5b4a3e" stroke-width="1.4"/><circle cx="40" cy="5" r="3" fill="#5b4a3e"/><g fill="#231d19"><circle cx="16" cy="44" r="2.2"/><circle cx="62" cy="40" r="2"/><circle cx="66" cy="50" r="1.8"/><circle cx="12" cy="52" r="1.6"/></g><path d="M33 22 v26" stroke="#fff" stroke-width="2" opacity=".25" stroke-linecap="round"/></svg>`
 };
+Object.assign(ING, {
+  panna:`<svg viewBox="0 0 80 60"><path d="M28 14 L52 14 L52 54 L28 54Z" fill="#f7f9fb" stroke="#c9d3dc" stroke-width="1.4"/><path d="M28 14 L40 4 L52 14Z" fill="#e3eaf0" stroke="#c9d3dc" stroke-width="1.4"/><rect x="31" y="26" width="18" height="14" rx="2" fill="#7fb8cf"/><path d="M34 33 q6 -6 12 0" stroke="#fff" stroke-width="2" fill="none"/></svg>`,
+  aglio:`<svg viewBox="0 0 80 60"><path d="M40 8 C36 16 22 22 22 38 C22 50 32 54 40 54 C48 54 58 50 58 38 C58 22 44 16 40 8Z" fill="#f6efe2" stroke="#d6c7ad" stroke-width="1.4"/><path d="M40 12 V52 M31 22 Q28 38 34 52 M49 22 Q52 38 46 52" fill="none" stroke="#d9cbb2" stroke-width="1.3"/><path d="M38 6 q2 -4 4 0" stroke="#b9a684" stroke-width="2" fill="none"/></svg>`,
+  cipolla:`<svg viewBox="0 0 80 60"><path d="M40 10 C30 20 20 26 20 38 C20 50 30 55 40 55 C50 55 60 50 60 38 C60 26 50 20 40 10Z" fill="#c98a4b" stroke="#9c5d2a" stroke-width="1.4"/><path d="M40 12 Q30 32 34 54 M40 12 Q50 32 46 54" fill="none" stroke="#a8693a" stroke-width="1.3"/><path d="M38 10 q2 -8 4 0" stroke="#6f9a3e" stroke-width="2.4" fill="none"/><path d="M28 30 q-2 8 2 14" stroke="#fff" stroke-width="2" opacity=".35" fill="none"/></svg>`
+});
 const FIG = {
 venezia: ()=>`<div class="fig venice"><svg viewBox="0 0 400 260" role="img" aria-label="Disegno: Venezia nel Medioevo. Le cupole di San Marco, il campanile, le colonne con il leone, le case rosse e due navi nel canale.">
   <defs>
@@ -1579,6 +1648,218 @@ function ptl(items){
     </div>`).join("")}</div>`;
 }
 
+/* ============================================================
+   PRACTICE AFTER A LESSON (20 Dec 2026): words, grammar and sentences from this lesson,
+   one or two rounds of 7 mixed questions; "No, grazie" goes straight on to the next lesson.
+   ============================================================ */
+const PRACTICE = {"marcopolo": {"words": [["la pasta", "pasta"], ["il viaggio", "the journey"], ["il mercante", "the merchant"], ["la leggenda", "the legend"], ["il libro", "the book"], ["la nave", "the ship"], ["il mondo", "the world"], ["il nome", "the name"]], "sents": [{"it": "Questa storia è una leggenda.", "en": "This story is a legend.", "gap": "leggenda", "opts": ["leggenda", "ricetta", "città"]}, {"it": "Un mercante torna a casa dopo un viaggio lunghissimo.", "en": "A merchant comes home after a very long journey.", "gap": "viaggio", "opts": ["viaggio", "libro", "nome"]}, {"it": "La pasta non ha un solo inventore.", "en": "Pasta doesn't have just one inventor.", "gap": "inventore", "opts": ["inventore", "ingrediente", "piatto"]}, {"it": "In Cina le persone mangiano i noodles da tanto tempo.", "en": "In China people have been eating noodles for a long time.", "gap": "tempo", "opts": ["tempo", "mare", "sole"]}], "order": [{"it": "La storia è una leggenda.", "en": "The story is a legend."}, {"it": "Marco Polo torna a Venezia.", "en": "Marco Polo comes back to Venice.", "trap": "tornano"}], "gram": [{"a": "Marco Polo", "b": "partito nel 1271.", "ok": "è", "choices": ["è", "ha"], "en": "Marco Polo left in 1271.", "why": "Partire takes essere: è partito."}, {"a": "Marco Polo", "b": "portato la pasta? No!", "ok": "ha", "choices": ["è", "ha"], "en": "Did Marco Polo bring pasta? No!", "why": "Portare takes avere: ha portato."}, {"a": "", "b": "leggenda è nata nel 1929.", "ok": "La", "choices": ["Il", "La"], "en": "The legend was born in 1929.", "why": "Leggenda is feminine: la."}, {"a": "", "b": "viaggio è lunghissimo.", "ok": "Il", "choices": ["Il", "La"], "en": "The journey is very long.", "why": "Viaggio is masculine: il."}], "photo": {"tessere": [{"p": "polo", "opts": ["un mercante", "un re", "un marinaio"], "ok": 0, "fact": "È Marco Polo, il mercante di Venezia.", "en": "It's Marco Polo, the merchant from Venice."}, {"p": "spaghetti", "opts": ["la pasta", "il pane", "il riso"], "ok": 0, "fact": "È la pasta: tanti spaghetti lunghi e gialli.", "en": "It's pasta: lots of long, yellow spaghetti."}], "quale": [{"ask": "Marco Polo", "photos": ["factory", "polo", "paccheri"], "ok": 1}, {"ask": "gli spaghetti", "photos": ["fusilli", "orecchiette", "spaghetti"], "ok": 2}], "tocca": [{"p": "polo", "ask": "Tocca il libro!", "en": "Tap the book!", "x": [50, 78], "y": [52, 80], "at": [63, 64], "label": "il libro"}, {"p": "polo", "ask": "Tocca il cappello!", "en": "Tap the cap!", "x": [22, 52], "y": [10, 32], "at": [36, 20], "label": "il cappello"}]}}, "napoli": {"words": [["la foglia", "the leaf"], ["la macchina", "the machine"], ["la strada", "the street"], ["le mani", "the hands"], ["la verdura", "vegetables"], ["il re", "the king"], ["le dita", "the fingers"], ["il sole", "the sun"]], "sents": [{"it": "I napoletani mangiano tanta verdura.", "en": "The people of Naples eat lots of vegetables.", "gap": "verdura", "opts": ["verdura", "carne", "pasta"]}, {"it": "La pasta secca dura tanto tempo.", "en": "Dried pasta lasts a long time.", "gap": "secca", "opts": ["secca", "fresca", "calda"]}, {"it": "Mangiano la pasta per strada, con le mani.", "en": "They eat pasta in the street, with their hands.", "gap": "mani", "opts": ["mani", "piedi", "orecchie"]}, {"it": "Il re mangiava i maccheroni con le dita.", "en": "The king ate macaroni with his fingers.", "gap": "dita", "opts": ["dita", "forchette", "mani"]}], "order": [{"it": "La pasta asciuga al sole.", "en": "The pasta dries in the sun."}, {"it": "Il re mangia con le dita.", "en": "The king eats with his fingers.", "trap": "mangiano"}], "gram": [{"a": "I napoletani", "b": "la verdura.", "ok": "mangiano", "choices": ["mangia", "mangiano"], "en": "The people of Naples eat vegetables.", "why": "Many people: mangiano."}, {"a": "Il re", "b": "con le dita.", "ok": "mangia", "choices": ["mangia", "mangiano"], "en": "The king eats with his fingers.", "why": "One person: mangia."}, {"a": "", "b": "strade sono strette.", "ok": "Le", "choices": ["I", "Le"], "en": "The streets are narrow.", "why": "Strade: feminine and many: le."}, {"a": "", "b": "napoletani amano la pasta.", "ok": "I", "choices": ["I", "Le"], "en": "The people of Naples love pasta.", "why": "Napoletani: masculine and many: i."}], "photo": {"tessere": [{"p": "boys", "opts": ["i ragazzi", "i soldati", "i cuochi"], "ok": 0, "fact": "Sono tre ragazzi di Napoli: mangiano gli spaghetti con le mani!", "en": "They're three boys from Naples: they're eating spaghetti with their hands!"}, {"p": "factory", "opts": ["i panni al sole", "la pasta al sole", "le reti al sole"], "ok": 1, "fact": "È la pasta appesa ad asciugare, per le strade di Napoli.", "en": "It's pasta hanging out to dry, in the streets of Naples."}], "quale": [{"ask": "mangiare con le mani", "photos": ["carbonara", "boys", "shapes"], "ok": 1}, {"ask": "la pasta ad asciugare", "photos": ["colosseo", "fusilli", "factory"], "ok": 2}], "tocca": [{"p": "boys", "ask": "Tocca il piatto!", "en": "Tap the plate!", "x": [8, 34], "y": [50, 64], "at": [20, 57], "label": "il piatto"}, {"p": "boys", "ask": "Tocca gli spaghetti!", "en": "Tap the spaghetti!", "x": [44, 70], "y": [18, 46], "at": [56, 30], "label": "gli spaghetti"}]}}, "forme": {"words": [["la forma", "the shape"], ["il sugo", "the sauce"], ["la farfalla", "the butterfly"], ["l'orecchio", "the ear"], ["corto", "short"], ["lungo", "long"], ["piccolo", "small"], ["il brodo", "broth"]], "sents": [{"it": "Ogni forma ha il suo nome.", "en": "Every shape has its own name.", "gap": "nome", "opts": ["nome", "sugo", "mare"]}, {"it": "La pasta corta va bene con un sugo denso.", "en": "Short pasta goes well with a thick sauce.", "gap": "denso", "opts": ["denso", "leggero", "freddo"]}, {"it": "La pasta piccola è perfetta nel brodo.", "en": "Small pasta is perfect in broth.", "gap": "brodo", "opts": ["brodo", "forno", "mare"]}, {"it": "In Italia ci sono più di 300 tipi di pasta.", "en": "In Italy there are more than 300 kinds of pasta.", "gap": "tipi", "opts": ["tipi", "nomi", "piatti"]}], "order": [{"it": "Le stelline sono piccolissime.", "en": "Stelline are tiny."}, {"it": "Io preferisco gli spaghetti.", "en": "I prefer spaghetti.", "trap": "preferisci"}], "gram": [{"a": "La pasta è", "b": ".", "ok": "corta", "choices": ["corto", "corta"], "en": "The pasta is short.", "why": "Pasta is feminine: corta."}, {"a": "Il sugo è", "b": ".", "ok": "denso", "choices": ["denso", "densa"], "en": "The sauce is thick.", "why": "Sugo is masculine: denso."}, {"a": "Le orecchiette sono", "b": ".", "ok": "piccole", "choices": ["piccoli", "piccole"], "en": "Orecchiette are small.", "why": "Feminine and many: piccole."}, {"a": "Gli spaghetti sono", "b": ".", "ok": "lunghi", "choices": ["lunghi", "lunghe"], "en": "Spaghetti is long.", "why": "Masculine and many: lunghi."}], "photo": {"tessere": [{"p": "orecchiette", "opts": ["le orecchiette", "le farfalle", "i fusilli"], "ok": 0, "fact": "Sono le orecchiette, fatte a mano: piccole orecchie di pasta.", "en": "They're orecchiette, made by hand: little ears of pasta."}, {"p": "fusilli", "opts": ["le penne", "i fusilli", "gli spaghetti"], "ok": 1, "fact": "Sono i fusilli: pasta corta, a spirale.", "en": "They're fusilli: short, spiral pasta."}], "quale": [{"ask": "i paccheri", "photos": ["fusilli", "paccheri", "orecchiette"], "ok": 1}, {"ask": "le orecchiette", "photos": ["orecchiette", "spaghetti", "fusilli"], "ok": 0}], "tocca": [{"p": "shapes", "ask": "Tocca i ravioli!", "en": "Tap the ravioli!", "x": [2, 44], "y": [28, 56], "at": [22, 42], "label": "i ravioli"}, {"p": "shapes", "ask": "Tocca la pasta lunga!", "en": "Tap the long pasta!", "x": [40, 96], "y": [24, 70], "at": [54, 42], "label": "la pasta lunga"}]}}, "carbonara": {"words": [["l'uovo", "the egg"], ["il formaggio", "the cheese"], ["il pepe", "the pepper"], ["la padella", "the frying pan"], ["la pentola", "the pot"], ["il sale", "the salt"], ["la ciotola", "the bowl"], ["la panna", "cream"]], "sents": [{"it": "Quando l'acqua bolle, aggiungi il sale.", "en": "When the water boils, add the salt.", "gap": "sale", "opts": ["sale", "sole", "pane"]}, {"it": "In una ciotola sbatti le uova con il pecorino.", "en": "In a bowl, beat the eggs with the pecorino.", "gap": "uova", "opts": ["uova", "mani", "foglie"]}, {"it": "Taglia il guanciale a pezzetti.", "en": "Cut the guanciale into small pieces.", "gap": "guanciale", "opts": ["guanciale", "formaggio", "pane"]}, {"it": "Servi subito: buon appetito!", "en": "Serve straight away: enjoy your meal!", "gap": "subito", "opts": ["subito", "domani", "tardi"]}], "order": [{"it": "Metti la pasta nella padella.", "en": "Put the pasta in the pan.", "trap": "mette"}, {"it": "Niente panna nella carbonara!", "en": "No cream in carbonara!"}], "gram": [{"a": "", "b": "il sale nell'acqua.", "ok": "Metti", "choices": ["Metti", "Mette"], "en": "Put the salt in the water.", "why": "Telling someone (tu) what to do: metti."}, {"a": "", "b": "il fuoco!", "ok": "Spegni", "choices": ["Spegni", "Spegne"], "en": "Turn off the heat!", "why": "Tu: spegni."}, {"a": "", "b": "uova sono nella ciotola.", "ok": "Le", "choices": ["Gli", "Le"], "en": "The eggs are in the bowl.", "why": "Un uovo, ma due uova: le uova."}, {"a": "", "b": "pepe è nero.", "ok": "Il", "choices": ["Il", "La"], "en": "The pepper is black.", "why": "Pepe is masculine: il."}], "photo": {"tessere": [{"p": "carbonara", "opts": ["la carbonara", "la pizza", "il risotto"], "ok": 0, "fact": "È la carbonara: spaghetti, guanciale, uova, pecorino e pepe.", "en": "It's carbonara: spaghetti, guanciale, eggs, pecorino and pepper."}, {"p": "colosseo", "opts": ["la Torre di Pisa", "il Colosseo", "San Marco"], "ok": 1, "fact": "È il Colosseo, a Roma: la città della carbonara.", "en": "It's the Colosseum, in Rome: the city of carbonara."}], "quale": [{"ask": "la carbonara", "photos": ["vongole", "carbonara", "paccheri"], "ok": 1}, {"ask": "Roma", "photos": ["colosseo", "polo", "factory"], "ok": 0}], "tocca": [{"p": "carbonara", "ask": "Tocca il guanciale!", "en": "Tap the guanciale!", "x": [46, 82], "y": [14, 48], "at": [66, 32], "label": "il guanciale"}, {"p": "carbonara", "ask": "Tocca il piatto!", "en": "Tap the plate!", "x": [0, 100], "y": [0, 100], "not": [[38, 92], [6, 96]], "at": [14, 60], "label": "il piatto"}]}}};
+const PR = { round:0, q:[], i:0, ok:0, a:null };
+function prShuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function prPick(arr, round, n){ if(!arr.length) return []; const out = []; for(let k=0;k<n;k++) out.push(arr[(round*n + k) % arr.length]); return out; }
+/* a wrong tile that looks right: another ending of one of the sentence's own words */
+function prTrap(words){
+  const w = words.map(x=>x.replace(/[.,!?:;]+$/,"")).filter(x=>x.length>3)[0] || words[0];
+  const tail = words.find(x=>x.startsWith(w)) ? (words.find(x=>x.startsWith(w)).match(/[.,!?:;]+$/)||[""])[0] : "";
+  const swap = { o:"a", a:"e", e:"i", i:"e" }, last = w.slice(-1).toLowerCase();
+  return swap[last] ? w.slice(0,-1) + swap[last] + tail : w + "e";
+}
+/* one round: seven different formats, never the same twice in a row */
+function prRound(round){
+  const P = PRACTICE[LESSON.id], W = prShuffle(P.words), r = round;
+  const ws = prPick(W, 0, 4), others = W.filter(w=>!ws.includes(w));
+  const sent = prPick(P.sents, r, 2), gram = prPick(P.gram, r, 2), ord = prPick(P.order, r, 1)[0];
+  const w1 = others[0] || W[4 % W.length], w2 = others[1] || W[5 % W.length];
+  const wrongEn = w => prShuffle(P.words.filter(x=>x!==w)).slice(0,2).map(x=>x[1]);
+  const wrongIt = w => prShuffle(P.words.filter(x=>x!==w)).slice(0,2).map(x=>x[0]);
+  const ph = P.photo || { tessere:[], quale:[], tocca:[] };
+  const tes = ph.tessere[r % ph.tessere.length], qf = ph.quale[r % ph.quale.length], tf = ph.tocca[r % ph.tocca.length];
+  const Q = {
+    abbina:{ f:"abbina", pairs:ws, order:prShuffle([0,1,2,3]) },
+    completa:{ f:"completa", s:sent[0] },
+    significa:{ f:"significa", w:w1, opts:prShuffle([w1[1], ...wrongEn(w1)]) },
+    grammar:{ f:"grammar", g:gram[0] },
+    ordina:{ f:"ordina", s:ord, tiles:prShuffle([...ord.it.split(/\s+/), ...(ord.trap ? [ord.trap] : [prTrap(ord.it.split(/\s+/))])]) },
+    ascolta:{ f:"ascolta", s:sent[1] },
+    comesidice:{ f:"comesidice", w:w2, opts:prShuffle([w2[0], ...wrongIt(w2)]) },
+    tessere: tes && { f:"tessere", t:tes },
+    qualefoto: qf && { f:"qualefoto", t:qf },
+    toccafoto: tf && { f:"toccafoto", t:tf }
+  };
+  /* round 1 and round 2: eight different formats each, the photo puzzle in both, never the same format twice in a row */
+  const order = r ? ["qualefoto","grammar","significa","completa","tessere","ordina","toccafoto","abbina"]
+                  : ["tessere","abbina","completa","grammar","toccafoto","ordina","ascolta","comesidice"];
+  return order.map(k=>Q[k]).filter(Boolean);
+}
+function practiceOffer(){
+  if(!PRACTICE[LESSON.id]) return "";
+  return `<div class="proffer" id="prOffer">
+    <div class="prfox"><img class="foximg" src="${FOX_SRC}" alt=""><div class="bubble plain">Ripassiamo?</div></div>
+    <h3>Ripassa la lezione</h3>
+    <p class="prsub">Parole, grammatica e frasi di questa lezione.<span>Practise the words, grammar and sentences from this lesson: one or two short rounds.</span></p>
+    <button class="go nudge" id="prYes">Sì, ripassiamo!</button>
+    <button class="go ghost" id="prNo">No, grazie <span class="arr" aria-hidden="true">→</span></button>
+  </div>`;
+}
+function showAfterNext(scroll){
+  const off = $("#prOffer"); if(off) off.classList.add("gone");
+  const nx = $("#afterNext"); if(!nx) return; nx.hidden = false;
+  if(LESSON.last){ nx.innerHTML = completeHTML(); wire(nx); if(allDone()) setTimeout(()=>{ SFX.reveal(); confetti(); say("Corso completato! Congratulazioni!"); }, 500); }
+  if(scroll) setTimeout(()=>{ const y = nx.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6; scrollTo({ top:y, behavior:"smooth" }); }, 80);
+}
+function prStart(round){
+  PR.round = round; PR.q = prRound(round); PR.i = 0; PR.ok = 0; PR.a = null;
+  let el = $("#prBox");
+  if(!el){ el = document.createElement("div"); el.id = "prBox"; el.className = "prbox"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Ripassa la lezione"); document.body.appendChild(el); }
+  document.body.classList.add("prop"); el.hidden = false; prDraw();
+}
+function prClose(){ const el = $("#prBox"); if(el) el.hidden = true; document.body.classList.remove("prop"); if(canSpeak) speechSynthesis.cancel(); }
+function prHead(){
+  const n = PR.q.length, pct = Math.round(100 * PR.i / n);
+  return `<div class="prtop"><button class="iconbtn" id="prX" aria-label="Chiudi">${ICON.close}</button><div class="bar"><i style="width:${Math.max(pct,3)}%"></i></div><span class="prn">${PR.round ? "Giro 2" : "Giro 1"}</span></div>`;
+}
+function prDraw(){
+  const el = $("#prBox"), q = PR.q[PR.i], a = PR.a;
+  if(!q){ return prEnd(); }
+  const done = a!=null && (q.f!=="abbina" || a.m.length===4) && (q.f!=="ordina" || a.o.length===q.tiles.length - 1) && (q.f!=="tessere" || a.pick!=null) && (q.f!=="toccafoto" || a.found);
+  let body = "";
+  const cls = (k, ok) => a==null ? "" : (k===ok ? "right" : (k===a ? "wrong" : "dim"));
+  if(q.f==="abbina"){
+    const m = (a && a.m) || [], sel = PR.sel, bad = PR.bad;
+    const t = (side,k,label)=>`<button class="qopt abbt ${m.includes(k)?"right":(bad && bad[side]===k?"wrong":(sel && sel.side===side && sel.k===k?"sel":""))}" data-pab="${side}" data-k="${k}" ${m.includes(k)?"disabled":""}>${esc(label)}</button>`;
+    body = `<h3 class="qtitle">Abbina le coppie</h3><p class="en" style="display:block">Match the words.</p>
+      <div class="abb"><div>${q.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${q.order.map(k=>t("en",k,q.pairs[k][1])).join("")}</div></div>`;
+  }
+  else if(q.f==="completa" || q.f==="ascolta"){
+    const s = q.s, parts = s.it.split(s.gap), opts = q.opts || (q.opts = prShuffle(s.opts)), ok = opts.indexOf(s.gap);
+    body = (q.f==="ascolta" ? `<h3 class="qtitle">Ascolta e scegli</h3><div class="playrow"><button class="playbig js-prplay" data-t="${esc(s.it)}" aria-label="Ascolta">${ICON.soundOn}</button><button class="playslow js-prplay" data-t="${esc(s.it)}" data-slow="1">slow</button></div>`
+                             : `<h3 class="qtitle">Completa la frase</h3>`) +
+      `<p class="qsent ${q.f==="ascolta"?"c":""}">${esc(parts[0])}<span class="blank ${a!=null?"ok":""}">${a!=null?esc(s.gap):"&nbsp;"}</span>${esc(parts.slice(1).join(s.gap))}</p>
+       <p class="en" style="display:block${q.f==="ascolta"?";text-align:center":""}">${esc(s.en)}</p>
+       <div class="choices ${q.f==="ascolta"?"col":""}">${opts.map((o,k)=>`<button class="qopt ${a==="skip"?(k===ok?"right":"dim"):cls(k,ok)}" data-po="${k}" ${a!=null?"disabled":""}>${esc(o)}</button>`).join("")}</div>
+       ${q.f==="ascolta" && a==null ? `<button class="qskip" id="prSkip">I can't listen right now</button>` : ""}`;
+    q.ok = ok;
+  }
+  else if(q.f==="significa" || q.f==="comesidice"){
+    const it = q.f==="significa", ok = q.opts.indexOf(it ? q.w[1] : q.w[0]);
+    body = `<h3 class="qtitle">${it ? "Cosa vuol dire?" : "Come si dice?"}</h3>
+      <p class="prterm" ${it?`data-say="${esc(q.w[0])}"`:""}>${esc(it ? q.w[0] : q.w[1])}</p>
+      <div class="choices col">${q.opts.map((o,k)=>`<button class="qopt ${cls(k,ok)}" data-po="${k}" ${a!=null?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
+    q.ok = ok;
+  }
+  else if(q.f==="tessere"){
+    const t = q.t, ph = PHOTOS[t.p], open = (a && a.open) || [], picked = a && a.pick!=null;
+    body = `<h3 class="qtitle">Cos'è?</h3><p class="en" style="display:block">Tocca le tessere. Indovina quando vuoi! <i>Tap the tiles, guess whenever you like.</i></p>
+      <div class="pzl"><img src="${ph.src}" alt="${picked?esc(ph.alt):""}" style="object-position:${ph.pos||"50% 50%"}">
+        <div class="pzg">${Array.from({length:12},(_,k)=>`<button class="pzt ${picked||open.includes(k)?"off":""}" data-pz="${k}" aria-label="Apri la tessera ${k+1}" ${picked||open.includes(k)?"disabled":""}></button>`).join("")}</div></div>
+      <p class="fcred">Foto: ${esc(ph.credit)}</p>
+      <div class="choices">${t.opts.map((o,k)=>`<button class="qopt ${picked?(k===t.ok?"right":(k===a.pick?"wrong":"dim")):""}" data-pzo="${k}" ${picked?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
+  }
+  else if(q.f==="qualefoto"){
+    const t = q.t;
+    body = `<h3 class="qtitle">Quale foto?</h3><p class="prterm">${esc(t.ask)}</p>
+      <div class="fotos">${t.photos.map((k,n)=>{ const ph = PHOTOS[k]; return `<button class="foto ${a!=null?(n===t.ok?"right":(n===a?"wrong":"dim")):""}" data-po="${n}" ${a!=null?"disabled":""} aria-label="Foto ${n+1}"><img src="${ph.src}" alt="" style="object-position:${ph.pos||"50% 50%"}">${a!=null&&(n===t.ok||n===a)?`<span class="fmark">${n===t.ok?"✓":"✕"}</span>`:""}</button>`; }).join("")}</div>`;
+    q.ok = t.ok;
+  }
+  else if(q.f==="toccafoto"){
+    const t = q.t, ph = PHOTOS[t.p], s = a || { tries:[], found:false };
+    body = `<h3 class="qtitle">${esc(t.ask)}</h3><p class="en" style="display:block">${esc(t.en)}</p>
+      <div class="tcf"><button class="tcfb" id="prTap" ${s.found?"disabled":""} aria-label="${esc(t.ask)}"><img src="${ph.src}" alt="${esc(ph.alt)}"></button>
+        ${s.tries.filter(x=>!x.hit).slice(-1).map(x=>s.found?"":`<span class="tcmiss" style="left:${x.x}%;top:${x.y}%"></span>`).join("")}
+        ${s.found ? `<span class="tcring" style="left:${t.at[0]}%;top:${t.at[1]}%"></span><span class="tclab" style="left:${Math.min(t.at[0],70)}%;top:${t.at[1]}%">${esc(t.label)}</span>` : ""}</div>
+      <p class="fcred">Foto: ${esc(ph.credit)}</p>
+      ${!s.found && s.tries.length ? `<p class="tryagain">No, prova ancora!</p>` : ""}`;
+  }
+  else if(q.f==="grammar"){
+    const g = q.g, ok = g.choices.indexOf(g.ok);
+    body = `<h3 class="qtitle">Quale va bene?</h3>
+      <p class="qsent">${esc(g.a)} <span class="blank ${a!=null?"ok":""}" style="min-width:70px">${a!=null?esc(g.ok):"&nbsp;"}</span> ${esc(g.b)}</p>
+      <p class="en" style="display:block">${esc(g.en)}</p>
+      <div class="choices two">${g.choices.map((c,k)=>`<button class="qopt ${cls(k,ok)}" data-po="${k}" ${a!=null?"disabled":""}>${esc(c)}</button>`).join("")}</div>`;
+    q.ok = ok;
+  }
+  else if(q.f==="ordina"){
+    const o = (a && a.o) || [], need = q.tiles.length - 1, full = o.length===need;
+    const right = full && o.map(k=>q.tiles[k]).join(" ")===q.s.it;
+    body = `<h3 class="qtitle">Metti in ordine</h3><p class="en" style="display:block">${esc(q.s.en)}</p>
+      <div class="ordline">${o.length ? o.map(k=>`<button class="tile ${full?(right?"ok":"no"):""}" data-pt="${k}" data-placed="1" ${full?"disabled":""}>${esc(q.tiles[k])}</button>`).join("") : `<span class="ordhint">Tocca le parole in ordine</span>`}</div>
+      <div class="bank">${q.tiles.map((t,k)=>`<button class="tile ${o.includes(k)?"ghost":""}" data-pt="${k}" ${o.includes(k)||full?"disabled":""}>${esc(t)}</button>`).join("")}</div>`;
+    q.right = right;
+  }
+  let fb = "";
+  if(done){
+    const right = q.f==="abbina" ? true : q.f==="ordina" ? q.right : q.f==="tessere" ? a.pick===q.t.ok : q.f==="toccafoto" ? a.hit : (a==="skip" ? null : a===q.ok);
+    const n0 = q.f==="tessere" ? (a.open||[]).length : 0, stars = q.f==="tessere" && right ? (n0<=3?"★★★ ":n0<=6?"★★ ":"★ ") : "";
+    const line = q.f==="tessere" ? q.t.fact : q.f==="qualefoto" ? q.t.ask : q.f==="toccafoto" ? (a.hit ? "Sì! " : "Ecco: ") + q.t.label : q.f==="abbina" ? q.pairs.map(x=>x[0]+" = "+x[1]).join(" · ") : q.f==="ordina" ? q.s.it : q.f==="grammar" ? (q.g.a + " " + q.g.ok + " " + q.g.b).replace(/\s+([.,!?])/g,"$1").trim() : (q.f==="completa"||q.f==="ascolta") ? q.s.it : q.f==="significa" ? q.w[0] + " = " + q.w[1] : q.w[1] + " = " + q.w[0];
+    fb = `<div class="qfb ${right===null?"skip":right?"good":"bad"}"><b>${right===null?"Nessun problema!":right?stars+"Giusto!":"Quasi! Ecco:"}</b><p class="p">${esc(line)}</p>${q.f==="tessere" ? `<p class="en" style="display:block">${esc(q.t.en)}</p>` : ""}${q.f==="grammar" && q.g.why ? `<p class="en" style="display:block">${esc(q.g.why)}</p>` : ""}</div>
+      <button class="go" id="prNext">${PR.i < PR.q.length-1 ? "Continua" : "Fine del giro"} <span aria-hidden="true">→</span></button>`;
+  }
+  el.innerHTML = prHead() + `<div class="prbody">${body}${fb}</div>`;
+  prWire(el);
+}
+function prAnswer(v){
+  const q = PR.q[PR.i]; if(PR.a!=null) return;
+  PR.a = v;
+  if(v!=="skip"){ if(v===q.ok){ PR.ok++; SFX.pick(); } else SFX.tap(); }
+  if(q.f==="completa"||q.f==="ascolta") say(q.s.it); else if(q.f==="grammar") say((q.g.a+" "+q.g.ok+" "+q.g.b).trim()); else if(q.f==="comesidice") say(q.w[0]); else if(q.f==="significa") say(q.w[0]);
+  prDraw();
+}
+function prWire(el){
+  el.querySelector("#prX").onclick = ()=>{ prClose(); showAfterNext(true); };
+  el.querySelectorAll("[data-po]").forEach(b=>b.onclick=()=>prAnswer(+b.dataset.po));
+  el.querySelectorAll(".js-prplay").forEach(b=>b.onclick=()=>{ if(!canSpeak) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(b.dataset.t); u.lang="it-IT"; u.rate = b.dataset.slow ? .6 : .88; if(itVoice) u.voice = itVoice; speechSynthesis.speak(u); });
+  const sk = el.querySelector("#prSkip"); if(sk) sk.onclick = ()=>prAnswer("skip");
+  const q = PR.q[PR.i];
+  if(q && q.f==="ascolta" && PR.a==null && !q.played){ q.played = true; setTimeout(()=>{ const b = el.querySelector(".js-prplay"); if(b) b.click(); }, 400); }
+  if(q && (q.f==="significa") && PR.a==null && !q.played){ q.played = true; setTimeout(()=>say(q.w[0]), 300); }
+  if(q && (q.f==="qualefoto"||q.f==="toccafoto") && PR.a==null && !q.played){ q.played = true; setTimeout(()=>say(q.f==="qualefoto" ? q.t.ask : q.t.ask), 300); }
+  el.querySelectorAll("[data-pab]").forEach(b=>b.onclick=()=>{
+    const side = b.dataset.pab, k = +b.dataset.k, a = PR.a || { m:[] };
+    if(a.m.includes(k)) return; PR.bad = null;
+    if(!PR.sel || PR.sel.side===side){ PR.sel = { side, k }; SFX.tap(); if(side==="it") say(q.pairs[k][0]); }
+    else if(PR.sel.k===k){ a.m.push(k); PR.sel = null; SFX.pick(); say(q.pairs[k][0]); PR.a = a; if(a.m.length===4) PR.ok++; }
+    else { PR.bad = { [PR.sel.side]:PR.sel.k, [side]:k }; PR.sel = null; SFX.tap(); setTimeout(()=>{ PR.bad = null; prDraw(); }, 700); }
+    PR.a = a; prDraw();
+  });
+  el.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{
+    const k = +b.dataset.pt, a = PR.a || { o:[] }, need = q.tiles.length - 1;
+    if(b.dataset.placed){ a.o = a.o.filter(x=>x!==k); }
+    else if(!a.o.includes(k) && a.o.length < need){ a.o.push(k); say(q.tiles[k].replace(/[.,!?]/g,"")); }
+    PR.a = a;
+    if(a.o.length===need){ const right = a.o.map(x=>q.tiles[x]).join(" ")===q.s.it; if(right){ PR.ok++; SFX.pick(); } else SFX.tap(); setTimeout(()=>say(q.s.it), 350); }
+    prDraw();
+  });
+  el.querySelectorAll("[data-pz]").forEach(b=>b.onclick=()=>{ const s = PR.a || { open:[] }; if(s.pick!=null) return; const k = +b.dataset.pz; if(!s.open.includes(k)){ s.open.push(k); SFX.tap(); } PR.a = s; b.classList.add("off"); b.disabled = true; });
+  el.querySelectorAll("[data-pzo]").forEach(b=>b.onclick=()=>{ const s = PR.a || { open:[] }; if(s.pick!=null) return; s.pick = +b.dataset.pzo; PR.a = s;
+    if(s.pick===q.t.ok){ PR.ok++; SFX.pick(); } else SFX.tap(); say(q.t.fact); prDraw(); });
+  const tp = el.querySelector("#prTap"); if(tp) tp.onclick = (e)=>{
+    const s = PR.a || { tries:[], found:false }; if(s.found) return;
+    const r = tp.getBoundingClientRect(), x = 100*(e.clientX-r.left)/r.width, y = 100*(e.clientY-r.top)/r.height, t = q.t;
+    let hit = x>=t.x[0] && x<=t.x[1] && y>=t.y[0] && y<=t.y[1];
+    if(hit && t.not) hit = !(x>=t.not[0][0] && x<=t.not[0][1] && y>=t.not[1][0] && y<=t.not[1][1]);
+    s.tries.push({ x, y, hit });
+    if(hit){ s.found = true; s.hit = s.tries.length===1 || true; PR.ok++; SFX.pick(); say("Sì! " + t.label); }
+    else if(s.tries.length>=3){ s.found = true; s.hit = false; SFX.tap(); say(t.label); }
+    else SFX.tap();
+    PR.a = s; prDraw(); };
+  const nx = el.querySelector("#prNext"); if(nx) nx.onclick = ()=>{ PR.i++; PR.a = null; PR.sel = null; SFX.next(); prDraw(); el.scrollTop = 0; };
+  const a1 = el.querySelector("#prAgain"); if(a1) a1.onclick = ()=>{ SFX.next(); prStart(1); };
+  const go = el.querySelector("#prGo"); if(go) go.onclick = ()=>{ prClose(); if(LESSON.last){ showAfterNext(true); } else { SFX.next(); openLesson(LESSON.nextId); } };
+}
+function prEnd(){
+  const el = $("#prBox"), n = PR.q.length, all = PR.ok===n;
+  S.practised = (S.practised||0) + 1; save();
+  el.innerHTML = prHead().replace(/width:\d+%/,"width:100%") + `<div class="prbody prend">
+    <div class="prfox big"><img class="foximg" src="${FOX_SRC}" alt=""></div>
+    <h2>${all ? "Perfetto!" : PR.ok >= n-2 ? "Bravo!" : "Ben fatto!"}</h2>
+    <p class="prscore"><b>${PR.ok}</b> su ${n}</p>
+    <p class="prsub">${PR.round ? "Due giri finiti!" : "Primo giro finito."}<span>${PR.round ? "Two rounds done!" : "First round done. One more?"}</span></p>
+    ${PR.round ? "" : `<button class="go ghost" id="prAgain">Un altro giro</button>`}
+    <button class="go nudge" id="prGo">${LESSON.last ? "Avanti" : "Prossima lezione"} <span class="arr" aria-hidden="true">→</span></button>
+  </div>`;
+  SFX.done(); if(all) confetti();
+  prWire(el);
+}
+
 function renderStep(i){
   const st = STEPS[i];
   const el = document.createElement("section");
@@ -1648,6 +1929,7 @@ function quizDone(st, a){
   if(st.q==="grammar") return Array.isArray(a) && st.rows.every((r,k)=>a[k]!=null);
   if(st.q==="abbina") return !!a.m && a.m.length===st.pairs.length;
   if(st.q==="riddle") return !!a.done;
+  if(st.q==="pick") return !!a.s && st.items.filter(t=>t.ok).every(t=>a.s.includes(st.items.indexOf(t)));
   if(st.q==="ordina") return !!a.o && a.o.length===st.target.length;
   if(st.q==="chat") return a.t>=st.turns.length;
   return true;
@@ -1764,6 +2046,16 @@ function quizHTML(st, i){
       ${done ? "" : `<button class="ordshow" data-orshow="${i}">Show the answer</button>`}
       ${done ? `<div class="qfb ${right?"good":shown?"shown":"bad"}"><b>${right?"Giusto!":shown?"Ecco la frase giusta:":"Quasi! La frase giusta è:"}</b><p class="p" data-say="${esc(st.say)}">${hl(words(st.say), [st.hlw])}</p><p class="en" style="display:block">${esc(st.noteEn)}</p></div>` : ""}`;
   }
+  if(st.q==="pick"){
+    const s0 = (a && a.s) || [], need = st.items.filter(t=>t.ok).length, got = s0.filter(k=>st.items[k].ok).length, done = got===need;
+    const last = [...s0].reverse().find(k=>!st.items[k].ok), lw = last!=null && !done ? st.items[last] : null;
+    return pagebar() + qhead(st.ask, st.askEn) + `
+      <div class="pkgrid">${st.items.map((t,k)=>{ const on = s0.includes(k), c = on ? (t.ok?"right":"wrong") : (done?"dim":"");
+        return `<button class="pkc ${c}" data-pk="${i}" data-o="${k}" ${on||done?"disabled":""}>${ING[t.k]||""}<b>${esc(t.it)}</b><span class="le">${esc(t.en)}</span>${on?`<i class="pkm">${t.ok?"✓":"✕"}</i>`:""}</button>`; }).join("")}</div>
+      <p class="pkcount">${done?"":`${got} / ${need}`}</p>
+      ${lw ? `<div class="qfb bad"><b data-say="${esc(lw.why)}">${words(lw.why)}</b><p class="en" style="display:block">${esc(lw.whyEn)}</p></div>` : ""}
+      ${done ? `<div class="qfb good"><b>${s0.length===need?"Perfetto!":"Ecco!"}</b><p class="p" data-say="${esc(st.fact)}">${words(st.fact)}</p><p class="en">${esc(st.factEn)}</p></div>` : ""}`;
+  }
   if(st.q==="tocca"){
     const done = a!=null, right = a===st.ok;
     return pagebar() + `<h3 class="qtitle">${esc(st.ask)}</h3>
@@ -1807,6 +2099,16 @@ function quizHTML(st, i){
 function answer(i, val, row){
   const st = STEPS[i];
   if(typeof val==="string" && /^\d+$/.test(val)) val = +val;
+  if(st.q==="pick"){
+    const p = { s:((S.qa[i] && S.qa[i].s) || []).slice() };
+    if(p.s.includes(val)) return;
+    const t = st.items[val]; p.s.push(val);
+    if(t.ok) SFX.pick(); else SFX.tap();
+    S.qa[i] = p; save(); rerenderQ(i);
+    const need = st.items.filter(x=>x.ok).length;
+    if(p.s.filter(k=>st.items[k].ok).length===need) setTimeout(()=>say(st.fact), 300); else say(t.ok ? t.it : t.why);
+    return;
+  }
   if(st.q==="riddle"){
     const r = Object.assign({ h:0, x:[], o:[] }, S.qa[i] || {});
     if(r.done || r.x.includes(val)) return;
@@ -1960,8 +2262,8 @@ function renderStepRest(st, el){
         <div class="fden">${esc(DISCOVERY.factEn)}</div>
         <button class="mbtn add" id="addDisc">${got?(beast?"✓ In your Bestiary":LESSON.kind==="recipe"?"✓ In your Cookbook":"✓ In your Discoveries"):(beast?"+ Add to Bestiary":LESSON.kind==="recipe"?"+ Add to Cookbook":"+ Add to Discoveries")}</button>
       </div>
-      <div class="after" id="after" hidden>
-        ${LESSON.last ? completeHTML() : `<div class="nextbig">
+      <div class="after" id="after" hidden>${practiceOffer()}<div id="afterNext" ${PRACTICE[LESSON.id]?"hidden":""}>
+        ${LESSON.last ? "" : `<div class="nextbig">
           <div class="nxcard">
             <img src="${NEXT.img}" alt="${esc(NEXT.alt)}" style="object-position:${NEXT.pos||"50% 50%"}">
             <div class="nxbody">
@@ -1973,7 +2275,7 @@ function renderStepRest(st, el){
             </div>
           </div>
         </div>`}
-      </div>
+      </div></div>
     </div>`;
   }
 }
@@ -2303,7 +2605,7 @@ function wire(root){
     SFX.done(); confetti(); sparkle(ch); say(LESSON.addSay || "Aggiunta alle tue scoperte!");
     setTimeout(()=>{
       const after = $("#after"); after.hidden = false;
-      if(LESSON.last){ after.innerHTML = completeHTML(); wire(after); if(allDone()) setTimeout(()=>{ SFX.reveal(); confetti(); say("Corso completato! Congratulazioni!"); }, 700); }
+      if(PRACTICE[LESSON.id]) say("Ripassiamo?"); else showAfterNext(false);
       const y = after.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6;
       scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }, 1400);
@@ -2320,6 +2622,8 @@ function wire(root){
   };
   const ad = root.querySelector("#addDisc");
   if(ad) ad.onclick = collect;
+  const py = root.querySelector("#prYes"); if(py) py.onclick = ()=>{ SFX.next(); prStart(0); };
+  const pn = root.querySelector("#prNo"); if(pn) pn.onclick = ()=>{ SFX.next(); showAfterNext(true); };
   const nl = root.querySelector("#nextLesson");
   if(nl) nl.onclick = ()=>{ SFX.next(); if(LESSON.nextId) openLesson(LESSON.nextId); };
   root.querySelectorAll(".cdone [data-open]").forEach(b=>b.onclick=()=>{ SFX.next(); openLesson(b.dataset.open); });
@@ -2353,6 +2657,7 @@ function wire(root){
     else answer(i, b.dataset.o);
   });
   root.querySelectorAll(".foto,.tw,.copt").forEach(b=>b.onclick=()=>answer(+b.dataset.q, b.dataset.o));
+  root.querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>answer(+b.dataset.pk, b.dataset.o));
   root.querySelectorAll("[data-ab]").forEach(b=>b.onclick=()=>abTap(+b.dataset.ab, b.dataset.side, +b.dataset.k));
   root.querySelectorAll(".js-hint").forEach(b=>b.onclick=()=>hint(+b.dataset.q));
   root.querySelectorAll("[data-or]").forEach(b=>b.onclick=()=>ordTap(+b.dataset.or, +b.dataset.t, !!b.dataset.placed));
