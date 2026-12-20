@@ -114,6 +114,7 @@
 .ph .ph-row .ph-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 .ph .ph-row .lw-ok{width:20px;height:20px;flex:none}
 .ph-sh{display:flex;flex-direction:column;gap:2px;padding-right:40px;margin-bottom:12px}.ph-sh h2{margin:0;font-size:24px;font-weight:700;letter-spacing:-.01em}.ph-sh span{color:var(--muted,#6d6154);font-size:14.5px}
+.ph-go{margin:0 0 6px}
 .ph-play{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:18px;padding:12px 14px;margin-bottom:8px;background:#2f7a4a;color:#fff;font:inherit;cursor:pointer}
 .ph-play-fox{width:44px;height:44px;border-radius:50%;background:#fff;display:grid;place-items:center;flex:none;overflow:hidden}
 .ph-play-t{flex:1;display:flex;flex-direction:column;gap:1px}.ph-play-t b{font-size:16.5px}.ph-play-t span{font-size:13px;opacity:.9}
@@ -16574,7 +16575,7 @@ var LLPHSRC={mix:{t:"Mix",s:"Half your phrases, half everyday phrases"},mine:{t:
 function llPhProg(){try{let a=JSON.parse(localStorage.getItem("lingualecta:phprog")||"{}");return a&&typeof a==="object"?a:{}}catch{return{}}}
 function llPhLearned(it,g){let r=(g||llPhProg())[it];return!!r&&r.ok>=3}
 function llScenes(){try{let a=JSON.parse(localStorage.getItem("lingualecta:scenes")||"[]");return Array.isArray(a)?a:[]}catch{return[]}}
-function llPhResult(it,ok){try{let g=llPhProg(),ps=it.fmt==="chat"?(it.phrases||[]):[it.phrase].filter(Boolean);ps.forEach(p=>{let r=g[p]||{ok:0,no:0};ok?r.ok++:r.no++;g[p]=r});localStorage.setItem("lingualecta:phprog",JSON.stringify(g));if(it.scene){let d=llScenes();d.includes(it.scene)||(d.push(it.scene),localStorage.setItem("lingualecta:scenes",JSON.stringify(d)))}}catch{}}
+function llPhResult(it,ok){try{let g=llPhProg(),ps=it.fmt==="chat"?(it.phrases||[]):[it.phrase].filter(Boolean);ps.forEach(p=>{let r=g[p]||{ok:0,no:0};ok?r.ok++:r.no++;g[p]=r});localStorage.setItem("lingualecta:phprog",JSON.stringify(g));let d=llScenes(),add=ok?[it.scene,...ps.map(p=>(llSitOf(p)||{}).id)].filter(Boolean):[];add.forEach(x=>d.includes(x)||d.push(x));add.length&&localStorage.setItem("lingualecta:scenes",JSON.stringify(d))}catch{}}
 function llNextSit(){let d=llScenes();return LLSIT.find(S=>!d.includes(S.id))||LLSIT[0]}
 function llSitOf(it){return LLSIT.find(S=>S.ph.some(p=>p.it===it))}
 /* phrases not learned yet first, then the rest, each part shuffled */
@@ -16594,12 +16595,12 @@ function llPhOne(p,f){let pool=LLPH.filter(q=>q.sit!==p.sit||q===p);
 function pqPhraseItems(n,one,src){src=src||"mix";let{mine,every,nx}=llPhPools();if(src==="mine"&&!mine.length)src="every";if(src==="mix"&&!mine.length)src="every";
  let order=src==="mine"?mine:src==="every"?every:(()=>{let o=[],a=mine.slice(),b=every.slice();while(a.length||b.length){b.length&&o.push(b.shift());a.length&&o.push(a.shift())}return o})();
  if(one){let p=(mine[0]&&Math.random()<.6)?mine[0]:order[0];return p?[llPhOne(p,li(["ordina","ascolta","scegli","significa"])[0])]:[]}
- let kinds=["ordina","ascolta","chat","scegli","significa","ascolta"].slice(0,n),out=[],k=0,used=new Set;
+ let kinds=["ordina","ascolta",Math.random()<.5?"chat":"scegli","significa","ascolta","ordina"].slice(0,n),out=[],k=0,used=new Set;
  for(let f of kinds){if(f==="chat"){let ch=src==="mine"?(mine.length>=2?llScene(llSitOf(mine[0].it)||nx,mine.slice(0,3)):null):llScene(src==="every"||!mine.length?nx:llSitOf((every[0]||nx.ph[0]).it)||nx);if(ch){ch.phrases.forEach(x=>used.add(x));out.push(ch);continue}f="scegli"}
   let p=null;for(let t=0;t<order.length&&!p;t++){let q=order[(k+t)%order.length];if(!used.has(q.it))p=q}k++;if(!p)p=order[k%Math.max(1,order.length)];if(!p)break;used.add(p.it);out.push(llPhOne(p,f))}
  return out}
 /* a scene session from the Phrases page: the scene, then 3 short questions on its phrases */
-function llSceneItems(id){let S=LLSIT.find(x=>x.id===id)||LLSIT[0],ch=llScene(S),rest=llPhOrder(S.ph.filter(p=>!ch.phrases.includes(p.it)));return[ch,...["ordina","significa","ascolta"].map((f,i)=>rest[i]&&llPhOne(rest[i],f)).filter(Boolean)]}
+function llSceneItems(id){let S=LLSIT.find(x=>x.id===id)||LLSIT[0],ord=llPhOrder(S.ph),kinds=["ascolta","ordina","significa","scegli","ordina","ascolta"],out=ord.slice(0,6).map((p,i)=>llPhOne(p,kinds[i]));if(Math.random()<.35&&ord.length>6){let ch=llScene(S,ord.slice(6,8));ch.turns.length>=2&&out.splice(3,0,ch)}return pqVary(out)}
 function LPhPick({onPick,onClose}){let mine=llPhrasesSaved().length;return(0,pi.jsx)(Sheet,{onClose,children:LLh("div",{className:"lps"},
  LLh("div",{className:"lps-fox"},(0,pi.jsx)(Pe,{size:46,expression:"curious"}),LLh("span",{className:"lps-bubble"},"Which phrases?")),
  ["mix","mine","every"].map(k=>{let K=LLPHSRC[k],off=k!=="every"&&!mine;return LLh("button",{key:k,type:"button",className:"lps-opt lw-opt"+(k==="mix"?" first":""),disabled:off,onClick:()=>onPick(k)},LLh("span",{className:"lps-ic lw-ic-"+(k==="mix"?"mix":k==="mine"?"mine":"ph")},k==="mix"?LLh("span",{className:"lw-half ph","aria-hidden":"true"}):LLic(k==="mine"?"phrases":"check",20)),LLh("span",{className:"lps-t"},LLh("b",null,K.t),LLh("span",null,off?"Save a phrase first":K.s)),LLh("span",{className:"lps-chev"},LLic("chev",18,2.2)))}))})}
@@ -16719,15 +16720,14 @@ function LPhrases(){let{state:e}=oe(),[sv,setSv]=(0,vn.useState)(llPhrasesSaved(
   LLh("section",{className:"lw-sec"},LLh("div",{className:"lw-h"},LLh("h2",null,"Your phrases"),LLh("span",null,mine.length?`${mine.length} saved`:"")),
    mine.length?[...mine.slice(0,5).map(row),mine.length>5&&LLh("button",{key:"more",type:"button",className:"lw-more",onClick:()=>setAll(!0)},`See all ${mine.length}`,LLic("chev",16,2.2))]
    :LLh("div",{className:"lw-empty"},(0,pi.jsx)(Pe,{size:52,expression:"curious"}),LLh("p",null,"Tap + on any phrase to save it here."))),
-  LLh("section",{className:"lw-sec"},LLh("div",{className:"lw-h"},LLh("h2",null,"Everyday phrases"),LLh("span",null,`${d.filter(x=>LLSIT.some(S=>S.id===x)).length} of ${LLSIT.length} scenes`)),
-   LLh("p",{className:"lw-sub"},"Real situations. Each one is a short scene with the fox."),
-   LLSIT.map(S=>{let n=S.ph.filter(p=>llPhLearned(p.it,g)).length,done=d.includes(S.id),next=S===nx&&!done;return LLh("button",{key:S.id,type:"button",className:"lw-grp ph-sit",onClick:()=>setSit(S.id)},LLh("span",{className:"lw-gt"},LLh("b",null,S.it),done?LLh("i",{className:"lw-ok","aria-label":"Scene played"},LLic("check",12,2.8)):next?LLh("span",{className:"ph-next"},"Next"):null),LLh("span",{className:"lw-gn"},n,"/",S.ph.length),LLh("span",{className:"ph-sen"},S.en),LLh("span",{className:"lw-bar ph","aria-hidden":"true"},LLh("i",{style:{width:`${100*n/S.ph.length}%`}})))})),
+  LLh("section",{className:"lw-sec"},LLh("div",{className:"lw-h"},LLh("h2",null,"Everyday phrases")),
+   LLSIT.map(S=>{let n=S.ph.filter(p=>llPhLearned(p.it,g)).length,done=d.includes(S.id),next=S===nx&&!done;return LLh("button",{key:S.id,type:"button",className:"lw-grp ph-sit",onClick:()=>setSit(S.id)},LLh("span",{className:"lw-gt"},LLh("b",null,S.it),done?LLh("i",{className:"lw-ok","aria-label":"Practised"},LLic("check",12,2.8)):next?LLh("span",{className:"ph-next"},"Next"):null),LLh("span",{className:"lw-gn"},n,"/",S.ph.length),LLh("span",{className:"ph-sen"},S.en),LLh("span",{className:"lw-bar ph","aria-hidden":"true"},LLh("i",{style:{width:`${100*n/S.ph.length}%`}})))})),
   open==="ppick"&&(0,pi.jsx)(LPhPick,{onPick:k=>setOpen("phrases:"+k),onClose:()=>setOpen(null)}),
   open&&open!=="ppick"&&(0,pi.jsx)(LSession,{e,kind:open,onClose:close}),
   all&&(0,pi.jsx)(Sheet,{onClose:()=>setAll(!1),children:LLh("div",{className:"lw-sheet ph"},LLh("div",{className:"lw-h"},LLh("h2",null,"Your phrases"),LLh("span",null,mine.length)),mine.map(row))}),
   S&&!open&&(0,pi.jsx)(Sheet,{onClose:()=>setSit(null),children:LLh("div",{className:"lw-sheet ph"},
    LLh("div",{className:"ph-sh"},LLh("h2",null,S.it),LLh("span",null,S.en)),
-   LLh("button",{type:"button",className:"ph-play",onClick:()=>setOpen("scene:"+S.id)},LLh("span",{className:"ph-play-fox"},(0,pi.jsx)(Pe,{size:40,expression:"sly"})),LLh("span",{className:"ph-play-t"},LLh("b",null,d.includes(S.id)?"Play the scene again":"Play the scene"),LLh("span",null,"The fox is ",S.who)),LLh("span",{className:"lpr-play"},LLh("svg",{viewBox:"0 0 24 24",width:16,height:16,"aria-hidden":"true"},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"})))),
+   LLh("button",{type:"button",className:"btn accent sm ph-go",onClick:()=>setOpen("scene:"+S.id)},"Practise"),
    S.ph.map(row))}))}
 
 /* ---- Discoveries G ---- */
