@@ -1312,7 +1312,7 @@ function lessonState(id){ if(id===LESSON.id) return S; try{ return JSON.parse(lo
 function saveCourse(cur){ try{ const c = courseSum(); c.lessons = c.lessons || {};
   LESSON_IDS.forEach(id=>{ const st = lessonState(id); if(id===LESSON.id || st.step || st.done) c.lessons[id] = { done:!!st.done, step:st.step||0, total:st.total||0, found:st.found||[] }; });
   if(cur) c.cur = cur; else if(!c.cur) c.cur = LESSON.id;
-  c.done = LESSON_IDS.every(id=>c.lessons[id] && c.lessons[id].done);
+  c.done = LESSON_IDS.every(id=>c.lessons[id] && c.lessons[id].done); c.t = Date.now();
   localStorage.setItem(COURSE_KEY, JSON.stringify(c)); }catch(e){} }
 function allDone(){ return LESSON_IDS.every(id=>{ const st = lessonState(id); return !!st.done; }); }
 function openLesson(id){

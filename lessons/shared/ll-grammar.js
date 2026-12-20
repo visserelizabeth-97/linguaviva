@@ -250,7 +250,10 @@ function fill(slot, ctx){
     as = pick(g); as.done = false; g.assign[key] = as; g.pending = { step:as.step, kind:as.kind }; save(g);
   }
   if(as.skip) return null;
-  var s = BY[as.step] || STEPS[0], out = { type:"quiz", cta:slot.cta || "Continua", slot:{ key:key, step:s.id, g:s.g, kind:as.kind },
+  var s = BY[as.step] || STEPS[0];
+  /* a course can give a step its own examples (pairs, rows, order, chat) in its own words, e.g. the pasta course: slot.own["g01.1"] */
+  if(slot.own && slot.own[s.id]) s = Object.assign({}, s, slot.own[s.id]);
+  var out = { type:"quiz", cta:slot.cta || "Continua", slot:{ key:key, step:s.id, g:s.g, kind:as.kind },
     note:{ title:s.title, rule:s.rule, ruleEn:s.ruleEn, hl:s.hl, pairs:s.pairs, name:s.name } };
   if(as.kind === "new"){
     var sr = storyRows(s, ctx.paras || []);
