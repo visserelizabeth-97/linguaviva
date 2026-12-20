@@ -126,3 +126,10 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - Ice Age lessons: a fox chat under a Grammar Spotlight appears only after Continua (the spotlight stays on screen); other grammar questions still sit under the spotlight straight away.
 - Warm-up "Quattro parole": no automatic adding; each flipped card has "+ My Words". Photo labels (spots) have a + button too.
 - Read aloud: the word being spoken is highlighted (voice word boundaries); voices without them tint the paragraph's text instead of the old band.
+
+## Grammar slots (20 Dec 2026)
+- Lessons no longer carry their own grammar. A lesson marks a slot: `{ type:"quiz", q:"slot", cta:"Continua" }`. `lessons/shared/ll-grammar.js` fills it per learner, in the rhythm the user chose: new step → repeat once → an older step → new step → repeat → older …
+- New step: full Grammar Spotlight + "Quale va bene?" rows (built from the lesson's own story when it uses the step's words, else the step's own sentences). Repeat: folded "Ricordi?" line + Metti in ordine with a trap tile. Older step (the weakest done step): folded line + fox chat, which appears after Continua.
+- A step counts as done only when every question under it is answered; otherwise the same step comes back at the next slot. Progress in `lingualecta:gpath`; answers also go to the app's `linguaviva:v1.grammar[gXX]` (so app practice picks them up).
+- Path so far (8 steps): g01.1 one/many · g41.1 il/la · g41.2 i/le · g02.1 è/ha · g02.2 sono/hanno · g42.1 numbers 1–10 · g03.1 mangia/mangiano · g04.1 vive/vivono. More steps get added as courses grow.
+- Ice Age: slots in lessons 1 and 3. Lesson 2's il/la/le question became a Vero o falso (the smilodon's mouth); lesson 4's fox chat became Completa la frase (lo stesso pranzo).

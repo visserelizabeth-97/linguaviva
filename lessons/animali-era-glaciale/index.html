@@ -529,6 +529,14 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .qopt.sel{background:#fff3ec;border-color:var(--accent)}
 .qopt.abbt.right{opacity:.6}
 .qopt.abbt.sel{background:#ebe8e3;border-color:#5f5953;color:#1f1a15}
+.nfold{margin:4px 0 14px;border-radius:18px;background:#eef4fb;border:1px solid #d7e4f3}
+.nfold>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:12px 14px}
+.nfold>summary::-webkit-details-marker{display:none}
+.nftag{font:700 11px/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#2f6aa8;background:#fff;border-radius:999px;padding:5px 9px}
+.nft{font:700 15px var(--sans)}
+.nfr{flex-basis:100%;font-size:15px;line-height:1.4}
+.nfold[open]>summary .nfr{display:none}
+.nfold .note{margin:0;border:0}
 .qbody.qin{animation:qin .35s ease-out}@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.qbody.qin{animation:none}}
 /* I · Quale foto? */
@@ -733,6 +741,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 </svg>
 
 <script src="../shared/ll-look.js"></script>
+<script src="../shared/ll-grammar.js"></script>
 <script>
 /* ============================================================
    CONTENT — lesson 1 of 4: Il mammut lanoso (A1–A2)
@@ -787,12 +796,8 @@ let STEPS = [
       { k:"p", it:"Il mammut lanoso è vissuto per circa mezzo milione di anni.", en:"The woolly mammoth lived for about half a million years." },
       { k:"tlr", f:["mammut"] }
   ]},
-  /* Grammar Spotlight + question 2 on one page: the "Era o aveva?" rows sit right under the spotlight (format F) */
-  { type:"quiz", q:"grammar", pre:"note", cta:"Continua", title:"Era o aveva?", choices:["era","aveva"],
-    rows:[
-      { a:"Il mammut", b:"alto tre metri.", ok:"era", en:"The mammoth was three metres tall." },
-      { a:"Il mammut", b:"due zanne lunghe.", ok:"aveva", en:"The mammoth had two long tusks." }
-    ] },
+  /* grammar slot: the app fills it with the learner's own grammar step (lessons/shared/ll-grammar.js) */
+  { type:"quiz", q:"slot", cta:"Continua" },
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Le zanne" },
       { k:"photobare", f:"zanne" },
@@ -1001,13 +1006,9 @@ smilodonte: {
       { k:"fig", f:"jaw" },
       { k:"p", it:"Per usarli, lo smilodonte apriva la bocca tantissimo: quasi il doppio di un leone!", en:"To use them, Smilodon opened its mouth really wide: almost twice as wide as a lion!" }
     ]},
-    /* Grammar Spotlight + question 2 · format K "Il, la o le?" */
-    { type:"quiz", q:"grammar", pre:"note", cta:"Continua", title:"Il, la o le?", titleEn:"All three mean “the”.", choices:["il","la","le"],
-      rows:[
-        { a:"", b:"tigre", ok:"la", en:"the tiger" },
-        { a:"", b:"lago", ok:"il", en:"the lake" },
-        { a:"", b:"zanne", ok:"le", en:"the tusks" }
-      ] },
+    /* question 2 · format 2 "Vero o falso" (this lesson has no grammar slot) */
+    { type:"quiz", q:"vf", cta:"Continua", stmt:"Lo smilodonte apriva la bocca meno di un leone.", en:"Smilodon opened its mouth less wide than a lion.", ok:"f",
+      good:"Giusto! È falso.", bad:"No, è falso!", fact:"La apriva tantissimo: quasi il doppio di un leone!", factEn:"It opened it really wide: almost twice as wide as a lion!" },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"La trappola nera" },
       { k:"p", it:"Il lago nero era una trappola. Sotto l'acqua c'era il catrame: nero e appiccicoso.", en:"The black lake was a trap. Under the water there was tar: black and sticky." },
@@ -1091,10 +1092,8 @@ bradipo: {
       { k:"p", it:"Con gli artigli prendeva i rami e tirava giù le foglie.", en:"With its claws it grabbed branches and pulled the leaves down." },
       { k:"p", it:"Per questo camminava in modo strano: sul lato dei piedi!", en:"That's why it walked in a funny way: on the sides of its feet!" }
     ]},
-    /* Grammar Spotlight + question 2 · format N "Metti in ordine (grammatica)" */
-    { type:"quiz", q:"ordina", pre:"note", cta:"Continua", head:"In America there were giant sloths.",
-      tiles:["In","America","c'erano","bradipi","giganti.","c'era"], target:[0,1,2,3,4], shuffled:[4,0,5,3,1,2],
-      say:"In America c'erano bradipi giganti.", hlw:"c'erano", noteEn:"bradipi (many) → c'erano, not c'era" },
+    /* grammar slot: filled per learner (lessons/shared/ll-grammar.js) */
+    { type:"quiz", q:"slot", cta:"Continua" },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Un leone?" },
       { k:"photobare", f:"megalonyx" },
@@ -1186,15 +1185,11 @@ metalupo: {
       { k:"p", it:"Lo smilodonte era più forte. Ma i metalupi erano tanti: vivevano in branco.", en:"The sabre-toothed cat was stronger. But the dire wolves were many: they lived in packs." },
       { k:"p", it:"E spesso restavano bloccati anche loro!", en:"And often they got stuck too!" }
     ]},
-    /* Grammar Spotlight + question 3 · format O "La volpe chiede" (fox chat, 2 answers, 3 replies each) */
-    { type:"quiz", q:"chat", pre:"note", cta:"Continua",
-      turns:[
-        { fox:{ it:"Il metalupo era più grande del lupo di oggi?", en:"Was the dire wolf bigger than today's wolf?" },
-          opts:[ { it:"Sì, era più grande che lupo.", en:"(wrong: più … di, not più … che)" }, { it:"Sì, era più grande del lupo.", en:"Yes, it was bigger than the wolf.", ok:true }, { it:"Sì, era grande più del lupo.", en:"(wrong: più comes before grande)" } ] },
-        { fox:{ it:"E lo smilodonte? Era più pesante del metalupo?", en:"And the sabre-toothed cat? Was it heavier than the dire wolf?" },
-          opts:[ { it:"Sì, era più pesante del metalupo.", en:"Yes, it was heavier than the dire wolf.", ok:true }, { it:"Sì, era più pesante di il metalupo.", en:"(wrong: di + il = del)" }, { it:"Sì, era pesante più metalupo.", en:"(wrong: più pesante del)" } ] }
-      ],
-      end:{ it:"Esatto! Lo smilodonte pesava fino a 280 chili. Ma i metalupi erano in tanti!", en:"Exactly! The sabre-toothed cat weighed up to 280 kilos. But there were lots of dire wolves!" } },
+    /* question 3 · format 3 "Completa la frase" (this lesson has no grammar slot) */
+    { type:"quiz", q:"completa", cta:"Continua",
+      before:"Smilodonti e metalupi volevano lo stesso", after:".", en:"Sabre-toothed cats and dire wolves wanted the same …",
+      opts:["lago","pranzo","branco"], ok:1,
+      good:"Giusto! Lo stesso pranzo.", bad:"No: lo stesso pranzo!", say:"Smilodonti e metalupi volevano lo stesso pranzo.", sayEn:"Sabre-toothed cats and dire wolves wanted the same lunch." },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Un lupo? No!" },
       { k:"p", it:"Nel 2021 gli scienziati hanno studiato il DNA del metalupo.", en:"In 2021 scientists studied the dire wolf's DNA." },
@@ -1713,7 +1708,7 @@ function renderStep(i){
         <div id="heldSlot"></div>
       </div>`;
   }
-  else if(st.type==="quiz"){ el.classList.add("qz"); const shut = noteShut(st, i); el.innerHTML = (st.pre==="note" ? noteHTML() : "") + `<div class="qbody"${shut?" hidden":""}>${quizHTML(st, i)}</div>`; }
+  else if(st.type==="quiz"){ el.classList.add("qz"); const shut = noteShut(st, i); el.innerHTML = (st.pre==="note" ? noteHTML(st.note) : st.pre==="fold" ? foldHTML(st.note) : "") + `<div class="qbody"${shut?" hidden":""}>${quizHTML(st, i)}</div>`; }
   else if(st.type==="reveal" || st.type==="end"){ renderStepRest(st, el); }
   else if(st.type==="story"){
     const hasText = st.blocks.some(b=>b.k==="p");
@@ -2009,8 +2004,8 @@ function checkStima(i){
 
 /* Grammar Spotlight card */
 function hl(html, forms){ forms.forEach(f=>{ html = html.split(`data-w="${f}">`).join(`data-w="${f}" data-hl="1">`); }); return html.replace(/<span class="w" (data-w="[^"]+") data-hl="1">/g,'<span class="w hlw" $1>'); }
-function noteHTML(){
-  const N = LESSON.note;
+function noteHTML(N){
+  N = N || LESSON.note;
   return `<div class="note">
     <div class="nt"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>Grammar Spotlight</div>
     <h3>${esc(N.title)}</h3>
@@ -2021,6 +2016,10 @@ function noteHTML(){
     </div>
     <div class="ntools">${canSpeak?`<button class="chip icon js-sayall" aria-label="Ascolta">${ICON.speak}</button>`:""}<button class="chip js-enall" aria-pressed="false">EN</button></div>
   </div>`;
+}
+/* a step the learner has met before: one line, tap to see the whole Spotlight */
+function foldHTML(N){
+  return `<details class="nfold"><summary><span class="nftag">Ricordi?</span><span class="nft">${esc(N.title)}</span><span class="nfr">${hl(words(N.rule), N.hl)}</span></summary>${noteHTML(N)}</details>`;
 }
 function renderStepRest(st, el){
   if(st.type==="reveal"){
@@ -2267,6 +2266,20 @@ function heldHTML(){
   return `<div class="held">${ICON.hourglass}<div><b>Interessante!</b> La risposta arriva alla fine.<br><span style="opacity:.75;font-style:italic">The answer comes at the end.</span></div></div>`;
 }
 
+function slotScore(st, a){
+  if(st.q==="grammar"){ const arr = Array.isArray(a) ? a : []; return [st.rows.filter((r,k)=>arr[k]===r.ok).length, st.rows.length]; }
+  if(st.q==="ordina"){ const o = (a && a.o) || []; return [o.length===st.target.length && o.every((t,p)=>t===st.target[p]) ? 1 : 0, 1]; }
+  if(st.q==="chat"){ const n = st.turns.length, w = Object.keys((a && a.w) || {}).length; return [Math.max(0, n - w), n]; }
+  return [1,1];
+}
+function slotCheck(){
+  const st = STEPS[S.step];
+  if(!st || !st.slot || !window.LLGrammar || !quizDone(st, S.qa[S.step])) return;
+  S.gdone = S.gdone || {};
+  if(S.gdone[S.step]) return;
+  S.gdone[S.step] = 1; save();
+  const r = slotScore(st, S.qa[S.step]); LLGrammar.complete(st.slot, r[0], r[1]);
+}
 function updateChrome(){
   const last = STEPS.length-1;
   const pct = Math.round((S.step / last) * 100);
@@ -2278,6 +2291,7 @@ function updateChrome(){
   if(!cta) return;
   cta.classList.toggle("onhero", onHero);
   goBtn.classList.toggle("ice", onHero);
+  slotCheck();
   const needsGuess = (st.type==="question" && S.guess==null) || (st.type==="quiz" && !noteShut(st, S.step) && !quizDone(st, S.qa[S.step]));
   const notRead = S.step > 0 && seenStep < S.step;
   cta.classList.toggle("hidden", needsGuess || notRead || st.type==="end");
@@ -2286,7 +2300,7 @@ function updateChrome(){
 
 /* Grammar Spotlight followed by a fox chat: the learner reads the spotlight, taps Continua, and the chat appears right under it (the spotlight stays on screen).
    Other grammar questions sit under the spotlight straight away. */
-function noteShut(st, i){ return st.pre==="note" && st.q==="chat" && !noteOpen(i); }
+function noteShut(st, i){ return (st.pre==="note" || st.pre==="fold") && st.q==="chat" && !noteOpen(i); }
 function noteOpen(i){ return !!((S.nopen && S.nopen[i]) || (S.qa && S.qa[i]!=null)); }
 function openNote(){
   S.nopen = Object.assign({}, S.nopen, { [S.step]: 1 }); save();
@@ -2616,8 +2630,16 @@ $("#soundBtn").onclick = ()=>{ S.sound = !S.sound; save(); paintSound(); if(S.so
 $("#closeBtn").onclick = ()=>{ if(canSpeak) speechSynthesis.cancel(); if(S.view==="course") location.href = "../../?go=library"; else course(); };
 paintSound();
 /* a finished lesson opens fresh: questions reset, so it can be done again (finds and "done" are kept) */
-function restartLesson(){ S.step = 0; S.guess = null; S.qa = {}; S.nopen = {}; seenStep = -1; save(); }
+function restartLesson(){ S.step = 0; S.guess = null; S.qa = {}; S.nopen = {}; S.gdone = {}; seenStep = -1; save(); if(window.LLGrammar){ LLGrammar.forget(LESSON.id); resolveSlots(); } }
 if(S.done && S.step >= STEPS.length-1 && S.view!=="course") restartLesson();
+/* grammar slots → this learner's grammar step */
+var RAW_STEPS = STEPS.slice();
+function resolveSlots(){
+  if(!RAW_STEPS) return;   /* a restart before this point: the call below does it */
+  const paras = RAW_STEPS.filter(s=>s.type==="story").flatMap(s=>s.blocks.filter(b=>b.k==="p" && b.it));
+  STEPS = RAW_STEPS.map((s,i)=> s.type==="quiz" && s.q==="slot" ? (window.LLGrammar ? LLGrammar.fill(s, { lesson:LESSON.id, index:i, paras }) : { type:"story", cta:"Continua", blocks:[] }) : s);
+}
+resolveSlots();
 if(S.view==="course") course(); else lesson();
 if(S.step>0) setTimeout(()=>{ const last=document.querySelector(`[data-i="${S.step}"]`); if(last) window.scrollTo(0, last.getBoundingClientRect().top + scrollY - 70); }, 60);
 
