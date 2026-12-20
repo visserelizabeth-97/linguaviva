@@ -717,6 +717,7 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
   </defs>
 </svg>
 
+<script src="../shared/ll-look.js"></script>
 <script>
 /* ============================================================
    CONTENT — lesson 1 of 4: Il mammut lanoso (A1–A2)
@@ -830,7 +831,10 @@ let SPOTS = [
   { x:74, y:44, side:"t", it:"il pelo lungo", en:"the long fur" }
 ];
 const SIDE = { t:"translate(-50%, calc(-100% - 16px))", b:"translate(-50%, 16px)", l:"translate(calc(-100% - 16px), -50%)", r:"translate(16px, -50%)" };
-const FOX_SRC = "../../images/48a74b311806.svg";
+const FOX_HEAD = "../../images/48a74b311806.svg";
+/* the learner's own animal, wearing the look they chose in the app (lessons/shared/ll-look.js) */
+let FOX_SRC = FOX_HEAD;
+try{ const r = window.llLessonFox && window.llLessonFox("../../images/"); if(r){ FOX_SRC = r.src; if(r.wait) r.wait.then(u=>{ FOX_SRC = u; document.querySelectorAll("img.foximg").forEach(i=>{ i.src = u; }); }); } }catch(e){}
 let NEXT_LESSON_URL = null;   /* set below from LESSON.nextId */
 let NEXT = { it:"La tigre dai denti a sciabola", en:"The sabre-toothed cat", img:"../../images/ig-smilo-model-nhm.jpg", pos:"35% 42%", alt:"Una tigre dai denti a sciabola ruggisce: un modello al Natural History Museum di Londra", credit:"John Cummings · CC BY-SA 3.0", url:"https://commons.wikimedia.org/wiki/File:Saber-toothed_cat_(Smilodon_fatalis)_reconstruction,_Natural_History_Museum,_London,_Mammals_Gallery.JPG",
   qEn:"Why did so many sabre-toothed cats end up in a lake of tar?" };
@@ -2049,7 +2053,7 @@ const RECS = [
 function lookWorn(){ try{ return localStorage.getItem(LOOK_KEY)===LOOK_NAME; }catch(e){ return false; } }
 function iceLookSVG(){
   const L = ICE_LOOK;
-  return `<svg viewBox="0 0 100 112" role="img" aria-label="La volpe con il look Ice Explorer: parka con cappuccio di pelo e occhiali da neve"><defs>${L.d}</defs><g transform="translate(0 7)">${L.b}</g>${L.c}<g transform="translate(0 7)"><image href="${FOX_SRC}" x="14" y="6" width="72" height="72"/>${L.h}</g></svg>`;
+  return `<svg viewBox="0 0 100 112" role="img" aria-label="La volpe con il look Ice Explorer: parka con cappuccio di pelo e occhiali da neve"><defs>${L.d}</defs><g transform="translate(0 7)">${L.b}</g>${L.c}<g transform="translate(0 7)"><image href="${FOX_HEAD}" x="14" y="6" width="72" height="72"/>${L.h}</g></svg>`;
 }
 function completeHTML(){
   if(!allDone()){
