@@ -562,6 +562,8 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 /* N · Metti in ordine */
 .ordline{min-height:64px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0 14px;margin:8px 0 14px;border-bottom:2px solid var(--line)}
 .ordhint{font-size:15px;color:var(--muted)}
+.ordshow{display:block;margin:14px auto 0;background:none;border:0;padding:10px 12px;min-height:44px;font:600 14px var(--sans);color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.qfb.shown{background:#f3efe8;border-color:#e2d7c4}
 .bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
 .tile{height:50px;padding:0 16px;border-radius:14px;font-size:18px;font-weight:500;border:2px solid var(--line);background:#fff;transition:transform .15s}
 .tile:active{transform:scale(.95)}
@@ -1860,11 +1862,12 @@ function quizHTML(st, i){
       ${r.done ? `<div style="height:10px"></div>${para(st.solved, st.solvedEn)}` : `<button class="hintbtn js-hint" data-q="${i}" ${canHint?"":"disabled"}>Give me a hint</button>`}`;
   }
   if(st.q==="ordina"){
-    const o = (a && a.o) || [], done = o.length===st.target.length, right = done && o.every((t,p)=>t===st.target[p]);
+    const o = (a && a.o) || [], done = o.length===st.target.length, shown = !!(a && a.shown), right = done && !shown && o.every((t,p)=>t===st.target[p]);
     return (st.pre ? "" : pagebar()) + `<h3 class="qtitle">${esc(st.head)}</h3>
-      <div class="ordline">${o.length ? o.map(t=>`<button class="tile ${done?(right?"ok":"no"):""}" data-or="${i}" data-t="${t}" data-placed="1" ${done?"disabled":""}>${esc(st.tiles[t])}</button>`).join("") : `<span class="ordhint">Tocca le parole in ordine</span>`}</div>
+      <div class="ordline">${o.length ? o.map(t=>`<button class="tile ${done?(right?"ok":shown?"":"no"):""}" data-or="${i}" data-t="${t}" data-placed="1" ${done?"disabled":""}>${esc(st.tiles[t])}</button>`).join("") : `<span class="ordhint">Tocca le parole in ordine</span>`}</div>
       <div class="bank">${st.shuffled.map(t=>{ const used = o.includes(t); return `<button class="tile ${used?"ghost":""}" data-or="${i}" data-t="${t}" ${used||done?"disabled":""}>${esc(st.tiles[t])}</button>`; }).join("")}</div>
-      ${done ? `<div class="qfb ${right?"good":"bad"}"><b>${right?"Giusto!":"Quasi! La frase giusta è:"}</b><p class="p" data-say="${esc(st.say)}">${hl(words(st.say), [st.hlw])}</p><p class="en" style="display:block">${esc(st.noteEn)}</p></div>` : ""}`;
+      ${done ? "" : `<button class="ordshow" data-orshow="${i}">Show the answer</button>`}
+      ${done ? `<div class="qfb ${right?"good":shown?"shown":"bad"}"><b>${right?"Giusto!":shown?"Ecco la frase giusta:":"Quasi! La frase giusta è:"}</b><p class="p" data-say="${esc(st.say)}">${hl(words(st.say), [st.hlw])}</p><p class="en" style="display:block">${esc(st.noteEn)}</p></div>` : ""}`;
   }
   if(st.q==="tocca"){
     const done = a!=null, right = a===st.ok;
@@ -2275,7 +2278,7 @@ function heldHTML(){
 
 function slotScore(st, a){
   if(st.q==="grammar"){ const arr = Array.isArray(a) ? a : []; return [st.rows.filter((r,k)=>arr[k]===r.ok).length, st.rows.length]; }
-  if(st.q==="ordina"){ const o = (a && a.o) || []; return [o.length===st.target.length && o.every((t,p)=>t===st.target[p]) ? 1 : 0, 1]; }
+  if(st.q==="ordina"){ const o = (a && a.o) || []; return [!(a && a.shown) && o.length===st.target.length && o.every((t,p)=>t===st.target[p]) ? 1 : 0, 1]; }
   if(st.q==="chat"){ const n = st.turns.length, w = Object.keys((a && a.w) || {}).length; return [Math.max(0, n - w), n]; }
   return [1,1];
 }
@@ -2285,6 +2288,8 @@ function slotCheck(){
   S.gdone = S.gdone || {};
   if(S.gdone[S.step]) return;
   S.gdone[S.step] = 1; save();
+  /* the answer was shown, not given: like a skipped question, the same step comes back at the next grammar spot */
+  if(S.qa[S.step] && S.qa[S.step].shown) return;
   const r = slotScore(st, S.qa[S.step]); LLGrammar.complete(st.slot, r[0], r[1]);
 }
 function updateChrome(){
@@ -2456,6 +2461,8 @@ function wire(root){
   root.querySelectorAll("[data-ab]").forEach(b=>b.onclick=()=>abTap(+b.dataset.ab, b.dataset.side, +b.dataset.k));
   root.querySelectorAll(".js-hint").forEach(b=>b.onclick=()=>hint(+b.dataset.q));
   root.querySelectorAll("[data-or]").forEach(b=>b.onclick=()=>ordTap(+b.dataset.or, +b.dataset.t, !!b.dataset.placed));
+  /* stuck? show the sentence in the right order (counts as not right) */
+  root.querySelectorAll("[data-orshow]").forEach(b=>b.onclick=()=>{ const i = +b.dataset.orshow, st = STEPS[i]; S.qa[i] = { o:st.target.slice(), shown:true }; save(); SFX.tap(); say(st.say); rerenderQ(i); });
   root.querySelectorAll("input[data-st]").forEach(r=>r.oninput=()=>stimaMove(+r.dataset.st, +r.value, r));
   root.querySelectorAll(".js-check").forEach(b=>b.onclick=()=>checkStima(+b.dataset.q));
   root.querySelectorAll(".cb").forEach(b=>b.onclick=()=>{ b.classList.toggle("on"); say(b.dataset.say); });

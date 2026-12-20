@@ -16430,12 +16430,15 @@ function PQWrite({it,x,done,en}){let[val,setVal]=(0,vn.useState)(""),[acc,setAcc
   LLh("form",{className:"pq-write",onSubmit:k=>{k.preventDefault();check()}},LLh("input",{className:"pq-input"+(x?x.ok?" ok":" no":""),lang:"it",value:val,disabled:!!x,autoComplete:"off",autoCapitalize:"off",spellCheck:!1,"aria-label":"Your answer",placeholder:"Scrivi qui…",onChange:k=>setVal(k.target.value)}),!x&&LLh("button",{className:"pq-cta small",disabled:!val.trim()},"Controlla")),
   (0,pi.jsx)(PQFb,{x,it,good:acc?"Giusto! Attento all'accento:":"Giusto!",bad:"Quasi! La risposta è:",line:x&&(!x.ok||acc)?it.answer:null}))}
 /* 5 / N: Metti in ordine (with a trap tile) */
-function PQOrder({it,x,done}){let tiles=(0,vn.useMemo)(()=>it.tiles.map((t,k)=>({t,k})),[it.id]),[o,setO]=(0,vn.useState)([]),need=it.target.split(/\s+/).length;
+function PQOrder({it,x,done}){let tiles=(0,vn.useMemo)(()=>it.tiles.map((t,k)=>({t,k})),[it.id]),[o,setO]=(0,vn.useState)([]),[shown,setShown]=(0,vn.useState)(!1),need=it.target.split(/\s+/).length;
+ /* stuck? show the sentence in the right order (counts as not right) */
+ let show=()=>{if(x)return;let used=[],n=it.target.split(/\s+/).map(w=>{let k=tiles.findIndex(q=>!used.includes(q.k)&&pqNorm(q.t)===pqNorm(w));if(k<0)k=tiles.findIndex(q=>!used.includes(q.k));used.push(k);return k});setO(n);setShown(!0);done(!1,null,!0);pqSay(it.say||it.target)};
  let add=k=>{if(x||o.includes(k))return;let n=[...o,k];setO(n);pqSay(tiles[k].t.replace(/[.,!?]/g,""));if(n.length===need){let g=n.map(q=>tiles[q].t).join(" ");setTimeout(()=>{done(pqNorm(g)===pqNorm(it.target));pqSay(it.say||it.target)},350)}};
  return LLh("div",{className:"pq-body"},LLh("h3",{className:"pq-h"},it.head),
-  LLh("div",{className:"pq-line"},o.length?o.map(k=>LLh("button",{key:k,type:"button",className:"pq-tile "+(x?x.ok?"ok":"no":""),disabled:!!x,onClick:()=>setO(o.filter(q=>q!==k))},tiles[k].t)):LLh("span",{className:"pq-hint"},"Tocca le parole in ordine")),
+  LLh("div",{className:"pq-line"},o.length?o.map(k=>LLh("button",{key:k,type:"button",className:"pq-tile "+(x?x.ok?"ok":shown?"":"no":""),disabled:!!x,onClick:()=>setO(o.filter(q=>q!==k))},tiles[k].t)):LLh("span",{className:"pq-hint"},"Tocca le parole in ordine")),
   LLh("div",{className:"pq-bank"},tiles.map(({t,k})=>LLh("button",{key:k,type:"button",className:"pq-tile"+(o.includes(k)?" ghost":""),disabled:!!x||o.includes(k),onClick:()=>add(k)},t))),
-  (0,pi.jsx)(PQFb,{x,it,bad:"Quasi! La frase giusta è:",line:x?it.target:null}))}
+  !x&&LLh("button",{type:"button",className:"pq-skip",onClick:show},"Show the answer"),
+  (0,pi.jsx)(PQFb,{x,it,bad:shown?"Ecco la frase giusta:":"Quasi! La frase giusta è:",line:x?it.target:null}))}
 /* 8: Trova l'errore */
 function PQError({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null);
  return LLh("div",{className:"pq-body"},LLh("h3",{className:"pq-h"},"Trova l'errore"),LLh("p",{className:"pq-en2 show"},"One word is wrong. Tap it."),
