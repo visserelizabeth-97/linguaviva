@@ -51,7 +51,9 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .chip.on{border-color:var(--ice-deep);color:var(--ice-deep)}
 .w{border-radius:4px;transition:background .15s;cursor:pointer}
 .w:active,.w.hl{background:rgba(127,184,207,.35)}
-.speaking{background:linear-gradient(transparent 62%,rgba(181,83,46,.18) 62%)}
+.speaking{background:none}
+.w.rd{background:rgba(196,97,47,.16);border-radius:6px;box-shadow:0 0 0 3px rgba(196,97,47,.16);-webkit-box-decoration-break:clone;box-decoration-break:clone;transition:background .12s}
+.speaking-all{color:#8a3a14;transition:color .2s}
 
 /* popover */
 .pop{position:fixed;z-index:50;background:var(--ink);color:#fff;border-radius:12px;padding:8px 12px;font-size:15px;line-height:1.3;
@@ -79,6 +81,12 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 /* warm-up cards */
 .vhint{font-size:15px;color:var(--muted);margin:-6px 0 14px}.vsaved{color:#2f6b3f;font-weight:700}
 .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 8px}
+.vcell{position:relative;min-width:0}.vcell>.vcard{display:block;width:100%}
+.vadd{position:absolute;left:50%;bottom:14px;transform:translate(-50%,4px);opacity:0;pointer-events:none;transition:opacity .25s ease .35s,transform .25s ease .35s;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;min-height:30px;padding:0 11px;border-radius:999px;border:1.5px solid var(--line,#e2d7c4);background:#fff;color:var(--ink,#1f1a15);font:600 12.5px/1 var(--sans,Inter,system-ui,sans-serif);cursor:pointer}
+.vadd svg{width:13px;height:13px}
+.vcell.on .vadd{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.vadd.done{border-color:#2f6b3f;background:#e3f0e3;color:#2f6b3f;cursor:default}
+.vcell.on .vback{justify-content:flex-start;padding-top:16px;gap:2px}.vcell .vback .vit{font-size:22px;white-space:nowrap}.vcell .vback .ven{font-size:15px}
 .vcard{position:relative;height:136px;border:0;padding:0;background:none;perspective:900px;-webkit-tap-highlight-color:transparent}
 .vin{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
 .vcard.on .vin{transform:rotateY(180deg)}
@@ -108,6 +116,10 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .dotbtn.seen::before{width:12px;height:12px;background:var(--accent);box-shadow:0 0 0 3px #fff,0 2px 8px rgba(0,0,0,.45)}
 .spotlabel{position:absolute;z-index:3;background:rgba(255,253,249,.97);color:var(--ink);border-radius:12px;padding:6px 11px 7px;font-size:13px;line-height:1.2;white-space:nowrap;box-shadow:0 4px 16px rgba(0,0,0,.28);pointer-events:none;transform:var(--t);animation:labin .18s ease-out both}
 .spotlabel b{display:block;font-family:var(--serif);font-size:17px;font-weight:600}
+.spotlabel{display:flex;align-items:center;gap:10px}.slt{display:block}.slt i{display:block}
+.sadd{pointer-events:auto;flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line,#e2d7c4);background:#fff;color:var(--ink,#1f1a15);font:600 18px/1 var(--sans,Inter,system-ui,sans-serif);display:grid;place-items:center;padding:0;cursor:pointer;position:relative}
+.sadd::before{content:"";position:absolute;inset:-8px}
+.sadd.done{border-color:#2f6b3f;background:#e3f0e3;color:#2f6b3f;font-size:15px;cursor:default}
 .spotlabel i{color:var(--muted)}
 @keyframes labin{from{opacity:0;transform:var(--t) scale(.9)}to{opacity:1;transform:var(--t)}}
 .spotcap{font-size:13px;color:var(--muted);margin:0 0 16px;line-height:1.4}
@@ -516,6 +528,9 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .qopt.abbt{min-height:60px;font-weight:500}
 .qopt.sel{background:#fff3ec;border-color:var(--accent)}
 .qopt.abbt.right{opacity:.6}
+.qopt.abbt.sel{background:#ebe8e3;border-color:#5f5953;color:#1f1a15}
+.qbody.qin{animation:qin .35s ease-out}@keyframes qin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.qbody.qin{animation:none}}
 /* I · Quale foto? */
 .fotos{display:grid;gap:12px;margin:14px 0 6px}
 .foto{position:relative;display:block;width:100%;height:150px;padding:0;border:3px solid transparent;border-radius:20px;overflow:hidden;background:#ddd;transition:opacity .2s,border-color .2s,transform .15s}
@@ -1343,6 +1358,12 @@ function say(text, el){
 }
 
 let sayQueue = 0;
+/* where each tappable word sits in the spoken text */
+function readMarks(p){
+  const txt = p.dataset.say || "", out = []; let at = 0;
+  p.querySelectorAll(".w").forEach(el=>{ const t = el.textContent, k = txt.indexOf(t, at); if(k >= 0){ out.push({ start:k, el }); at = k + t.length; } });
+  return out;
+}
 function sayAll(sec){
   if(!canSpeak) return;
   const ps = [...sec.querySelectorAll("[data-say]")];
@@ -1350,12 +1371,21 @@ function sayAll(sec){
   speechSynthesis.cancel();
   let i = 0;
   (function nextP(){
-    document.querySelectorAll(".speaking").forEach(x=>x.classList.remove("speaking"));
+    document.querySelectorAll(".speaking,.speaking-all").forEach(x=>x.classList.remove("speaking","speaking-all")); document.querySelectorAll(".w.rd").forEach(x=>x.classList.remove("rd"));
     if(run !== sayQueue || i >= ps.length) return;
     const p = ps[i++];
     const u = new SpeechSynthesisUtterance(p.dataset.say); u.lang = "it-IT"; u.rate = .88; if(itVoice) u.voice = itVoice;
     p.classList.add("speaking");
-    u.onend = u.onerror = nextP;
+    /* read along: the word being spoken lights up (word boundaries from the voice); voices without them tint the whole paragraph */
+    const marks = readMarks(p), t0 = setTimeout(()=>{ if(!p.dataset.rdOk) p.classList.add("speaking-all"); }, 700);
+    let curW = null;
+    u.onboundary = e => {
+      if(e.name && e.name!=="word") return;
+      p.dataset.rdOk = 1; p.classList.remove("speaking-all");
+      let hit = null; for(const m of marks){ if(m.start <= e.charIndex) hit = m; else break; }
+      if(hit && hit.el !== curW){ curW && curW.classList.remove("rd"); curW = hit.el; curW.classList.add("rd"); }
+    };
+    u.onend = u.onerror = () => { clearTimeout(t0); curW && curW.classList.remove("rd"); p.classList.remove("speaking-all"); delete p.dataset.rdOk; nextP(); };
     speechSynthesis.speak(u);
   })();
 }
@@ -1666,11 +1696,11 @@ function renderStep(i){
     el.innerHTML = `<div class="label">Prima di iniziare</div>
       <h2>Quattro parole</h2>
       <p class="vhint">Tocca le carte. <i>Tap the cards to see and hear the words.</i></p>
-      <div class="vgrid">${WARM.map((w,i)=>`<button class="vcard ${i===0?"wiggle":""}" data-v="${i}" style="--c1:${w.c[0]};--c2:${w.c[1]};--c3:${w.c[2]}" aria-label="${esc(w.it)}">
+      <div class="vgrid">${WARM.map((w,i)=>`<div class="vcell"><button class="vcard ${i===0?"wiggle":""}" data-v="${i}" style="--c1:${w.c[0]};--c2:${w.c[1]};--c3:${w.c[2]}" aria-label="${esc(w.it)}">
         <span class="vin">
           <span class="vface vfront">${FLAKE}<span class="vit">${esc(w.it)}</span><span class="vtap">${ICON.speak}Tocca</span></span>
           <span class="vface vback"><span class="vit" style="color:var(--ink)">${esc(w.it)}</span><span class="ven">${esc(w.en)}</span></span>
-        </span></button>`).join("")}</div>`;
+        </span></button>${inMyWords(w.it)?`<button type="button" class="vadd done" data-v="${i}" disabled>${ICON.check||"✓"} In My Words</button>`:`<button type="button" class="vadd" data-v="${i}" aria-label="Add ${esc(w.it)} to My Words">+ My Words</button>`}</div>`).join("")}</div>`;
   }
   else if(st.type==="question"){
     el.innerHTML = `<div class="q" style="margin-top:28px">
@@ -1681,7 +1711,7 @@ function renderStep(i){
         <div id="heldSlot"></div>
       </div>`;
   }
-  else if(st.type==="quiz"){ el.classList.add("qz"); el.innerHTML = (st.pre==="note" ? noteHTML() : "") + `<div class="qbody">${quizHTML(st, i)}</div>`; }
+  else if(st.type==="quiz"){ el.classList.add("qz"); const shut = noteShut(st, i); el.innerHTML = (st.pre==="note" ? noteHTML() : "") + `<div class="qbody"${shut?" hidden":""}>${quizHTML(st, i)}</div>`; }
   else if(st.type==="reveal" || st.type==="end"){ renderStepRest(st, el); }
   else if(st.type==="story"){
     const hasText = st.blocks.some(b=>b.k==="p");
@@ -2246,14 +2276,27 @@ function updateChrome(){
   if(!cta) return;
   cta.classList.toggle("onhero", onHero);
   goBtn.classList.toggle("ice", onHero);
-  const needsGuess = (st.type==="question" && S.guess==null) || (st.type==="quiz" && !quizDone(st, S.qa[S.step]));
+  const needsGuess = (st.type==="question" && S.guess==null) || (st.type==="quiz" && !noteShut(st, S.step) && !quizDone(st, S.qa[S.step]));
   const notRead = S.step > 0 && seenStep < S.step;
   cta.classList.toggle("hidden", needsGuess || notRead || st.type==="end");
   goBtn.innerHTML = (st.cta||"Continua") + ' <span aria-hidden="true">↓</span>';
 }
 
+/* Grammar Spotlight followed by a fox chat: the learner reads the spotlight, taps Continua, and the chat appears right under it (the spotlight stays on screen).
+   Other grammar questions sit under the spotlight straight away. */
+function noteShut(st, i){ return st.pre==="note" && st.q==="chat" && !noteOpen(i); }
+function noteOpen(i){ return !!((S.nopen && S.nopen[i]) || (S.qa && S.qa[i]!=null)); }
+function openNote(){
+  S.nopen = Object.assign({}, S.nopen, { [S.step]: 1 }); save();
+  const sec = document.querySelector(`section.step[data-i="${S.step}"]`), qb = sec && sec.querySelector(".qbody");
+  if(qb){ qb.hidden = false; qb.classList.add("qin"); }
+  SFX.next(); updateChrome();
+  const st = STEPS[S.step]; if(st.q==="chat") setTimeout(()=>say(st.turns[0].fox.it), 500);
+  if(qb) requestAnimationFrame(()=>{ const r = qb.getBoundingClientRect(), y = window.scrollY + Math.min(r.top - $("#top").offsetHeight - 16, r.bottom - window.innerHeight + 40); if(y <= window.scrollY) return; window.scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+}
 function next(){
   ac();
+  { const cur = STEPS[S.step]; if(cur && cur.type==="quiz" && noteShut(cur, S.step)){ openNote(); return; } }
   if(S.step >= STEPS.length-1) return;
   S.step++; S.total = STEPS.length; save(); logDay();
   const st = STEPS[S.step];
@@ -2265,7 +2308,7 @@ function next(){
   if(st.type==="reveal"){ SFX.reveal(); }
   else if(st.type==="end"){ $("#feed").classList.add("finished"); S.done = true; save(); saveCourse(LESSON.nextId || LESSON.id); SFX.done(); confetti(); }
   else SFX.next();
-  if(st.type==="quiz" && st.q==="chat") setTimeout(()=>say(st.turns[0].fox.it), 700);
+  if(st.type==="quiz" && st.q==="chat" && !noteShut(st, S.step)) setTimeout(()=>say(st.turns[0].fox.it), 700);
   stopSnowSoon();
   // the app scrolls for you
   requestAnimationFrame(()=>{
@@ -2287,20 +2330,21 @@ function wire(root){
     say(w.it);
     if(!c.classList.contains("on")){ c.classList.add("on"); SFX.pick(); }
     else { c.classList.remove("on"); SFX.tap(); }
-    const all = [...c.parentNode.querySelectorAll(".vcard")];
+    c.parentNode.classList.toggle("on", c.classList.contains("on"));
+    const all = [...c.closest(".vgrid").querySelectorAll(".vcard")];
     all.forEach(x=>x.classList.remove("wiggle"));
     const nextCard = all.find(x=>!x.classList.contains("on") && !x.dataset.seen && x!==c);
     c.dataset.seen = 1;
     if(nextCard) nextCard.classList.add("wiggle");
-    /* all four cards revealed: they go into My Words by themselves */
-    if(all.every(x=>x.dataset.seen) && !c.parentNode.dataset.saved){
-      c.parentNode.dataset.saved = 1;
-      let added = 0;
-      WARM.forEach(x=>{ if(!inMyWords(x.it) && addToMyWords(x.it, x.en, { kind:"word" })) added++; });
-      const hint = c.closest("section").querySelector(".vhint");
-      if(hint) hint.innerHTML = `<span class="vsaved">✓ Le trovi in My Words.</span> <i>You'll find them in My Words.</i>`;
-      if(added) toast(added === 1 ? "1 word added to My Words" : added + " words added to My Words");
-    }
+  });
+  /* the learner chooses which of the four words go into My Words */
+  root.querySelectorAll(".vadd").forEach(b=>b.onclick=e=>{
+    e.stopPropagation();
+    if(b.classList.contains("done")) return;
+    const w = WARM[+b.dataset.v];
+    addToMyWords(w.it, w.en, { kind:"word" });
+    b.classList.add("done"); b.disabled = true; b.innerHTML = `${ICON.check||"✓"} In My Words`; b.removeAttribute("aria-label");
+    SFX.pick(); toast("Added to My Words");
   });
   root.querySelectorAll(".dotbtn").forEach(d=>d.onclick=e=>{
     e.stopPropagation();
@@ -2310,8 +2354,13 @@ function wire(root){
     d.classList.add("seen");
     const lab = document.createElement("div"); lab.className = "spotlabel"; lab.dataset.s = i;
     lab.style.left = sp.x + "%"; lab.style.top = sp.y + "%"; lab.style.setProperty("--t", SIDE[sp.side||"t"]);
-    lab.innerHTML = `<b>${esc(sp.it)}</b><i>${esc(sp.en)}</i>`;
+    const have = inMyWords(sp.it);
+    lab.innerHTML = `<span class="slt"><b>${esc(sp.it)}</b><i>${esc(sp.en)}</i></span>` + (have
+      ? `<span class="sadd done" role="img" aria-label="In My Words">✓</span>`
+      : `<button type="button" class="sadd" aria-label="Add ${esc(sp.it)} to My Words">+</button>`);
     box.appendChild(lab);
+    const sb = lab.querySelector("button.sadd");
+    if(sb) sb.onclick = ev => { ev.stopPropagation(); addToMyWords(sp.it, sp.en, { kind:"word" }); sb.outerHTML = `<span class="sadd done" role="img" aria-label="In My Words">✓</span>`; SFX.pick(); toast("Added to My Words"); };
     box.querySelectorAll(".dotbtn.seen").length === SPOTS.length ? SFX.pick() : SFX.tap();
   });
   root.querySelectorAll(".bubble").forEach(b=>b.onclick=e=>{
@@ -2565,7 +2614,7 @@ $("#soundBtn").onclick = ()=>{ S.sound = !S.sound; save(); paintSound(); if(S.so
 $("#closeBtn").onclick = ()=>{ if(canSpeak) speechSynthesis.cancel(); if(S.view==="course") location.href = "../../?go=library"; else course(); };
 paintSound();
 /* a finished lesson opens fresh: questions reset, so it can be done again (finds and "done" are kept) */
-function restartLesson(){ S.step = 0; S.guess = null; S.qa = {}; seenStep = -1; save(); }
+function restartLesson(){ S.step = 0; S.guess = null; S.qa = {}; S.nopen = {}; seenStep = -1; save(); }
 if(S.done && S.step >= STEPS.length-1 && S.view!=="course") restartLesson();
 if(S.view==="course") course(); else lesson();
 if(S.step>0) setTimeout(()=>{ const last=document.querySelector(`[data-i="${S.step}"]`); if(last) window.scrollTo(0, last.getBoundingClientRect().top + scrollY - 70); }, 60);

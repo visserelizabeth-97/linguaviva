@@ -118,3 +118,11 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - At most 5 new core words per session; a word climbs at most 2 steps per session. Typing (Scrivi) is always the last step before a word is learned.
 - Variety (`pqVary`): no format more than ~30% of a session, at most 2 Abbina and 1 fox chat. Phrase sessions have one fox chat; a new "Come si dice…?" phrase question.
 - Fixes: «lavorare» no longer loses "la" in answer options; question headings in Inter; answer buttons size to their word.
+
+## Phrases + lesson tweaks (20 Dec 2026)
+- Phrases page (`LPhrases`): Practise phrases → Mix / Your phrases / Everyday phrases (`LPhPick`, also from Italian › Practise › Phrases). "Your phrases" (saved) and "Everyday phrases": 6 situations × 8 phrases (`LLSIT`: Saluti, Conoscersi, Al bar e al ristorante, In negozio, In giro, Quando non capisci) + the 24 expressions as "Modi di dire". Tap a situation → its phrases + "Play the scene" (a 3-turn fox chat, wrong replies from other situations, then 3 short questions).
+- Progress: `lingualecta:phprog` {phrase:{ok,no}}, learned at 3 right answers; scenes played in `lingualecta:scenes`. Practice uses phrases of played scenes plus the next scene; one fox chat per session at most. Phrase of the day comes from the next scene. Chat label is now "Parla con la volpe".
+- Matching exercise (app + lessons): a tapped word turns neutral grey, matched pairs green.
+- Ice Age lessons: a fox chat under a Grammar Spotlight appears only after Continua (the spotlight stays on screen); other grammar questions still sit under the spotlight straight away.
+- Warm-up "Quattro parole": no automatic adding; each flipped card has "+ My Words". Photo labels (spots) have a + button too.
+- Read aloud: the word being spoken is highlighted (voice word boundaries); voices without them tint the paragraph's text instead of the old band.
