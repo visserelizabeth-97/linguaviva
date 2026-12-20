@@ -103,7 +103,7 @@
 .lw-opt{grid-template-columns:40px 1fr 18px}
 .pq .pq-h{font-family:Inter,system-ui,sans-serif}
 .pq-opts:not(.col){display:flex;flex-wrap:wrap}
-.pq-opts:not(.col)>.pq-opt{flex:1 1 26%;min-width:fit-content;padding:8px 12px}
+.pq-opts:not(.col)>.pq-opt{flex:1 1 26%;min-width:fit-content;padding:8px 12px}.pq-term{display:flex;flex-direction:column;gap:4px;margin:14px 0 6px;font-family:Inter,system-ui,sans-serif}.pq-term .pq-tw{text-decoration:none}.pq-tk{font-size:15px;font-weight:600;color:#7a6d60}.pq-tw{font:700 27px/1.2 Inter,system-ui,sans-serif;letter-spacing:-.02em;color:#1f1a15}
 
 
 .gr-big{background:linear-gradient(110deg,#2f6aa8,#4f8fd0)!important;box-shadow:0 10px 22px rgba(47,106,168,.25)!important}
@@ -16324,7 +16324,7 @@ function pqWordItems(cards,all){
    if(st===0&&!small){group.push({c,r});continue}
    if(st===0||(st===1&&small)){let toks=ex.split(/\s+/),k=toks.findIndex(t=>pqNorm(t)===pqNorm(bare));if(k>=0){out.push({id,fmt:"tocca",source:"word",...r,ref:r,toks,ok:k,ask:`Quale parola vuol dire «${c.en}»?`,say:bare,en:c.sentenceEn});continue}}
    if(st===1){let sp=ex&&c.kind!=="phrase"?pqSplit(ex,bare):null;out.push(sp?{id,fmt:"ascolta",source:"word",ref:r,...r,line:ex,before:sp.before,after:sp.after,answer:sp.hit,options:li([sp.hit,...otherIt(c).map(pqBare).filter(w=>w&&!ex.toLowerCase().includes(w.toLowerCase())).slice(0,2)]),en:c.sentenceEn}
-     :(out.length%2?{id,fmt:"scegli",source:"word",ref:r,...r,ask:`Cosa vuol dire «${c.word}»?`,options:li([c.en,...otherEn(c).slice(0,2)]),answer:c.en,say:c.word}:{id,fmt:"ascolta",source:"word",ref:r,...r,line:c.word,answer:c.word,options:li([c.word,...otherIt(c).slice(0,2)]),en:c.en}));continue}
+     :(out.length%2?{id,fmt:"scegli",source:"word",ref:r,...r,ask:`Cosa vuol dire «${c.word}»?`,term:c.word,options:li([c.en,...otherEn(c).slice(0,2)]),answer:c.en,say:c.word}:{id,fmt:"ascolta",source:"word",ref:r,...r,line:c.word,answer:c.word,options:li([c.word,...otherIt(c).slice(0,2)]),en:c.en}));continue}
    if(st===2){let sp=ex?pqSplit(ex,bare):null;
      if(sp){out.push({id,fmt:"completa",source:"word",ref:r,...r,before:sp.before,after:sp.after,answer:sp.hit,options:li([sp.hit,...otherIt(c).map(pqBare).filter(w=>w&&!ex.toLowerCase().includes(w.toLowerCase())).slice(0,2)]),say:ex,en:c.sentenceEn,explain:`«${c.word}» = ${c.en}`});continue}
      out.push({id,fmt:"scegli",source:"word",ref:r,...r,ask:`Come si dice «${c.en}»?`,options:li([c.word,...otherIt(c).slice(0,2)]),answer:c.word,say:c.word});continue}
@@ -16398,10 +16398,10 @@ function PQChoice({it,x,done,en}){let[pk,setPk]=(0,vn.useState)(null),lis=it.fmt
  let st=o=>!x?"":pqNorm(o)===pqNorm(it.answer)?"right":o===pk?"wrong":"dim",full=it.before!==void 0&&(it.before||it.after);
  return LLh("div",{className:"pq-body"},
   lis&&LLh("div",{className:"pq-play"},LLh("button",{type:"button",className:"pq-playbig","aria-label":"Play",onClick:()=>pqSay(it.line,.85)},LLic("sound",40,2)),LLh("button",{type:"button",className:"pq-playslow",onClick:()=>pqSay(it.line,.55)},"slow")),
-  it.ask&&LLh("h3",{className:"pq-h",lang:"it"},it.ask),
+  it.term?LLh("h3",{className:"pq-term",lang:"it"},LLh("span",{className:"pq-tk"},it.tk||"Cosa vuol dire"),LLh("span",{className:"pq-tw"},it.term)):it.ask&&LLh("h3",{className:"pq-h",lang:"it"},it.ask),
   full&&(0,pi.jsx)(PQSent,{before:it.before,after:it.after,fill:x?it.answer:"",state:x?"ok":"",cue:it.cue}),
   (en||x)&&it.en&&LLh("p",{className:"pq-en2"},it.en),
-  LLh("div",{className:"pq-opts"+(it.fmt==="scegli"?" col":"")},it.options.map((o,k)=>LLh("button",{key:o+k,type:"button",className:"pq-opt "+st(o),disabled:!!x,onClick:()=>pick(o)},it.fmt==="scegli"&&LLh("span",{className:"pq-mk"},x&&st(o)==="right"?"✓":x&&st(o)==="wrong"?"✕":"ABC"[k]),o))),
+  LLh("div",{className:"pq-opts"+(it.fmt==="scegli"?" col":"")},it.options.map((o,k)=>LLh("button",{key:o+k,type:"button",className:"pq-opt "+st(o),disabled:!!x,onClick:()=>pick(o)},it.fmt==="scegli"&&LLh("span",{className:"pq-mk"},x&&st(o)==="right"?"✓":x&&st(o)==="wrong"?"✕":it.term?"":"ABC"[k]),o))),
   lis&&!x&&LLh("button",{type:"button",className:"pq-skip",onClick:()=>{done(!1,null,!0);pqSay(it.line)}},"I can't listen right now"),
   (0,pi.jsx)(PQFb,{x,it}))}
 /* 4: Abbina le coppie */
@@ -16608,9 +16608,9 @@ function llPhPools(){let sv=llPhrasesSaved(),mine=LLPH.filter(p=>sv.includes(p.i
 function llScene(S,ps){let g=llPhProg(),pick=(ps&&ps.length>=2?ps:llPhOrder(S.ph)).filter(p=>PQCUE[p.it]).slice(0,3),others=LLPH.filter(q=>q.sit!==S.id&&PQCUE[q.it]);
  return{id:"ph:scene:"+S.id+":"+pick.map(p=>p.it).join("|"),fmt:"chat",source:"phrase",scene:S.id,phrases:pick.map(p=>p.it),turns:pick.map(p=>({fox:{it:PQCUE[p.it][0],en:PQCUE[p.it][1]},opts:li([{it:p.it,en:p.en,ok:!0},...li(others).slice(0,2).map(q=>({it:q.it,en:q.en}))])})),end:S.end}}
 function llPhOne(p,f){let pool=LLPH.filter(q=>q.sit!==p.sit||q===p);
- if(f==="scegli"){let o=li(pool.filter(q=>q!==p&&q.en!==p.en)).slice(0,2).map(q=>q.it);return{id:"ph:s:"+p.it,fmt:"scegli",source:"phrase",phrase:p.it,ask:`Come si dice «${p.en}»?`,options:li([p.it,...o]),answer:p.it,say:p.it}}
+ if(f==="scegli"){let o=li(pool.filter(q=>q!==p&&q.en!==p.en)).slice(0,2).map(q=>q.it);return{id:"ph:s:"+p.it,fmt:"scegli",source:"phrase",phrase:p.it,ask:`Come si dice «${p.en}»?`,term:p.en,tk:"Come si dice",options:li([p.it,...o]),answer:p.it,say:p.it}}
  if(f==="ordina"){let t=p.it.split(/\s+/);if(t.length<2)f="significa";else return{id:"ph:o:"+p.it,fmt:"ordina",source:"phrase",phrase:p.it,tiles:li(t),target:p.it,head:p.en,answer:p.it,say:p.it}}
- if(f==="significa"){let o=li(pool.filter(q=>q!==p&&q.en!==p.en)).slice(0,2).map(q=>q.en);return{id:"ph:m:"+p.it,fmt:"scegli",source:"phrase",phrase:p.it,ask:`Cosa vuol dire «${p.it}»?`,options:li([p.en,...o]),answer:p.en,say:p.it}}
+ if(f==="significa"){let o=li(pool.filter(q=>q!==p&&q.en!==p.en)).slice(0,2).map(q=>q.en);return{id:"ph:m:"+p.it,fmt:"scegli",source:"phrase",phrase:p.it,ask:`Cosa vuol dire «${p.it}»?`,term:p.it,options:li([p.en,...o]),answer:p.en,say:p.it}}
  let cand=p.w.map(([t])=>llBare(t)).filter(t=>t.length>2),ans=cand.sort((a,b)=>b.length-a.length)[0]||llBare(p.w[0][0]),sp=pqSplit(p.it,ans)||{before:"",after:"",hit:ans};
  let others=li(LLPH.flatMap(q=>q.w.map(([t])=>llBare(t))).filter(x=>x.length>2&&x.toLowerCase()!==ans.toLowerCase())).filter((x,q,a)=>a.indexOf(x)===q).slice(0,2);
  return{id:"ph:a:"+p.it,fmt:"ascolta",source:"phrase",phrase:p.it,line:p.it,before:sp.before,after:sp.after,answer:sp.hit,options:li([sp.hit,...others]),en:p.en}}
