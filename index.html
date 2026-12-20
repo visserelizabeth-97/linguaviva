@@ -16352,10 +16352,10 @@ function pqConvert(it,n){
  if(!it||it.fmt)return it;
  let base={id:it.id,source:it.source||"grammar",stepId:it.stepId,mistakeId:it.mistakeId,prompt:it.prompt||it.sentence||"",answer:it.answer,en:it.en,explain:it.explain,word:it.word,wordStage:it.wordStage,seed:it.seed};
  if(it.word)base.ref={word:it.word,wordStage:it.wordStage,en:(it.seed&&it.seed.en)||""};
- if((it.type==="build"||it.kind==="build")&&it.tiles){let t=it.tiles.join(" ");return{...base,fmt:"ordina",tiles:li([...it.tiles,...(it.extra||[])]),target:t,head:it.en||"Metti in ordine.",answer:t}}
+ if((it.type==="build"||it.kind==="build")&&it.tiles){let t=it.tiles.join(" ");return{...base,fmt:"ordina",tiles:li([...it.tiles,...(it.extra||[]),...((it.extra||[]).length<2?pqTraps(it.tiles,2-(it.extra||[]).length,it.extra):[])]),target:t,head:it.en||"Metti in ordine.",answer:t}}
  let P=(base.prompt||"").replace(/^(Complete the sentence:|Which word is missing\?|Type the missing word:)\s*/,""),cue=(P.match(/\(([^)]*)\)\s*$/)||[])[1],bl=P.replace(/\s*\([^)]*\)\s*$/,"").split("___"),s=pqSentence(it),opts=(it.options||[]).filter(Boolean);
  if(bl.length===2&&opts.length){let wrong=opts.filter(o=>o!==it.answer&&!/\s/.test(o)),r=(n||0)%3;
-  if(s&&r===1&&wrong.length)return{...base,fmt:"ordina",tiles:li([...s.split(/\s+/),wrong[0]]),target:s,head:it.en||"Metti in ordine.",answer:s};
+  if(s&&r===1&&wrong.length)return{...base,fmt:"ordina",tiles:li([...s.split(/\s+/),wrong[0],...pqTraps(s.split(/\s+/),1,[wrong[0]])]),target:s,head:it.en||"Metti in ordine.",answer:s};
   if(s&&r===2&&wrong.length&&!/\s/.test(it.answer)){let bad=bl[0].trim().split(/\s+/).filter(Boolean),toks=[...bad,wrong[0],...bl[1].trim().split(/\s+/).filter(Boolean)];toks=toks.filter(Boolean);let k=bad.length;return{...base,fmt:"errore",toks,ok:k,fix:s}}
   return{...base,fmt:"completa",before:bl[0].trim(),after:bl[1].trim(),cue,options:li(opts.slice(0,3).includes(it.answer)?opts.slice(0,3):[it.answer,...opts.filter(o=>o!==it.answer).slice(0,2)]),say:s||void 0}}
  if(bl.length===2)return{...base,fmt:"scrivi",before:bl[0].trim(),after:bl[1].trim(),cue,alt:it.alt||[],say:s||void 0};
@@ -16609,9 +16609,27 @@ function llPhPools(){let sv=llPhrasesSaved(),mine=LLPH.filter(p=>sv.includes(p.i
 /* a fox scene: 3 turns from one situation, wrong answers come from other situations */
 function llScene(S,ps){let g=llPhProg(),pick=(ps&&ps.length>=2?ps:llPhOrder(S.ph)).filter(p=>PQCUE[p.it]).slice(0,3),others=LLPH.filter(q=>q.sit!==S.id&&PQCUE[q.it]);
  return{id:"ph:scene:"+S.id+":"+pick.map(p=>p.it).join("|"),fmt:"chat",source:"phrase",scene:S.id,phrases:pick.map(p=>p.it),turns:pick.map(p=>({fox:{it:PQCUE[p.it][0],en:PQCUE[p.it][1]},opts:li([{it:p.it,en:p.en,ok:!0},...li(others).slice(0,2).map(q=>({it:q.it,en:q.en}))])})),end:S.end}}
+/* Metti in ordine: wrong tiles that look right (another form of a word in the sentence), so order questions aren't too easy. Keeps the word's capital and its . ! ? so the first and last tiles don't give the answer away. */
+var LLTRAP={il:["la","lo"],la:["il","le"],lo:["il","la"],i:["le","gli"],le:["i","la"],gli:["i","le"],un:["una","uno"],una:["un","uno"],uno:["un","una"],al:["alla","allo"],alla:["al","alle"],del:["della","dei"],della:["del","delle"],nel:["nella","nei"],nella:["nel","nelle"],sul:["sulla"],in:["nel","a"],a:["al","in"],di:["da","del"],da:["di","dal"],per:["di","da"],con:["col","come"],non:["no","né"],no:["non"],"è":["e","sono"],e:["è","ed"],"c'è":["ci","c'era"],ci:["mi","ti"],mi:["me","ti"],ti:["te","mi"],me:["mi"],lo:["la","li"],che:["chi","cosa"],chi:["che"],come:["con","cosa"],sono:["è","siamo"],ho:["ha","hai"],ha:["ho","hanno"],hai:["ha","ho"],va:["vai","vado"],fa:["fai","faccio"],sei:["è","siete"],siamo:["sono","siete"],molto:["molta","molti"],tutto:["tutti","tutta"],buon:["buono","buona"],buono:["buona","buon"],bello:["bella","bel"],grazie:["grazia"],prego:["prega"],quanto:["quanta","quanti"],questo:["questa","questi"],quello:["quella","quel"]};
+function llTrapOf(w){let m=w.match(/^(.*?)([.!?,;:»]*)$/),core=m[1],tail=m[2],cap=/^[A-ZÀ-Ý]/.test(core),lw=core.toLowerCase(),out=[];
+ if(LLTRAP[lw])out.push(...LLTRAP[lw]);
+ else if(lw.length>2&&/^[a-zà-ù']+$/.test(lw)){
+  if(/iamo$/.test(lw))out.push(...li([lw.replace(/iamo$/,"ate"),lw.replace(/iamo$/,"ete")]));
+  else if(/[aeiou]i$/.test(lw)||/[àèéìòù]$/.test(lw)){}
+  else if(/o$/.test(lw))out.push(lw.slice(0,-1)+"a",lw.slice(0,-1)+"i");
+  else if(/a$/.test(lw))out.push(lw.slice(0,-1)+"e",lw.slice(0,-1)+"o");
+  else if(/e$/.test(lw))out.push(lw.slice(0,-1)+"i",lw.slice(0,-1)+"a");
+  else if(/i$/.test(lw))out.push(lw.slice(0,-1)+"e",lw.slice(0,-1)+"o")}
+ return out.map(t=>(cap?t.charAt(0).toUpperCase()+t.slice(1):t)+tail)}
+function pqTraps(words,n,have){let seen=new Set([...words,...(have||[])].map(pqNorm)),out=[],cand=[];
+ words.forEach((w,i)=>llTrapOf(w).forEach((t,j)=>cand.push({t,i,j})));
+ /* one per word first, starting with the first and last word (they carry the capital and the !), then the rest */
+ let order=li(cand).sort((a,b)=>a.j-b.j||(+(b.i===0||b.i===words.length-1))-(+(a.i===0||a.i===words.length-1))),used=new Set;
+ for(let pass=0;pass<2&&out.length<n;pass++)for(let c of order){if(out.length>=n)break;if(pass===0&&used.has(c.i))continue;let k=pqNorm(c.t);if(!k||seen.has(k))continue;seen.add(k);used.add(c.i);out.push(c.t)}
+ return out}
 function llPhOne(p,f){let pool=LLPH.filter(q=>q.sit!==p.sit||q===p);
  if(f==="scegli"){let o=li(pool.filter(q=>q!==p&&q.en!==p.en)).slice(0,2).map(q=>q.it);return{id:"ph:s:"+p.it,fmt:"scegli",source:"phrase",phrase:p.it,ask:`Come si dice «${p.en}»?`,term:p.en,tk:"Come si dice",options:li([p.it,...o]),answer:p.it,say:p.it}}
- if(f==="ordina"){let t=p.it.split(/\s+/);if(t.length<2)f="significa";else return{id:"ph:o:"+p.it,fmt:"ordina",source:"phrase",phrase:p.it,tiles:li(t),target:p.it,head:p.en,answer:p.it,say:p.it}}
+ if(f==="ordina"){let t=p.it.split(/\s+/);if(t.length<2)f="significa";else return{id:"ph:o:"+p.it,fmt:"ordina",source:"phrase",phrase:p.it,tiles:li([...t,...pqTraps(t,t.length>=4?3:2)]),target:p.it,head:p.en,answer:p.it,say:p.it}}
  if(f==="significa"){let o=li(pool.filter(q=>q!==p&&q.en!==p.en)).slice(0,2).map(q=>q.en);return{id:"ph:m:"+p.it,fmt:"scegli",source:"phrase",phrase:p.it,ask:`Cosa vuol dire «${p.it}»?`,term:p.it,options:li([p.en,...o]),answer:p.en,say:p.it}}
  let cand=p.w.map(([t])=>llBare(t)).filter(t=>t.length>2),ans=cand.sort((a,b)=>b.length-a.length)[0]||llBare(p.w[0][0]),sp=pqSplit(p.it,ans)||{before:"",after:"",hit:ans};
  let others=li(LLPH.flatMap(q=>q.w.map(([t])=>llBare(t))).filter(x=>x.length>2&&x.toLowerCase()!==ans.toLowerCase())).filter((x,q,a)=>a.indexOf(x)===q).slice(0,2);
@@ -16734,7 +16752,7 @@ function llGItems(S){let out=[],ch=S.choices||[];
  (S.rows||[]).forEach((r,k)=>{let say=[r.a,r.ok,r.b].join(" ").replace(/\s+/g," ").replace(/\s+([.,!?])/g,"$1").trim(),bad=ch.filter(c=>c!==r.ok);
   out.push({id:`g:${S.id}:c${k}`,fmt:"completa",source:"grammar",noMistake:!0,gstep:S.id,before:r.a,after:r.b,answer:r.ok,options:li(ch.slice()),en:r.en,say});
   if(bad.length){let A=r.a.split(/\s+/).filter(Boolean),B=r.b.split(/\s+/).filter(Boolean),w=bad[k%bad.length],toks=[...A,A.length?w:w.charAt(0).toUpperCase()+w.slice(1),...B];out.push({id:`g:${S.id}:e${k}`,fmt:"errore",source:"grammar",noMistake:!0,gstep:S.id,toks,ok:A.length,fix:say,en:r.en})}});
- if(S.order){let o=S.order,t=o.words.join(" ");out.push({id:`g:${S.id}:o`,fmt:"ordina",source:"grammar",noMistake:!0,gstep:S.id,tiles:li([...o.words,o.trap]),target:t,head:o.head,answer:t,say:t})}
+ if(S.order){let o=S.order,t=o.words.join(" ");out.push({id:`g:${S.id}:o`,fmt:"ordina",source:"grammar",noMistake:!0,gstep:S.id,tiles:li([...o.words,o.trap,...pqTraps(o.words,1,[o.trap])]),target:t,head:o.head,answer:t,say:t})}
  if(S.chat)out.push({id:`g:${S.id}:chat`,fmt:"chat",source:"grammar",noMistake:!0,gstep:S.id,turns:S.chat,end:{it:"Bravo! Te lo ricordi bene.",en:"Well done! You remember it well."}});
  return out}
 /* weakest met steps first (a brand-new learner practises the first step of the path) */
