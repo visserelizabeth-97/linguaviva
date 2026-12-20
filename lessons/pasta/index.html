@@ -747,6 +747,34 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .pkm{position:absolute;top:4px;right:6px;font-style:normal;font-weight:700;font-size:13px}
 .pkc.right .pkm{color:#2f7a3b}.pkc.wrong .pkm{color:#c4452f}
 .pkcount{text-align:center;font-weight:700;color:var(--muted);margin:4px 0 0;min-height:1em}
+
+/* practice after the lesson */
+.proffer{margin:18px 0 8px;background:#fffdf9;border:1px solid var(--line);border-radius:24px;padding:18px 18px 16px;text-align:center;box-shadow:0 10px 26px rgba(90,60,20,.10);animation:ptin .5s ease both}
+.proffer.gone{display:none}
+.proffer h3{font-family:var(--serif);font-size:26px;margin:6px 0 4px}
+.prsub{margin:0 0 14px;color:var(--ink)}
+.prsub span{display:block;color:var(--muted);font-size:14px;font-style:italic;margin-top:3px}
+.proffer .go{width:100%;margin-top:8px}
+.go.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
+.prfox{display:flex;align-items:center;justify-content:center;gap:10px}
+.prfox .foximg{width:52px;height:52px}
+.prfox.big .foximg{width:84px;height:84px}
+.prfox .bubble{margin:0}
+body.prop{overflow:hidden}
+.prbox{position:fixed;inset:0;z-index:60;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:fade .25s ease both}
+.prbox[hidden]{display:none}
+.prtop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:var(--paper);max-width:480px;margin:0 auto}
+.prtop .bar{flex:1;height:10px;border-radius:99px;background:#eadfcf;overflow:hidden}
+.prtop .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e8a25a,#b5532e);transition:width .35s ease}
+.prn{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.prbody{max-width:480px;margin:0 auto;padding:10px 20px 40px}
+.prbody .go{width:100%;margin-top:16px}
+.prterm{font-family:var(--serif);font-size:32px;font-weight:600;text-align:center;margin:18px 0 16px}
+.prend{text-align:center;padding-top:30px}
+.prend h2{font-family:var(--serif);font-size:34px;margin:10px 0 2px}
+.prscore{font-size:20px;margin:0 0 8px;color:var(--muted)}
+.prscore b{font-size:44px;color:var(--ink);font-family:var(--serif)}
+.go.ghost{text-decoration:none}
 </style>
 </head>
 <body>
@@ -1604,6 +1632,173 @@ function ptl(items){
     </div>`).join("")}</div>`;
 }
 
+/* ============================================================
+   PRACTICE AFTER A LESSON (20 Dec 2026): words, grammar and sentences from this lesson,
+   one or two rounds of 7 mixed questions; "No, grazie" goes straight on to the next lesson.
+   ============================================================ */
+const PRACTICE = {"marcopolo": {"words": [["la pasta", "pasta"], ["il viaggio", "the journey"], ["il mercante", "the merchant"], ["la leggenda", "the legend"], ["il libro", "the book"], ["la nave", "the ship"], ["il mondo", "the world"], ["il nome", "the name"]], "sents": [{"it": "Questa storia è una leggenda.", "en": "This story is a legend.", "gap": "leggenda", "opts": ["leggenda", "ricetta", "città"]}, {"it": "Un mercante torna a casa dopo un viaggio lunghissimo.", "en": "A merchant comes home after a very long journey.", "gap": "viaggio", "opts": ["viaggio", "libro", "nome"]}, {"it": "La pasta non ha un solo inventore.", "en": "Pasta doesn't have just one inventor.", "gap": "inventore", "opts": ["inventore", "ingrediente", "piatto"]}, {"it": "In Cina le persone mangiano i noodles da tanto tempo.", "en": "In China people have been eating noodles for a long time.", "gap": "tempo", "opts": ["tempo", "mare", "sole"]}], "order": [{"it": "La storia è una leggenda.", "en": "The story is a legend."}, {"it": "Marco Polo torna a Venezia.", "en": "Marco Polo comes back to Venice.", "trap": "tornano"}], "gram": [{"a": "Marco Polo", "b": "partito nel 1271.", "ok": "è", "choices": ["è", "ha"], "en": "Marco Polo left in 1271.", "why": "Partire takes essere: è partito."}, {"a": "Marco Polo", "b": "portato la pasta? No!", "ok": "ha", "choices": ["è", "ha"], "en": "Did Marco Polo bring pasta? No!", "why": "Portare takes avere: ha portato."}, {"a": "", "b": "leggenda è nata nel 1929.", "ok": "La", "choices": ["Il", "La"], "en": "The legend was born in 1929.", "why": "Leggenda is feminine: la."}, {"a": "", "b": "viaggio è lunghissimo.", "ok": "Il", "choices": ["Il", "La"], "en": "The journey is very long.", "why": "Viaggio is masculine: il."}]}, "napoli": {"words": [["la foglia", "the leaf"], ["la macchina", "the machine"], ["la strada", "the street"], ["le mani", "the hands"], ["la verdura", "vegetables"], ["il re", "the king"], ["le dita", "the fingers"], ["il sole", "the sun"]], "sents": [{"it": "I napoletani mangiano tanta verdura.", "en": "The people of Naples eat lots of vegetables.", "gap": "verdura", "opts": ["verdura", "carne", "pasta"]}, {"it": "La pasta secca dura tanto tempo.", "en": "Dried pasta lasts a long time.", "gap": "secca", "opts": ["secca", "fresca", "calda"]}, {"it": "Mangiano la pasta per strada, con le mani.", "en": "They eat pasta in the street, with their hands.", "gap": "mani", "opts": ["mani", "piedi", "orecchie"]}, {"it": "Il re mangiava i maccheroni con le dita.", "en": "The king ate macaroni with his fingers.", "gap": "dita", "opts": ["dita", "forchette", "mani"]}], "order": [{"it": "La pasta asciuga al sole.", "en": "The pasta dries in the sun."}, {"it": "Il re mangia con le dita.", "en": "The king eats with his fingers.", "trap": "mangiano"}], "gram": [{"a": "I napoletani", "b": "la verdura.", "ok": "mangiano", "choices": ["mangia", "mangiano"], "en": "The people of Naples eat vegetables.", "why": "Many people: mangiano."}, {"a": "Il re", "b": "con le dita.", "ok": "mangia", "choices": ["mangia", "mangiano"], "en": "The king eats with his fingers.", "why": "One person: mangia."}, {"a": "", "b": "strade sono strette.", "ok": "Le", "choices": ["I", "Le"], "en": "The streets are narrow.", "why": "Strade: feminine and many: le."}, {"a": "", "b": "napoletani amano la pasta.", "ok": "I", "choices": ["I", "Le"], "en": "The people of Naples love pasta.", "why": "Napoletani: masculine and many: i."}]}, "forme": {"words": [["la forma", "the shape"], ["il sugo", "the sauce"], ["la farfalla", "the butterfly"], ["l'orecchio", "the ear"], ["corto", "short"], ["lungo", "long"], ["piccolo", "small"], ["il brodo", "broth"]], "sents": [{"it": "Ogni forma ha il suo nome.", "en": "Every shape has its own name.", "gap": "nome", "opts": ["nome", "sugo", "mare"]}, {"it": "La pasta corta va bene con un sugo denso.", "en": "Short pasta goes well with a thick sauce.", "gap": "denso", "opts": ["denso", "leggero", "freddo"]}, {"it": "La pasta piccola è perfetta nel brodo.", "en": "Small pasta is perfect in broth.", "gap": "brodo", "opts": ["brodo", "forno", "mare"]}, {"it": "In Italia ci sono più di 300 tipi di pasta.", "en": "In Italy there are more than 300 kinds of pasta.", "gap": "tipi", "opts": ["tipi", "nomi", "piatti"]}], "order": [{"it": "Le stelline sono piccolissime.", "en": "Stelline are tiny."}, {"it": "Io preferisco gli spaghetti.", "en": "I prefer spaghetti.", "trap": "preferisci"}], "gram": [{"a": "La pasta è", "b": ".", "ok": "corta", "choices": ["corto", "corta"], "en": "The pasta is short.", "why": "Pasta is feminine: corta."}, {"a": "Il sugo è", "b": ".", "ok": "denso", "choices": ["denso", "densa"], "en": "The sauce is thick.", "why": "Sugo is masculine: denso."}, {"a": "Le orecchiette sono", "b": ".", "ok": "piccole", "choices": ["piccoli", "piccole"], "en": "Orecchiette are small.", "why": "Feminine and many: piccole."}, {"a": "Gli spaghetti sono", "b": ".", "ok": "lunghi", "choices": ["lunghi", "lunghe"], "en": "Spaghetti is long.", "why": "Masculine and many: lunghi."}]}, "carbonara": {"words": [["l'uovo", "the egg"], ["il formaggio", "the cheese"], ["il pepe", "the pepper"], ["la padella", "the frying pan"], ["la pentola", "the pot"], ["il sale", "the salt"], ["la ciotola", "the bowl"], ["la panna", "cream"]], "sents": [{"it": "Quando l'acqua bolle, aggiungi il sale.", "en": "When the water boils, add the salt.", "gap": "sale", "opts": ["sale", "sole", "pane"]}, {"it": "In una ciotola sbatti le uova con il pecorino.", "en": "In a bowl, beat the eggs with the pecorino.", "gap": "uova", "opts": ["uova", "mani", "foglie"]}, {"it": "Taglia il guanciale a pezzetti.", "en": "Cut the guanciale into small pieces.", "gap": "guanciale", "opts": ["guanciale", "formaggio", "pane"]}, {"it": "Servi subito: buon appetito!", "en": "Serve straight away: enjoy your meal!", "gap": "subito", "opts": ["subito", "domani", "tardi"]}], "order": [{"it": "Metti la pasta nella padella.", "en": "Put the pasta in the pan.", "trap": "mette"}, {"it": "Niente panna nella carbonara!", "en": "No cream in carbonara!"}], "gram": [{"a": "", "b": "il sale nell'acqua.", "ok": "Metti", "choices": ["Metti", "Mette"], "en": "Put the salt in the water.", "why": "Telling someone (tu) what to do: metti."}, {"a": "", "b": "il fuoco!", "ok": "Spegni", "choices": ["Spegni", "Spegne"], "en": "Turn off the heat!", "why": "Tu: spegni."}, {"a": "", "b": "uova sono nella ciotola.", "ok": "Le", "choices": ["Gli", "Le"], "en": "The eggs are in the bowl.", "why": "Un uovo, ma due uova: le uova."}, {"a": "", "b": "pepe è nero.", "ok": "Il", "choices": ["Il", "La"], "en": "The pepper is black.", "why": "Pepe is masculine: il."}]}};
+const PR = { round:0, q:[], i:0, ok:0, a:null };
+function prShuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function prPick(arr, round, n){ if(!arr.length) return []; const out = []; for(let k=0;k<n;k++) out.push(arr[(round*n + k) % arr.length]); return out; }
+/* a wrong tile that looks right: another ending of one of the sentence's own words */
+function prTrap(words){
+  const w = words.map(x=>x.replace(/[.,!?:;]+$/,"")).filter(x=>x.length>3)[0] || words[0];
+  const tail = words.find(x=>x.startsWith(w)) ? (words.find(x=>x.startsWith(w)).match(/[.,!?:;]+$/)||[""])[0] : "";
+  const swap = { o:"a", a:"e", e:"i", i:"e" }, last = w.slice(-1).toLowerCase();
+  return swap[last] ? w.slice(0,-1) + swap[last] + tail : w + "e";
+}
+/* one round: seven different formats, never the same twice in a row */
+function prRound(round){
+  const P = PRACTICE[LESSON.id], W = prShuffle(P.words), r = round;
+  const ws = prPick(W, 0, 4), others = W.filter(w=>!ws.includes(w));
+  const sent = prPick(P.sents, r, 2), gram = prPick(P.gram, r, 2), ord = prPick(P.order, r, 1)[0];
+  const w1 = others[0] || W[4 % W.length], w2 = others[1] || W[5 % W.length];
+  const wrongEn = w => prShuffle(P.words.filter(x=>x!==w)).slice(0,2).map(x=>x[1]);
+  const wrongIt = w => prShuffle(P.words.filter(x=>x!==w)).slice(0,2).map(x=>x[0]);
+  const qs = [
+    { f:"abbina", pairs:ws, order:prShuffle([0,1,2,3]) },
+    { f:"completa", s:sent[0] },
+    { f:"significa", w:w1, opts:prShuffle([w1[1], ...wrongEn(w1)]) },
+    { f:"grammar", g:gram[0] },
+    { f:"ordina", s:ord, tiles:prShuffle([...ord.it.split(/\s+/), ...(ord.trap ? [ord.trap] : [prTrap(ord.it.split(/\s+/))])]) },
+    { f:"ascolta", s:sent[1] },
+    { f:"comesidice", w:w2, opts:prShuffle([w2[0], ...wrongIt(w2)]) }
+  ];
+  /* round 2: same seven formats, another order */
+  return r ? [qs[3], qs[0], qs[5], qs[1], qs[6], qs[4], qs[2]] : qs;
+}
+function practiceOffer(){
+  if(!PRACTICE[LESSON.id]) return "";
+  return `<div class="proffer" id="prOffer">
+    <div class="prfox"><img class="foximg" src="${FOX_SRC}" alt=""><div class="bubble plain">Ripassiamo?</div></div>
+    <h3>Ripassa la lezione</h3>
+    <p class="prsub">Parole, grammatica e frasi di questa lezione.<span>Practise the words, grammar and sentences from this lesson: one or two short rounds.</span></p>
+    <button class="go nudge" id="prYes">Sì, ripassiamo!</button>
+    <button class="go ghost" id="prNo">No, grazie <span class="arr" aria-hidden="true">→</span></button>
+  </div>`;
+}
+function showAfterNext(scroll){
+  const off = $("#prOffer"); if(off) off.classList.add("gone");
+  const nx = $("#afterNext"); if(!nx) return; nx.hidden = false;
+  if(LESSON.last){ nx.innerHTML = completeHTML(); wire(nx); if(allDone()) setTimeout(()=>{ SFX.reveal(); confetti(); say("Corso completato! Congratulazioni!"); }, 500); }
+  if(scroll) setTimeout(()=>{ const y = nx.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6; scrollTo({ top:y, behavior:"smooth" }); }, 80);
+}
+function prStart(round){
+  PR.round = round; PR.q = prRound(round); PR.i = 0; PR.ok = 0; PR.a = null;
+  let el = $("#prBox");
+  if(!el){ el = document.createElement("div"); el.id = "prBox"; el.className = "prbox"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Ripassa la lezione"); document.body.appendChild(el); }
+  document.body.classList.add("prop"); el.hidden = false; prDraw();
+}
+function prClose(){ const el = $("#prBox"); if(el) el.hidden = true; document.body.classList.remove("prop"); if(canSpeak) speechSynthesis.cancel(); }
+function prHead(){
+  const n = PR.q.length, pct = Math.round(100 * PR.i / n);
+  return `<div class="prtop"><button class="iconbtn" id="prX" aria-label="Chiudi">${ICON.close}</button><div class="bar"><i style="width:${Math.max(pct,3)}%"></i></div><span class="prn">${PR.round ? "Giro 2" : "Giro 1"}</span></div>`;
+}
+function prDraw(){
+  const el = $("#prBox"), q = PR.q[PR.i], a = PR.a;
+  if(!q){ return prEnd(); }
+  const done = a!=null && (q.f!=="abbina" || a.m.length===4) && (q.f!=="ordina" || a.o.length===q.tiles.length - 1);
+  let body = "";
+  const cls = (k, ok) => a==null ? "" : (k===ok ? "right" : (k===a ? "wrong" : "dim"));
+  if(q.f==="abbina"){
+    const m = (a && a.m) || [], sel = PR.sel, bad = PR.bad;
+    const t = (side,k,label)=>`<button class="qopt abbt ${m.includes(k)?"right":(bad && bad[side]===k?"wrong":(sel && sel.side===side && sel.k===k?"sel":""))}" data-pab="${side}" data-k="${k}" ${m.includes(k)?"disabled":""}>${esc(label)}</button>`;
+    body = `<h3 class="qtitle">Abbina le coppie</h3><p class="en" style="display:block">Match the words.</p>
+      <div class="abb"><div>${q.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${q.order.map(k=>t("en",k,q.pairs[k][1])).join("")}</div></div>`;
+  }
+  else if(q.f==="completa" || q.f==="ascolta"){
+    const s = q.s, parts = s.it.split(s.gap), opts = q.opts || (q.opts = prShuffle(s.opts)), ok = opts.indexOf(s.gap);
+    body = (q.f==="ascolta" ? `<h3 class="qtitle">Ascolta e scegli</h3><div class="playrow"><button class="playbig js-prplay" data-t="${esc(s.it)}" aria-label="Ascolta">${ICON.soundOn}</button><button class="playslow js-prplay" data-t="${esc(s.it)}" data-slow="1">slow</button></div>`
+                             : `<h3 class="qtitle">Completa la frase</h3>`) +
+      `<p class="qsent ${q.f==="ascolta"?"c":""}">${esc(parts[0])}<span class="blank ${a!=null?"ok":""}">${a!=null?esc(s.gap):"&nbsp;"}</span>${esc(parts.slice(1).join(s.gap))}</p>
+       <p class="en" style="display:block${q.f==="ascolta"?";text-align:center":""}">${esc(s.en)}</p>
+       <div class="choices ${q.f==="ascolta"?"col":""}">${opts.map((o,k)=>`<button class="qopt ${a==="skip"?(k===ok?"right":"dim"):cls(k,ok)}" data-po="${k}" ${a!=null?"disabled":""}>${esc(o)}</button>`).join("")}</div>
+       ${q.f==="ascolta" && a==null ? `<button class="qskip" id="prSkip">I can't listen right now</button>` : ""}`;
+    q.ok = ok;
+  }
+  else if(q.f==="significa" || q.f==="comesidice"){
+    const it = q.f==="significa", ok = q.opts.indexOf(it ? q.w[1] : q.w[0]);
+    body = `<h3 class="qtitle">${it ? "Cosa vuol dire?" : "Come si dice?"}</h3>
+      <p class="prterm" ${it?`data-say="${esc(q.w[0])}"`:""}>${esc(it ? q.w[0] : q.w[1])}</p>
+      <div class="choices col">${q.opts.map((o,k)=>`<button class="qopt ${cls(k,ok)}" data-po="${k}" ${a!=null?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
+    q.ok = ok;
+  }
+  else if(q.f==="grammar"){
+    const g = q.g, ok = g.choices.indexOf(g.ok);
+    body = `<h3 class="qtitle">Quale va bene?</h3>
+      <p class="qsent">${esc(g.a)} <span class="blank ${a!=null?"ok":""}" style="min-width:70px">${a!=null?esc(g.ok):"&nbsp;"}</span> ${esc(g.b)}</p>
+      <p class="en" style="display:block">${esc(g.en)}</p>
+      <div class="choices two">${g.choices.map((c,k)=>`<button class="qopt ${cls(k,ok)}" data-po="${k}" ${a!=null?"disabled":""}>${esc(c)}</button>`).join("")}</div>`;
+    q.ok = ok;
+  }
+  else if(q.f==="ordina"){
+    const o = (a && a.o) || [], need = q.tiles.length - 1, full = o.length===need;
+    const right = full && o.map(k=>q.tiles[k]).join(" ")===q.s.it;
+    body = `<h3 class="qtitle">Metti in ordine</h3><p class="en" style="display:block">${esc(q.s.en)}</p>
+      <div class="ordline">${o.length ? o.map(k=>`<button class="tile ${full?(right?"ok":"no"):""}" data-pt="${k}" data-placed="1" ${full?"disabled":""}>${esc(q.tiles[k])}</button>`).join("") : `<span class="ordhint">Tocca le parole in ordine</span>`}</div>
+      <div class="bank">${q.tiles.map((t,k)=>`<button class="tile ${o.includes(k)?"ghost":""}" data-pt="${k}" ${o.includes(k)||full?"disabled":""}>${esc(t)}</button>`).join("")}</div>`;
+    q.right = right;
+  }
+  let fb = "";
+  if(done){
+    const right = q.f==="abbina" ? true : q.f==="ordina" ? q.right : (a==="skip" ? null : a===q.ok);
+    const line = q.f==="abbina" ? q.pairs.map(x=>x[0]+" = "+x[1]).join(" · ") : q.f==="ordina" ? q.s.it : q.f==="grammar" ? (q.g.a + " " + q.g.ok + " " + q.g.b).replace(/\s+([.,!?])/g,"$1").trim() : (q.f==="completa"||q.f==="ascolta") ? q.s.it : q.f==="significa" ? q.w[0] + " = " + q.w[1] : q.w[1] + " = " + q.w[0];
+    fb = `<div class="qfb ${right===null?"skip":right?"good":"bad"}"><b>${right===null?"Nessun problema!":right?"Giusto!":"Quasi! Ecco:"}</b><p class="p">${esc(line)}</p>${q.f==="grammar" && q.g.why ? `<p class="en" style="display:block">${esc(q.g.why)}</p>` : ""}</div>
+      <button class="go" id="prNext">${PR.i < PR.q.length-1 ? "Continua" : "Fine del giro"} <span aria-hidden="true">→</span></button>`;
+  }
+  el.innerHTML = prHead() + `<div class="prbody">${body}${fb}</div>`;
+  prWire(el);
+}
+function prAnswer(v){
+  const q = PR.q[PR.i]; if(PR.a!=null) return;
+  PR.a = v;
+  if(v!=="skip"){ if(v===q.ok){ PR.ok++; SFX.pick(); } else SFX.tap(); }
+  if(q.f==="completa"||q.f==="ascolta") say(q.s.it); else if(q.f==="grammar") say((q.g.a+" "+q.g.ok+" "+q.g.b).trim()); else if(q.f==="comesidice") say(q.w[0]); else if(q.f==="significa") say(q.w[0]);
+  prDraw();
+}
+function prWire(el){
+  el.querySelector("#prX").onclick = ()=>{ prClose(); showAfterNext(true); };
+  el.querySelectorAll("[data-po]").forEach(b=>b.onclick=()=>prAnswer(+b.dataset.po));
+  el.querySelectorAll(".js-prplay").forEach(b=>b.onclick=()=>{ if(!canSpeak) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(b.dataset.t); u.lang="it-IT"; u.rate = b.dataset.slow ? .6 : .88; if(itVoice) u.voice = itVoice; speechSynthesis.speak(u); });
+  const sk = el.querySelector("#prSkip"); if(sk) sk.onclick = ()=>prAnswer("skip");
+  const q = PR.q[PR.i];
+  if(q && q.f==="ascolta" && PR.a==null && !q.played){ q.played = true; setTimeout(()=>{ const b = el.querySelector(".js-prplay"); if(b) b.click(); }, 400); }
+  if(q && (q.f==="significa") && PR.a==null && !q.played){ q.played = true; setTimeout(()=>say(q.w[0]), 300); }
+  el.querySelectorAll("[data-pab]").forEach(b=>b.onclick=()=>{
+    const side = b.dataset.pab, k = +b.dataset.k, a = PR.a || { m:[] };
+    if(a.m.includes(k)) return; PR.bad = null;
+    if(!PR.sel || PR.sel.side===side){ PR.sel = { side, k }; SFX.tap(); if(side==="it") say(q.pairs[k][0]); }
+    else if(PR.sel.k===k){ a.m.push(k); PR.sel = null; SFX.pick(); say(q.pairs[k][0]); PR.a = a; if(a.m.length===4) PR.ok++; }
+    else { PR.bad = { [PR.sel.side]:PR.sel.k, [side]:k }; PR.sel = null; SFX.tap(); setTimeout(()=>{ PR.bad = null; prDraw(); }, 700); }
+    PR.a = a; prDraw();
+  });
+  el.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{
+    const k = +b.dataset.pt, a = PR.a || { o:[] }, need = q.tiles.length - 1;
+    if(b.dataset.placed){ a.o = a.o.filter(x=>x!==k); }
+    else if(!a.o.includes(k) && a.o.length < need){ a.o.push(k); say(q.tiles[k].replace(/[.,!?]/g,"")); }
+    PR.a = a;
+    if(a.o.length===need){ const right = a.o.map(x=>q.tiles[x]).join(" ")===q.s.it; if(right){ PR.ok++; SFX.pick(); } else SFX.tap(); setTimeout(()=>say(q.s.it), 350); }
+    prDraw();
+  });
+  const nx = el.querySelector("#prNext"); if(nx) nx.onclick = ()=>{ PR.i++; PR.a = null; PR.sel = null; SFX.next(); prDraw(); el.scrollTop = 0; };
+  const a1 = el.querySelector("#prAgain"); if(a1) a1.onclick = ()=>{ SFX.next(); prStart(1); };
+  const go = el.querySelector("#prGo"); if(go) go.onclick = ()=>{ prClose(); if(LESSON.last){ showAfterNext(true); } else { SFX.next(); openLesson(LESSON.nextId); } };
+}
+function prEnd(){
+  const el = $("#prBox"), n = PR.q.length, all = PR.ok===n;
+  S.practised = (S.practised||0) + 1; save();
+  el.innerHTML = prHead().replace(/width:\d+%/,"width:100%") + `<div class="prbody prend">
+    <div class="prfox big"><img class="foximg" src="${FOX_SRC}" alt=""></div>
+    <h2>${all ? "Perfetto!" : PR.ok >= n-2 ? "Bravo!" : "Ben fatto!"}</h2>
+    <p class="prscore"><b>${PR.ok}</b> su ${n}</p>
+    <p class="prsub">${PR.round ? "Due giri finiti!" : "Primo giro finito."}<span>${PR.round ? "Two rounds done!" : "First round done. One more?"}</span></p>
+    ${PR.round ? "" : `<button class="go ghost" id="prAgain">Un altro giro</button>`}
+    <button class="go nudge" id="prGo">${LESSON.last ? "Avanti" : "Prossima lezione"} <span class="arr" aria-hidden="true">→</span></button>
+  </div>`;
+  SFX.done(); if(all) confetti();
+  prWire(el);
+}
+
 function renderStep(i){
   const st = STEPS[i];
   const el = document.createElement("section");
@@ -2006,8 +2201,8 @@ function renderStepRest(st, el){
         <div class="fden">${esc(DISCOVERY.factEn)}</div>
         <button class="mbtn add" id="addDisc">${got?(beast?"✓ In your Bestiary":LESSON.kind==="recipe"?"✓ In your Cookbook":"✓ In your Discoveries"):(beast?"+ Add to Bestiary":LESSON.kind==="recipe"?"+ Add to Cookbook":"+ Add to Discoveries")}</button>
       </div>
-      <div class="after" id="after" hidden>
-        ${LESSON.last ? completeHTML() : `<div class="nextbig">
+      <div class="after" id="after" hidden>${practiceOffer()}<div id="afterNext" ${PRACTICE[LESSON.id]?"hidden":""}>
+        ${LESSON.last ? "" : `<div class="nextbig">
           <div class="nxcard">
             <img src="${NEXT.img}" alt="${esc(NEXT.alt)}" style="object-position:${NEXT.pos||"50% 50%"}">
             <div class="nxbody">
@@ -2019,7 +2214,7 @@ function renderStepRest(st, el){
             </div>
           </div>
         </div>`}
-      </div>
+      </div></div>
     </div>`;
   }
 }
@@ -2349,7 +2544,7 @@ function wire(root){
     SFX.done(); confetti(); sparkle(ch); say(LESSON.addSay || "Aggiunta alle tue scoperte!");
     setTimeout(()=>{
       const after = $("#after"); after.hidden = false;
-      if(LESSON.last){ after.innerHTML = completeHTML(); wire(after); if(allDone()) setTimeout(()=>{ SFX.reveal(); confetti(); say("Corso completato! Congratulazioni!"); }, 700); }
+      if(PRACTICE[LESSON.id]) say("Ripassiamo?"); else showAfterNext(false);
       const y = after.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6;
       scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }, 1400);
@@ -2366,6 +2561,8 @@ function wire(root){
   };
   const ad = root.querySelector("#addDisc");
   if(ad) ad.onclick = collect;
+  const py = root.querySelector("#prYes"); if(py) py.onclick = ()=>{ SFX.next(); prStart(0); };
+  const pn = root.querySelector("#prNo"); if(pn) pn.onclick = ()=>{ SFX.next(); showAfterNext(true); };
   const nl = root.querySelector("#nextLesson");
   if(nl) nl.onclick = ()=>{ SFX.next(); if(LESSON.nextId) openLesson(LESSON.nextId); };
   root.querySelectorAll(".cdone [data-open]").forEach(b=>b.onclick=()=>{ SFX.next(); openLesson(b.dataset.open); });
