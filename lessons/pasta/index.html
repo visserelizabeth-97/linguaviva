@@ -1705,10 +1705,10 @@ function practiceOffer(){
   if(!PRACTICE[LESSON.id]) return "";
   return `<div class="proffer" id="prOffer">
     <div class="prfox"><img class="foximg" src="${FOX_SRC}" alt=""><div class="bubble plain">Ripassiamo?</div></div>
-    <h3>Ripassa la lezione</h3>
-    <p class="prsub">Parole, grammatica e frasi di questa lezione.<span>Practise the words, grammar and sentences from this lesson: one or two short rounds.</span></p>
-    <button class="go nudge" id="prYes">Sì, ripassiamo!</button>
-    <button class="go ghost" id="prNo">No, grazie <span class="arr" aria-hidden="true">→</span></button>
+    <h3>Practise this lesson</h3>
+    <p class="prsub">Words, grammar and phrases from this lesson.</p>
+    <button class="go nudge" id="prYes">Yes, let's practise!</button>
+    <button class="go ghost" id="prNo">No, thanks <span class="arr" aria-hidden="true">→</span></button>
   </div>`;
 }
 function showAfterNext(scroll){
@@ -1730,7 +1730,7 @@ function prStart(round, bank){
   if(bank !== undefined) PR.bank = bank;
   PR.round = round; PR.q = prRound(round); PR.i = 0; PR.ok = 0; PR.a = null;
   let el = $("#prBox");
-  if(!el){ el = document.createElement("div"); el.id = "prBox"; el.className = "prbox"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Ripassa la lezione"); document.body.appendChild(el); }
+  if(!el){ el = document.createElement("div"); el.id = "prBox"; el.className = "prbox"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Practise this lesson"); document.body.appendChild(el); }
   document.body.classList.add("prop"); el.hidden = false; prDraw();
 }
 function prClose(){ const el = $("#prBox"); if(el) el.hidden = true; document.body.classList.remove("prop"); if(canSpeak) speechSynthesis.cancel(); }
