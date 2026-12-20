@@ -275,6 +275,7 @@ function complete(slot, right, total){
   g.pending = null; g.seq = (g.seq || 0) + 1;
   if(slot.kind === "new"){ g.done[slot.step] = true; g.lastNew = slot.step; }
   if(slot.kind === "older"){ g.olderAt = g.olderAt || {}; g.olderAt[slot.step] = g.seq; }
+  g.times = g.times || {}; g.times[slot.step] = (g.times[slot.step] || 0) + 1;
   var pct = total ? right / total : 1;
   g.score[slot.step] = Math.round((g.score[slot.step] == null ? 100*pct : g.score[slot.step]*0.5 + 100*pct*0.5));   /* 0–100, recent answers count more */
   save(g);
@@ -288,8 +289,30 @@ function complete(slot, right, total){
   }catch(e){}
 }
 
+/* practice in the app (Grammar page, review): one answer moves the step's score a little and counts as practice */
+function practice(stepId, ok){
+  var g = st(); if(!BY[stepId]) return;
+  var old = g.score[stepId] == null ? (ok ? 100 : 0) : g.score[stepId];
+  g.score[stepId] = Math.round(old * 0.75 + (ok ? 100 : 0) * 0.25);
+  g.times = g.times || {}; g.times[stepId] = (g.times[stepId] || 0) + 1;
+  save(g);
+  try{
+    var d = JSON.parse(localStorage.getItem("linguaviva:v1") || "{}"); d.grammar = d.grammar || {};
+    var sg = BY[stepId].g, r = d.grammar[sg] || { stepId:sg, status:"learning", bestScore:0, answers:[] };
+    r.answers.push({ ok:!!ok }); r.answers = r.answers.slice(-20); d.grammar[sg] = r;
+    localStorage.setItem("linguaviva:v1", JSON.stringify(d));
+  }catch(e){}
+}
+/* for the app's Grammar page: every step with its state */
+function overview(){
+  var g = st(), pend = g.pending && g.pending.step;
+  return STEPS.map(function(s, n){
+    var met = !!g.done[s.id], sc = g.score[s.id] == null ? null : g.score[s.id], times = (g.times && g.times[s.id]) || 0;
+    return { step:s, n:n + 1, met:met, started:!met && pend === s.id, score:sc, learned:met && sc != null && sc >= 80 && times >= 3 };
+  });
+}
 /* doing a lesson again: its finished slots get a new step next time */
 function forget(lesson){ var g = st(); Object.keys(g.assign).forEach(function(k){ if(k.indexOf(lesson + ":") === 0 && g.assign[k].done) delete g.assign[k]; }); save(g); }
 
-window.LLGrammar = { STEPS:STEPS, fill:fill, complete:complete, forget:forget, state:st };
+window.LLGrammar = { STEPS:STEPS, fill:fill, complete:complete, forget:forget, state:st, practice:practice, overview:overview };
 })();

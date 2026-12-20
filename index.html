@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
+<!doctype html><html><head><meta charset=utf8><script src="lessons/shared/ll-grammar.js"></script><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 /* ===== LinguaLecta practice with the new formats (14 Dec 2026): same look as the lesson questions ===== */
 .pq{font-family:Inter,system-ui,sans-serif;color:#1f1a15;padding:4px 2px 8px;display:flex;flex-direction:column;min-height:60vh}
 .pq-top{display:flex;align-items:center;gap:8px;padding-right:40px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7a6d60}
@@ -105,6 +105,26 @@
 .pq-opts:not(.col){display:flex;flex-wrap:wrap}
 .pq-opts:not(.col)>.pq-opt{flex:1 1 26%;min-width:fit-content;padding:8px 12px}
 
+
+.gr-big{background:linear-gradient(110deg,#2f6aa8,#4f8fd0)!important;box-shadow:0 10px 22px rgba(47,106,168,.25)!important}
+.gr-big .lpr-play{color:#2f6aa8}
+.gr-row{display:grid;grid-template-columns:1fr auto;grid-template-areas:"t r" "b b";gap:8px 12px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid #efe6d6;padding:12px 2px;cursor:pointer;font:inherit;color:inherit}
+.gr-row .gr-t{grid-area:t;display:flex;flex-direction:column;gap:2px;min-width:0}.gr-row .gr-t b{font-weight:650;font-size:16px}.gr-row .gr-t span{font-size:14px;font-weight:600;color:#2f6aa8}
+.gr-row>.lw-ok,.gr-row>.lw-gn,.gr-row>.gr-new,.gr-row>.gr-soon{grid-area:r}
+.gr-row .lw-bar{grid-area:b}.lw-bar.gr i{background:#2f6aa8}
+.gr-new{font-size:11.5px;font-weight:700;color:#2f6aa8;background:#e6effa;border-radius:999px;padding:2px 8px}
+.gr-soon{font-size:13px;font-weight:600;color:#2f6aa8}
+.gr-row.path{grid-template-columns:28px 1fr auto;grid-template-areas:"n t r"}.gr-row.path .gr-n{grid-area:n;font-size:13px;font-weight:700;color:var(--muted,#6d6154)}
+.gr-row.path .lw-bar{display:none}.gr-row.later .gr-t b,.gr-row.later .gr-t span{color:var(--muted,#6d6154);font-weight:500}
+.gs-card{background:#eef4fb;border:1px solid #d7e4f3;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:10px;margin:4px 0 12px}
+.gs-pill{align-self:flex-start;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#2f6aa8;background:#fff;border-radius:999px;padding:4px 10px}
+.gs-t{font-size:21px;font-weight:700}.gs-rule{margin:0;font-size:16px;line-height:1.45}.gs-rule b,.gs-ex b{color:#2f6aa8}
+.gs-en{display:none;font-size:13.5px;color:var(--muted,#6d6154);margin:0}.gs-card.en .gs-en{display:block}
+.gs-pairs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gs-pair{background:#fff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:4px}.gs-pair>b{font-size:19px}.gs-m{font-size:13px;color:var(--muted,#6d6154)}.gs-ex{font-size:14.5px;line-height:1.35}
+.gs-tools{display:flex;gap:8px}.gs-enb{min-width:44px;height:36px;border-radius:999px;border:1.5px solid #d7e4f3;background:#fff;font:600 13px Inter,system-ui,sans-serif;color:var(--ink,#1f1a15);cursor:pointer}.gs-enb.on{background:#2f6aa8;color:#fff;border-color:#2f6aa8}
+.gr-go{width:100%;min-height:50px;background:#2f6aa8!important;border-color:#2f6aa8!important}
+.gr-later{margin-top:4px}
 .ph-sit{grid-template-areas:"t n" "e e" "b b";row-gap:4px}
 .ph-sit .lw-gt .lw-ok{width:18px;height:18px}
 .ph-sen{grid-area:e;font-size:13.5px;color:var(--muted,#6d6154);margin-bottom:4px}
@@ -16358,7 +16378,7 @@ function Fd({items:e,title:a,onRestart:i,onClose:t,onFinish:o,endNote:n}){
  let upd=(ref,ok)=>{if(!ref||!ref.word)return;let w=ref.word,seed=it.seed||ref.seed||(LLCOREM[w]&&!p.cards[w]?{en:LLCOREM[w][1],kind:"word",core:!0}:null)||(zd[w]?{en:zd[w].en||ref.en||"",kind:zd[w].kind}:null);if(!(p.cards[w]||seed))return;ref.wordStage!==void 0?aw(w,ref.wordStage,ok,seed):rc(w,ok?2:0)};
  let done=(ok,detail,skipped)=>{if(x)return;setRes({...res,[it.id]:{ok:!!ok,skipped:!!skipped}});if(skipped)return;
   if(it.fmt==="abbina")it.pairs.forEach((q,k)=>q[2]&&upd(q[2],!!(detail&&detail[k])));else upd(it.ref||(it.word?{word:it.word,wordStage:it.wordStage}:null),!!ok);
-  it.source==="phrase"&&llPhResult(it,!!ok);it.mistakeId&&ok&&rm(it.mistakeId);!ok&&!it.mistakeId&&it.source==="grammar"&&!it.noMistake&&am({lessonKey:"quiz",stepId:it.stepId||"",prompt:it.prompt||"",given:"",correct:it.answer||""})};
+  it.source==="phrase"&&llPhResult(it,!!ok);it.gstep&&window.LLGrammar&&LLGrammar.practice(it.gstep,!!ok);it.mistakeId&&ok&&rm(it.mistakeId);!ok&&!it.mistakeId&&it.source==="grammar"&&!it.noMistake&&am({lessonKey:"quiz",stepId:it.stepId||"",prompt:it.prompt||"",given:"",correct:it.answer||""})};
  let next=()=>{let nv=v+1;if(nv>=r.length&&o)o(r.map(q=>q.id===it.id?!!(x&&x.ok):!!(res[q.id]&&res[q.id].ok)));setV(nv)};
  let C={abbina:PQMatch,ascolta:PQChoice,completa:PQChoice,scegli:PQChoice,tocca:PQTocca,scrivi:PQWrite,ordina:PQOrder,errore:PQError,chat:PQChat}[it.fmt]||PQChoice;
  let sayAll=it.say||it.line||(it.fmt==="completa"&&it.answer?[it.before,it.answer,it.after].join(" "):null);
@@ -16634,16 +16654,16 @@ function llGrammarItems(e,n){let k=llGrammarKeys(e).slice(0,4);if(!k.length)retu
 function llPhraseItems(n,src){return pqPhraseItems(n,!1,src)}
 function llMistakeItems(e,n){let ids=[...new Set((e.mistakes||[]).map(m=>m.stepId).filter(Boolean))].slice(0,3),out=[];ids.forEach(x=>{try{out.push(...K_(x,e.mistakes,4).filter(i=>i.mistakeId))}catch{}});return out.slice(0,n)}
 /* "Everything" (the board's practice mix): mistakes first, then words climbing their steps, 2 grammar, 1 fox chat, and a Scrivi at the end */
-function llMix(e){let m=llMistakeItems(e,2),w=llWordItems(e,10,"mix"),g=llGrammarItems(e,2),p=pqPhraseItems(1,!0),wr=w.filter(i=>i.fmt==="scrivi"),wo=w.filter(i=>i.fmt!=="scrivi"),body=pqSpread([...wo.slice(0,4),...g,...p]),out=[...m,...body,...wr.slice(0,1)],seen=new Set;return out.filter(i=>!seen.has(i.id)&&seen.add(i.id)).slice(0,10)}
-var LLKIND={all:{t:"Everything",s:"A bit of everything",ic:"review",bg:"#fdeee0",fg:"#c4561f",build:e=>llMix(e)},words:{t:"Words",s:"Your words, core words or a mix",ic:"words",bg:"#fdeee0",fg:"#c4561f",build:e=>llWordItems(e,10,"mix")},grammar:{t:"Grammar",s:"The patterns you've met",ic:"grammar",bg:"#e6effa",fg:"#2f6aa8",build:e=>llGrammarItems(e,10)},phrases:{t:"Phrases",s:"Yours, everyday or a mix",ic:"phrases",bg:"#e7f4ea",fg:"#2f7a4a",build:()=>llPhraseItems(10,"mix")},mistakes:{t:"Your mistakes",s:"Things you got wrong",ic:"mistakes",bg:"#fbe7e4",fg:"#b0302a",build:e=>llMistakeItems(e,10)}};
-function llCounts(e){let all=Object.values(e.cards||{}),cards=all.filter(c=>!c.core),learn=cards.filter(c=>!Rt(c)).length,g=llGrammarKeys(e).length,ph=llPhrasesSaved().length,mi=(e.mistakes||[]).length;return{words:cards.length,learned:all.filter(Rt).length,wordsDue:Math.min(learn||5,10),grammar:g,phrases:ph,mistakes:mi,all:Math.min(12,Math.min(learn||5,5)+Math.min(g*2,4)+2+Math.min(mi,2))}}
+function llMix(e){let m=llMistakeItems(e,2),w=llWordItems(e,10,"mix"),g=llGPractice().slice(0,2),p=pqPhraseItems(1,!0),wr=w.filter(i=>i.fmt==="scrivi"),wo=w.filter(i=>i.fmt!=="scrivi"),body=pqSpread([...wo.slice(0,4),...g,...p]),out=[...m,...body,...wr.slice(0,1)],seen=new Set;return out.filter(i=>!seen.has(i.id)&&seen.add(i.id)).slice(0,10)}
+var LLKIND={all:{t:"Everything",s:"A bit of everything",ic:"review",bg:"#fdeee0",fg:"#c4561f",build:e=>llMix(e)},words:{t:"Words",s:"Your words, core words or a mix",ic:"words",bg:"#fdeee0",fg:"#c4561f",build:e=>llWordItems(e,10,"mix")},grammar:{t:"Grammar",s:"The grammar you've met",ic:"grammar",bg:"#e6effa",fg:"#2f6aa8",build:e=>llGPractice()},phrases:{t:"Phrases",s:"Yours, everyday or a mix",ic:"phrases",bg:"#e7f4ea",fg:"#2f7a4a",build:()=>llPhraseItems(10,"mix")},mistakes:{t:"Your mistakes",s:"Things you got wrong",ic:"mistakes",bg:"#fbe7e4",fg:"#b0302a",build:e=>llMistakeItems(e,10)}};
+function llCounts(e){let all=Object.values(e.cards||{}),cards=all.filter(c=>!c.core),learn=cards.filter(c=>!Rt(c)).length,g=llGMet().length,ph=llPhrasesSaved().length,mi=(e.mistakes||[]).length;return{words:cards.length,learned:all.filter(Rt).length,wordsDue:Math.min(learn||5,10),grammar:g,phrases:ph,mistakes:mi,all:Math.min(12,Math.min(learn||5,5)+Math.min(g*2,4)+2+Math.min(mi,2))}}
 /* every practice round has 10 exercises: the chosen kind first, built again with new picks if short, then topped up from the general mix */
 function llTen(build,e,n){n=n||10;let out=[],seen=new Set,cnt={},cap=f=>f==="chat"?1:f==="abbina"?2:3;
  let take=a=>{for(let it of a||[]){if(out.length>=n)break;let x=pqConvert(it,out.length);if(!x||seen.has(x.id))continue;let f=x.fmt;if((cnt[f]||0)>=cap(f))continue;seen.add(x.id);cnt[f]=(cnt[f]||0)+1;out.push(x)}};
  for(let t=0;t<6&&out.length<n;t++){try{take(pqVary(build()))}catch{}}
  for(let t=0;t<4&&out.length<n;t++){try{take(pqVary(llMix(e)))}catch{}}
  let w=out.filter(i=>i.fmt!=="scrivi"),wr=out.filter(i=>i.fmt==="scrivi");return[...pqSpread(w),...wr]}
-function LSession({e,kind,onClose}){let[round,setRound]=(0,vn.useState)(1),items=(0,vn.useMemo)(()=>{try{let[k,src]=String(kind).split(":");return llTen(()=>k==="scene"?llSceneItems(src):k==="words"?llWordItems(e,10,src||"mix"):k==="phrases"?llPhraseItems(10,src||"mix"):LLKIND[k].build(e),e)}catch(x){return[]}},[kind,round]),[k0,s0]=String(kind).split(":"),tt=k0==="words"&&s0?LLWSRC[s0].t:k0==="phrases"&&s0?LLPHSRC[s0].t:k0==="scene"?((LLSIT.find(x=>x.id===s0)||{}).it||"Scena"):"Practise";return(0,pi.jsx)(Sheet,{onClose,children:(0,pi.jsx)(Fd,{title:tt,items,onRestart:()=>setRound(r=>r+1),onClose},kind+round)})}
+function LSession({e,kind,onClose}){let[round,setRound]=(0,vn.useState)(1),items=(0,vn.useMemo)(()=>{try{let[k,src]=String(kind).split(":");return llTen(()=>k==="gstep"?llGPractice(src):k==="scene"?llSceneItems(src):k==="words"?llWordItems(e,10,src||"mix"):k==="phrases"?llPhraseItems(10,src||"mix"):LLKIND[k].build(e),e)}catch(x){return[]}},[kind,round]),[k0,s0]=String(kind).split(":"),tt=k0==="words"&&s0?LLWSRC[s0].t:k0==="phrases"&&s0?LLPHSRC[s0].t:k0==="scene"?((LLSIT.find(x=>x.id===s0)||{}).it||"Scena"):k0==="gstep"?(((window.LLGrammar&&LLGrammar.STEPS.find(x=>x.id===s0))||{}).name||"Grammar"):k0==="grammar"?"Grammar":"Practise";return(0,pi.jsx)(Sheet,{onClose,children:(0,pi.jsx)(Fd,{title:tt,items,onRestart:()=>setRound(r=>r+1),onClose},kind+round)})}
 function LPractiseSheet({e,onPick,onClose}){let n=llCounts(e);return(0,pi.jsx)(Sheet,{onClose,children:LLh("div",{className:"lps"},
  LLh("div",{className:"lps-fox"},(0,pi.jsx)(Pe,{size:46,expression:"curious"}),LLh("span",{className:"lps-bubble"},"What shall we practise?")),
  ["all","words","grammar","phrases","mistakes"].map(k=>{let K=LLKIND[k],c=k==="all"?n.all:k==="words"?n.wordsDue:k==="grammar"?n.grammar:k==="phrases"?(n.phrases||LLPH.length):n.mistakes,off=k==="mistakes"&&!n.mistakes;return LLh("button",{key:k,type:"button",className:"lps-opt"+(k==="all"?" first":""),disabled:off,onClick:()=>onPick(k)},LLh("span",{className:"lps-ic",style:{background:K.bg,color:K.fg}},LLic(K.ic,20)),LLh("span",{className:"lps-t"},LLh("b",null,K.t),LLh("span",null,K.s)),LLh("b",{className:"lps-n"},c),LLh("span",{className:"lps-chev"},LLic("chev",18,2.2)))}))})}
@@ -16653,7 +16673,7 @@ function LPractise({e,mode}){let[open,setOpen]=(0,vn.useState)(null),n=llCounts(
  open==="ppick"&&(0,pi.jsx)(LPhPick,{onPick:k=>setOpen("phrases:"+k),onClose:()=>setOpen(null)}),
  open==="wpick"&&(0,pi.jsx)(LWordPick,{e,onPick:k=>setOpen("words:"+k),onClose:()=>setOpen(null)}),
  open&&open!=="pick"&&open!=="wpick"&&open!=="ppick"&&(0,pi.jsx)(LSession,{e,kind:open,onClose:()=>setOpen(null)}))}
-function LPTiles({e}){let n=llCounts(e);let T=(h,k,num,label,sub)=>(0,pi.jsx)(ae,{href:h,className:"lpt lpt-"+k,children:[LLh("span",{key:"i",className:"lpt-ic"},LLic(k,20)),num!==null&&LLh("b",{key:"n",className:"lpt-n"},num),LLh("span",{key:"l",className:"lpt-l"},label),LLh("span",{key:"s",className:"lpt-s"},sub)]},k);return LLh("div",{className:"lpt-row"},T("/mywords","words",null,"Words",`${n.words} saved`),T("/grammar","grammar",null,"Grammar",`${n.grammar} ${n.grammar===1?"pattern":"patterns"}`),T("/phrases","phrases",null,"Phrases",`${n.phrases} saved`))}
+function LPTiles({e}){let n=llCounts(e);let T=(h,k,num,label,sub)=>(0,pi.jsx)(ae,{href:h,className:"lpt lpt-"+k,children:[LLh("span",{key:"i",className:"lpt-ic"},LLic(k,20)),num!==null&&LLh("b",{key:"n",className:"lpt-n"},num),LLh("span",{key:"l",className:"lpt-l"},label),LLh("span",{key:"s",className:"lpt-s"},sub)]},k);return LLh("div",{className:"lpt-row"},T("/mywords","words",null,"Words",`${n.words} saved`),T("/grammar","grammar",null,"Grammar",`${n.grammar} ${n.grammar===1?"step":"steps"}`),T("/phrases","phrases",null,"Phrases",`${n.phrases} saved`))}
 
 /* ===== LinguaLecta: Words = your words + core words (14 Dec 2026) =====
    200 core words (10 groups of 20) from the app's own A1/A2 lists. Practise words: your words, core words or a mix (half and half).
@@ -16699,6 +16719,50 @@ function LWords(){let{state:e,ready:a,removeCard:rmv}=oe(),[open,setOpen]=(0,vn.
    LLh("p",{className:"lw-det-st"},!S?"Not practised yet":Rt(S)?"Learned":"Still learning"),
    S&&S.example&&S.example!==S.word&&LLh("div",{className:"lw-det-ex"},LLh("p",{lang:"it"},S.example),S.sentenceEn&&LLh("p",null,S.sentenceEn)),
    det.mine&&S&&LLh("button",{type:"button",className:"link-btn small lw-rm",onClick:()=>{rmv(S.word),setDet(null)}},"Remove from your words"))})})())}
+
+/* ===== LinguaLecta: Grammar page + grammar practice from the grammar path (20 Dec 2026) =====
+   Steps come from lessons/shared/ll-grammar.js (window.LLGrammar), the same file the lessons use to fill their grammar slots.
+   Your grammar = steps met in lessons; Next on your path; tap a step = its Spotlight + Practise this. Practice answers move the step's score. */
+function llGOver(){try{return window.LLGrammar?LLGrammar.overview():[]}catch{return[]}}
+function llGMet(){return llGOver().filter(x=>x.met||x.started)}
+function llGItems(S){let out=[],ch=S.choices||[];
+ (S.rows||[]).forEach((r,k)=>{let say=[r.a,r.ok,r.b].join(" ").replace(/\s+/g," ").replace(/\s+([.,!?])/g,"$1").trim(),bad=ch.filter(c=>c!==r.ok);
+  out.push({id:`g:${S.id}:c${k}`,fmt:"completa",source:"grammar",noMistake:!0,gstep:S.id,before:r.a,after:r.b,answer:r.ok,options:li(ch.slice()),en:r.en,say});
+  if(bad.length){let A=r.a.split(/\s+/).filter(Boolean),B=r.b.split(/\s+/).filter(Boolean),w=bad[k%bad.length],toks=[...A,A.length?w:w.charAt(0).toUpperCase()+w.slice(1),...B];out.push({id:`g:${S.id}:e${k}`,fmt:"errore",source:"grammar",noMistake:!0,gstep:S.id,toks,ok:A.length,fix:say,en:r.en})}});
+ if(S.order){let o=S.order,t=o.words.join(" ");out.push({id:`g:${S.id}:o`,fmt:"ordina",source:"grammar",noMistake:!0,gstep:S.id,tiles:li([...o.words,o.trap]),target:t,head:o.head,answer:t,say:t})}
+ if(S.chat)out.push({id:`g:${S.id}:chat`,fmt:"chat",source:"grammar",noMistake:!0,gstep:S.id,turns:S.chat,end:{it:"Bravo! Te lo ricordi bene.",en:"Well done! You remember it well."}});
+ return out}
+/* weakest met steps first (a brand-new learner practises the first step of the path) */
+function llGPractice(only){let all=llGOver(),met=all.filter(x=>x.met||x.started).sort((a,b)=>(a.score==null?-1:a.score)-(b.score==null?-1:b.score));if(!met.length&&all.length)met=[all[0]];
+ let first=only?all.filter(x=>x.step.id===only):[],rest=met.filter(x=>x.step.id!==only).slice(0,4);
+ return[...li(first.flatMap(x=>llGItems(x.step))),...li(rest.flatMap(x=>llGItems(x.step)))]}
+function llGWords(S){return(S.hl||[]).join(" · ")}
+function LGSpot({S}){let[en,setEn]=(0,vn.useState)(!1),hl=t=>{let H=(S.hl||[]).map(x=>x.toLowerCase());return String(t).split(/(\s+)/).map((w,k)=>H.includes(w.replace(/[.,!?:;«»()]/g,"").toLowerCase())?LLh("b",{key:k},w):w)};
+ return LLh("div",{className:"gs-card"+(en?" en":"")},LLh("span",{className:"gs-pill"},"Grammar Spotlight"),LLh("div",{className:"gs-t"},S.title),
+  LLh("p",{className:"gs-rule",lang:"it"},hl(S.rule)),LLh("p",{className:"gs-en"},S.ruleEn),
+  LLh("div",{className:"gs-pairs"},(S.pairs||[]).map((p,k)=>LLh("div",{key:k,className:"gs-pair"},LLh("b",null,p.w),LLh("span",{className:"gs-m"},p.m),LLh("span",{className:"gs-ex",lang:"it"},hl(p.ex)),LLh("span",{className:"gs-en"},p.exEn)))),
+  LLh("div",{className:"gs-tools"},LLh("button",{type:"button",className:"icon-btn sm","aria-label":"Listen",onClick:()=>xe([S.rule,...(S.pairs||[]).map(p=>p.ex)].join(" "),.85)},LLic("sound",16,2)),LLh("button",{type:"button",className:"gs-enb"+(en?" on":""),"aria-pressed":en,onClick:()=>setEn(!en)},"EN")))}
+function LGrammar(){let{state:e,ready:a}=oe(),[open,setOpen]=(0,vn.useState)(null),[sheet,setSheet]=(0,vn.useState)(null),[path,setPath]=(0,vn.useState)(!1),[,tick]=(0,vn.useState)(0);
+ if(!a)return LLh("div",{className:"wrap section muted"},"Loading…");
+ let all=llGOver(),met=all.filter(x=>x.met||x.started),nx=all.find(x=>!x.met&&!x.started)||null,learned=met.filter(x=>x.learned).length;
+ let close=()=>{setOpen(null);tick(t=>t+1)};
+ let right=x=>x.learned?LLh("i",{className:"lw-ok","aria-label":"Learned"},LLic("check",14,2.6)):x.started&&x.score==null?LLh("span",{className:"gr-new"},"New"):LLh("span",{className:"lw-gn"},`${x.score==null?0:x.score}%`);
+ let row=x=>LLh("button",{key:x.step.id,type:"button",className:"gr-row",onClick:()=>setSheet(x.step.id)},LLh("span",{className:"gr-t"},LLh("b",null,x.step.name),LLh("span",{lang:"it"},llGWords(x.step))),right(x),!x.learned&&!(x.started&&x.score==null)&&LLh("span",{className:"lw-bar gr","aria-hidden":"true"},LLh("i",{style:{width:`${Math.max(4,x.score||0)}%`}})));
+ let S=sheet&&all.find(x=>x.step.id===sheet);
+ return LLh("div",{className:"wrap it2 lw gr"},LLh("div",{className:"it2-head"},LLh("h1",null,"Grammar")),
+  LLh("button",{type:"button",className:"lpr-big gr-big",onClick:()=>setOpen("grammar")},LLh("span",{className:"lpr-bic"},LLic("review",24)),LLh("span",{className:"lpr-bt"},LLh("b",null,"Practise grammar"),LLh("span",null,"10 questions on what you've met")),LLh("span",{className:"lpr-play"},LLh("svg",{viewBox:"0 0 24 24",width:18,height:18,"aria-hidden":"true"},LLh("path",{d:"M8 5.5v13l11-6.5z",fill:"currentColor"})))),
+  LLh("section",{className:"lw-sec"},LLh("div",{className:"lw-h"},LLh("h2",null,"Your grammar"),LLh("span",null,met.length?`${learned} of ${met.length} learned`:"")),
+   met.length?met.map(row):LLh("div",{className:"lw-empty"},(0,pi.jsx)(Pe,{size:52,expression:"curious"}),LLh("p",null,"The grammar you meet in stories shows up here."))),
+  nx&&LLh("section",{className:"lw-sec"},LLh("div",{className:"lw-h"},LLh("h2",null,"Next on your path")),
+   LLh("button",{type:"button",className:"gr-row next",onClick:()=>setSheet(nx.step.id)},LLh("span",{className:"gr-t"},LLh("b",null,nx.step.name),LLh("span",{lang:"it"},llGWords(nx.step))),LLh("span",{className:"gr-soon"},"In your next stories")),
+   LLh("button",{type:"button",className:"lw-more",onClick:()=>setPath(!0)},`See the whole path`,LLic("chev",16,2.2))),
+  open&&(0,pi.jsx)(LSession,{e,kind:open,onClose:close}),
+  path&&!open&&(0,pi.jsx)(Sheet,{onClose:()=>setPath(!1),children:LLh("div",{className:"lw-sheet gr"},LLh("div",{className:"lw-h"},LLh("h2",null,"The grammar path")),
+   all.map(x=>LLh("button",{key:x.step.id,type:"button",className:"gr-row path"+(x.met||x.started?"":" later"),onClick:()=>{setPath(!1);setSheet(x.step.id)}},LLh("span",{className:"gr-n"},x.n),LLh("span",{className:"gr-t"},LLh("b",null,x.step.name),LLh("span",{lang:"it"},llGWords(x.step))),x.met||x.started?right(x):x===nx?LLh("span",{className:"gr-soon"},"Next"):null)))}),
+  S&&!open&&(0,pi.jsx)(Sheet,{onClose:()=>setSheet(null),children:LLh("div",{className:"lw-sheet gr"},
+   LLh("div",{className:"ph-sh"},LLh("h2",null,S.step.name),LLh("span",null,S.learned?"Learned":S.met||S.started?`${S.score==null?0:S.score}% · still learning`:S===nx?"Next on your path":"Later on your path")),
+   (0,pi.jsx)(LGSpot,{S:S.step}),
+   S.met||S.started?LLh("button",{type:"button",className:"btn accent gr-go",onClick:()=>setOpen("gstep:"+S.step.id)},"Practise this"):LLh("p",{className:"lw-sub gr-later"},"It comes up in your stories when you get there."))}))}
 
 /* ---- Home F ---- */
 function LHomeHead(){let{state:e,user:i,ready:t}=oe(),p=llPhraseToday(),I=t?llStreakInfo(e):{n:0,best:0},n=I.n,fk=llFlameKind(n),[sp,setSp]=(0,vn.useState)(!1),[pulse]=(0,vn.useState)(()=>{try{return!localStorage.getItem("lingualecta:pillpulse")}catch{return!1}});(0,vn.useEffect)(()=>{if(pulse)try{localStorage.setItem("lingualecta:pillpulse","1")}catch{}},[]);return LLh("header",{className:"header home-header hhf"},sp&&(0,LI.createPortal)((0,pi.jsx)(LStreakPage,{e,onClose:()=>setSp(!1)}),document.body),LLh("div",{className:"wrap hhf-in"},
@@ -17180,7 +17244,7 @@ T=[{h:"/",l:"Home",on:e==="/",i:["M3 10.5 12 3l9 7.5","M5 9.5V21h5v-6h4v6h5V9.5"
 {h:"/atlas",l:"Discoveries",on:e.startsWith("/atlas"),i:["M7 4h10l4 5.5L12 21 3 9.5z","M3 9.5h18","M10 4 8 9.5 12 21l4-11.5L14 4"]},
 {h:"/words",l:"Italian",on:["/words","/review","/quiz","/grammar","/notebook"].includes(e),flag:!0}];
 return(0,pi.jsx)("nav",{className:"tabbar","aria-label":"Main",children:(0,pi.jsx)("div",{className:"tabbar-inner",children:T.map(t=>(0,pi.jsxs)(ae,{href:t.h,className:t.on?"tab active":"tab","aria-current":t.on?"page":void 0,children:[t.flag?(0,pi.jsxs)("svg",{viewBox:"0 0 26 26",width:26,height:26,"aria-hidden":"true",className:"tab-flag",children:[(0,pi.jsx)("rect",{x:3,y:6,width:20,height:14,rx:3.5,fill:"#fff"}),(0,pi.jsx)("path",{d:"M6.5 6h3.2v14H6.5A3.5 3.5 0 0 1 3 16.5v-7A3.5 3.5 0 0 1 6.5 6z",fill:"#009246"}),(0,pi.jsx)("path",{d:"M16.3 6h3.2A3.5 3.5 0 0 1 23 9.5v7a3.5 3.5 0 0 1-3.5 3.5h-3.2z",fill:"#ce2b37"}),(0,pi.jsx)("rect",{x:3,y:6,width:20,height:14,rx:3.5,fill:"none",stroke:"currentColor",strokeOpacity:.35,strokeWidth:1})]}):I(t.i),(0,pi.jsx)("span",{children:t.l})]},t.h))})})}
-function QM(){let e=Jc(),a=e.split("/").filter(Boolean);try{if(a.length===0)return(0,pi.jsx)(LHome,{});if(e==="/library")return(0,pi.jsx)(Xv,{});if(a[0]==="courses"&&a.length===2)return(0,pi.jsx)(sb,{params:{courseId:a[1]}},e);if(a[0]==="courses"&&a.length===3)return(0,pi.jsx)(Sb,{params:{courseId:a[1],moduleId:a[2]}});if(e==="/grammar")return(0,pi.jsx)(kh,{});if(e==="/mywords")return(0,pi.jsx)(LWords,{});if(e==="/phrases")return(0,pi.jsx)(LPhrases,{});if(a[0]==="topics"&&a.length===2)return(0,pi.jsx)(LTopic,{params:{topicId:a[1]}},e);if(a[0]==="classics"&&a.length===2)return(0,pi.jsx)(ClReader,{params:{bookId:a[1]}},e);if(e==="/words"||e==="/review")return(0,pi.jsx)(LItalian,{});if(e==="/quiz")return(0,pi.jsx)(Nb,{});if(e==="/notebook")return(0,pi.jsx)(LItalian,{});if(e==="/account")return(0,pi.jsx)(zb,{});if(e==="/atlas")return(0,pi.jsx)(Pb,{})}catch{}return(0,pi.jsx)(Eb,{})}function YM(){return(0,pi.jsxs)(Mx,{children:[(0,pi.jsx)(Fx,{}),(0,pi.jsx)("main",{children:(0,pi.jsx)(QM,{})}),(0,pi.jsx)(LTabs,{}),(0,pi.jsx)(LAniCelebrate,{}),(0,pi.jsx)(LFreezeNote,{})]})}(0,WC.createRoot)(document.getElementById("root")).render((0,pi.jsx)(YM,{}));})();
+function QM(){let e=Jc(),a=e.split("/").filter(Boolean);try{if(a.length===0)return(0,pi.jsx)(LHome,{});if(e==="/library")return(0,pi.jsx)(Xv,{});if(a[0]==="courses"&&a.length===2)return(0,pi.jsx)(sb,{params:{courseId:a[1]}},e);if(a[0]==="courses"&&a.length===3)return(0,pi.jsx)(Sb,{params:{courseId:a[1],moduleId:a[2]}});if(e==="/grammar")return(0,pi.jsx)(LGrammar,{});if(e==="/mywords")return(0,pi.jsx)(LWords,{});if(e==="/phrases")return(0,pi.jsx)(LPhrases,{});if(a[0]==="topics"&&a.length===2)return(0,pi.jsx)(LTopic,{params:{topicId:a[1]}},e);if(a[0]==="classics"&&a.length===2)return(0,pi.jsx)(ClReader,{params:{bookId:a[1]}},e);if(e==="/words"||e==="/review")return(0,pi.jsx)(LItalian,{});if(e==="/quiz")return(0,pi.jsx)(Nb,{});if(e==="/notebook")return(0,pi.jsx)(LItalian,{});if(e==="/account")return(0,pi.jsx)(zb,{});if(e==="/atlas")return(0,pi.jsx)(Pb,{})}catch{}return(0,pi.jsx)(Eb,{})}function YM(){return(0,pi.jsxs)(Mx,{children:[(0,pi.jsx)(Fx,{}),(0,pi.jsx)("main",{children:(0,pi.jsx)(QM,{})}),(0,pi.jsx)(LTabs,{}),(0,pi.jsx)(LAniCelebrate,{}),(0,pi.jsx)(LFreezeNote,{})]})}(0,WC.createRoot)(document.getElementById("root")).render((0,pi.jsx)(YM,{}));})();
 /*! Bundled license information:
 
 react/cjs/react.production.min.js:
