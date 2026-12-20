@@ -114,7 +114,15 @@ var STEPS = [
             opts:[ { it:"Mangiano l'erba.", en:"(one cow: mangia)" }, { it:"Mangia l'erba.", en:"It eats grass.", ok:true }, { it:"Mangio l'erba.", en:"(mangio = I eat)" } ] },
           { fox:{ it:"E le pecore?", en:"And the sheep?" },
             opts:[ { it:"Mangiano l'erba.", en:"They eat grass.", ok:true }, { it:"Mangia l'erba.", en:"(many sheep: mangiano)" }, { it:"Mangiare l'erba.", en:"(mangiare = to eat)" } ] } ] },
-
+ { id:"g42.2", g:"g42", name:"Numbers 11 to 20", title:"Da undici a venti",
+   rule:"undici, dodici, tredici, quattordici, quindici, sedici, diciassette, diciotto, diciannove, venti", ruleEn:"eleven to twenty",
+   hl:["dodici", "venti"],
+   pairs:[{"w": "dodici", "m": "twelve", "ex": "dodici mesi", "exEn": "twelve months", "hl": ["dodici"]}, {"w": "venti", "m": "twenty", "ex": "venti euro", "exEn": "twenty euros", "hl": ["venti"]}],
+   groups:[["dodici", "quindici", "diciotto", "venti"]],
+   choices:["dodici", "venti"],
+   rows:[{"a": "Un anno ha", "b": "mesi.", "ok": "dodici", "en": "A year has twelve months."}, {"a": "Le dita delle mani e dei piedi sono", "b": ".", "ok": "venti", "en": "Fingers and toes make twenty."}],
+   order:{"head": "There are fifteen students in the class.", "words": ["In", "classe", "ci", "sono", "quindici", "studenti."], "trap": "cinque", "hlw": "quindici"},
+   chat:[{"fox": {"it": "Quanti mesi ha un anno?", "en": "How many months does a year have?"}, "opts": [{"it": "Dieci.", "en": "(two more)"}, {"it": "Dodici.", "en": "Twelve.", "ok": true}, {"it": "Venti.", "en": "(fewer)"}]}, {"fox": {"it": "E quanti giocatori ha una squadra di calcio in campo?", "en": "And how many players does a football team have on the pitch?"}, "opts": [{"it": "Undici.", "en": "Eleven.", "ok": true}, {"it": "Dodici.", "en": "(one fewer)"}, {"it": "Diciotto.", "en": "(far fewer)"}]}] },
  { id:"g04.1", g:"g04", name:"Verbs in -ere, -ire: one, many", title:"Vive o vivono?",
    rule:"Uno: vive. Tanti: vivono.", ruleEn:"One: -e. Many: -ono.",
    hl:["vive","vivono"],
@@ -128,10 +136,65 @@ var STEPS = [
    chat:[ { fox:{ it:"Dove vive il pinguino?", en:"Where does the penguin live?" },
             opts:[ { it:"Vivono in Antartide.", en:"(one penguin: vive)" }, { it:"Vivo in Antartide.", en:"(vivo = I live)" }, { it:"Vive in Antartide.", en:"It lives in Antarctica.", ok:true } ] },
           { fox:{ it:"E dove dormono i pipistrelli?", en:"And where do bats sleep?" },
-            opts:[ { it:"Dormono nelle grotte.", en:"They sleep in caves.", ok:true }, { it:"Dorme nelle grotte.", en:"(many bats: dormono)" }, { it:"Dormire nelle grotte.", en:"(dormire = to sleep)" } ] } ] }
+            opts:[ { it:"Dormono nelle grotte.", en:"They sleep in caves.", ok:true }, { it:"Dorme nelle grotte.", en:"(many bats: dormono)" }, { it:"Dormire nelle grotte.", en:"(dormire = to sleep)" } ] } ] },
+ { id:"g42.5", g:"g42", name:"Days of the week", title:"Che giorno è?",
+   rule:"lunedì, martedì, mercoledì, giovedì, venerdì, sabato, domenica", ruleEn:"The days are written with a small letter. Il sabato = on Saturdays.",
+   hl:["lunedì", "sabato"],
+   pairs:[{"w": "lunedì", "m": "Monday", "ex": "Oggi è lunedì.", "exEn": "Today is Monday.", "hl": ["lunedì"]}, {"w": "il sabato", "m": "on Saturdays", "ex": "Il sabato vado al mare.", "exEn": "On Saturdays I go to the sea.", "hl": ["sabato"]}],
+   groups:[["lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica"]],
+   choices:["sabato", "domenica"],
+   rows:[{"a": "Dopo il sabato viene la", "b": ".", "ok": "domenica", "en": "After Saturday comes Sunday."}, {"a": "Dopo venerdì viene", "b": ".", "ok": "sabato", "en": "After Friday comes Saturday."}],
+   order:{"head": "On Sundays the museum is closed.", "words": ["La", "domenica", "il", "museo", "è", "chiuso."], "trap": "Domenica", "hlw": "domenica"},
+   chat:[{"fox": {"it": "Ieri era lunedì. Che giorno è oggi?", "en": "Yesterday was Monday. What day is it today?"}, "opts": [{"it": "Oggi è mercoledì.", "en": "(one day too far)"}, {"it": "Oggi è martedì.", "en": "Today is Tuesday.", "ok": true}, {"it": "Oggi è domenica.", "en": "(that was the day before Monday)"}]}, {"fox": {"it": "E domani?", "en": "And tomorrow?"}, "opts": [{"it": "Domani è mercoledì.", "en": "Tomorrow is Wednesday.", "ok": true}, {"it": "Domani è giovedì.", "en": "(one day too far)"}, {"it": "Domani è lunedì.", "en": "(that was yesterday)"}]}] },
+ { id:"g42.3", g:"g42", name:"Tens: 20 to 100", title:"Venti, trenta, quaranta…",
+   rule:"venti, trenta, quaranta, cinquanta, sessanta, settanta, ottanta, novanta, cento. 21 = ventuno, 38 = trentotto.", ruleEn:"Twenty to a hundred, in tens. 21 is ventuno, 38 is trentotto.",
+   hl:["trenta", "ventuno"],
+   pairs:[{"w": "trenta", "m": "thirty", "ex": "trenta giorni", "exEn": "thirty days", "hl": ["trenta"]}, {"w": "ventuno", "m": "twenty-one", "ex": "ventuno anni", "exEn": "twenty-one years", "hl": ["ventuno"]}],
+   groups:[["trenta", "quaranta", "cinquanta", "sessanta", "cento"]],
+   choices:["trenta", "sessanta"],
+   rows:[{"a": "Un'ora ha", "b": "minuti.", "ok": "sessanta", "en": "An hour has sixty minutes."}, {"a": "Aprile ha", "b": "giorni.", "ok": "trenta", "en": "April has thirty days."}],
+   order:{"head": "My grandmother is ninety years old.", "words": ["Mia", "nonna", "ha", "novanta", "anni."], "trap": "nove", "hlw": "novanta"},
+   chat:[{"fox": {"it": "Quanti minuti ha un'ora?", "en": "How many minutes does an hour have?"}, "opts": [{"it": "Sedici.", "en": "(16: that's sedici)"}, {"it": "Settanta.", "en": "(ten fewer)"}, {"it": "Sessanta.", "en": "Sixty.", "ok": true}]}, {"fox": {"it": "E quanti centimetri ha un metro?", "en": "And how many centimetres in a metre?"}, "opts": [{"it": "Cento.", "en": "A hundred.", "ok": true}, {"it": "Mille.", "en": "(that's millimetres)"}, {"it": "Dieci.", "en": "(far more)"}]}] },
+ { id:"g42.6", g:"g42", name:"Months", title:"In che mese?",
+   rule:"gennaio, febbraio, marzo, aprile, maggio, giugno, luglio, agosto, settembre, ottobre, novembre, dicembre", ruleEn:"Months have a small letter. In May = a maggio.",
+   hl:["maggio", "dicembre"],
+   pairs:[{"w": "a maggio", "m": "in May", "ex": "A maggio fa caldo.", "exEn": "In May it's warm.", "hl": ["maggio"]}, {"w": "dicembre", "m": "December", "ex": "Natale è a dicembre.", "exEn": "Christmas is in December.", "hl": ["dicembre"]}],
+   groups:[["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]],
+   choices:["agosto", "dicembre"],
+   rows:[{"a": "Natale è a", "b": ".", "ok": "dicembre", "en": "Christmas is in December."}, {"a": "In Italia tanti vanno in vacanza ad", "b": ".", "ok": "agosto", "en": "In Italy lots of people go on holiday in August."}],
+   order:{"head": "In January it often snows.", "words": ["A", "gennaio", "nevica", "spesso."], "trap": "Gennaio", "hlw": "gennaio"},
+   chat:[{"fox": {"it": "In che mese è Natale?", "en": "Which month is Christmas in?"}, "opts": [{"it": "A novembre.", "en": "(one month later)"}, {"it": "A gennaio.", "en": "(that's after Christmas)"}, {"it": "A dicembre.", "en": "In December.", "ok": true}]}, {"fox": {"it": "E il primo giorno dell'anno?", "en": "And the first day of the year?"}, "opts": [{"it": "A gennaio.", "en": "In January.", "ok": true}, {"it": "A dicembre.", "en": "(that's the last month)"}, {"it": "A febbraio.", "en": "(one month earlier)"}]}] },
+ { id:"g42.4", g:"g42", name:"Big numbers", title:"Cento, mille, un milione",
+   rule:"cento = 100, mille = 1.000, duemila = 2.000, un milione = 1.000.000", ruleEn:"After one thousand, mille becomes -mila: duemila, quattromila.",
+   hl:["mille", "duemila"],
+   pairs:[{"w": "mille", "m": "a thousand", "ex": "mille anni", "exEn": "a thousand years", "hl": ["mille"]}, {"w": "-mila", "m": "thousands", "ex": "quattromila anni fa", "exEn": "four thousand years ago", "hl": ["quattromila"]}],
+   groups:[["mille", "milione", "milioni"]],
+   choices:["mille", "duemila"],
+   rows:[{"a": "", "b": "anni sono un millennio.", "ok": "mille", "en": "A thousand years are a millennium."}, {"a": "L'anno 2000 si dice", "b": ".", "ok": "duemila", "en": "The year 2000 is said duemila."}],
+   order:{"head": "The last mammoths lived four thousand years ago.", "words": ["Gli", "ultimi", "mammut", "vivevano", "quattromila", "anni", "fa."], "trap": "quattromille", "hlw": "quattromila"},
+   chat:[{"fox": {"it": "Quanti anni fa viveva l'ultimo mammut?", "en": "How many years ago did the last mammoth live?"}, "opts": [{"it": "Quattromille anni fa.", "en": "(after mille: -mila)"}, {"it": "Quattromila anni fa.", "en": "Four thousand years ago.", "ok": true}, {"it": "Quattro mille anni fa.", "en": "(one word: quattromila)"}]}, {"fox": {"it": "E quanti abitanti ha Roma, più o meno?", "en": "And how many people live in Rome, more or less?"}, "opts": [{"it": "Quasi tre milioni.", "en": "Almost three million.", "ok": true}, {"it": "Quasi tre milione.", "en": "(many: milioni)"}, {"it": "Quasi tremila milioni.", "en": "(far too many!)"}]}] },
+ { id:"g42.7", g:"g42", name:"Dates and years", title:"Che data è?",
+   rule:"Il + numero + mese: il 3 maggio. Il primo giorno: il primo gennaio. Per un anno: nel 1922.", ruleEn:"Dates: il + number + month; the 1st is il primo. A year: nel 1922.",
+   hl:["il", "nel"],
+   pairs:[{"w": "il 25 dicembre", "m": "on 25 December", "ex": "Natale è il 25 dicembre.", "exEn": "Christmas is on 25 December.", "hl": ["il"]}, {"w": "nel 1922", "m": "in 1922", "ex": "Nel 1922 hanno trovato la tomba.", "exEn": "In 1922 they found the tomb.", "hl": ["Nel"]}],
+   groups:[],
+   choices:["il", "nel"],
+   rows:[{"a": "Lyuba è stata trovata", "b": "2007.", "ok": "nel", "en": "Lyuba was found in 2007."}, {"a": "Natale è", "b": "25 dicembre.", "ok": "il", "en": "Christmas is on 25 December."}],
+   order:{"head": "Christmas is on the twenty-fifth of December.", "words": ["Natale", "è", "il", "venticinque", "dicembre."], "trap": "nel", "hlw": "il"},
+   chat:[{"fox": {"it": "Quand'è Capodanno?", "en": "When is New Year's Day?"}, "opts": [{"it": "Il primo gennaio.", "en": "The first of January.", "ok": true}, {"it": "Il uno gennaio.", "en": "(the 1st is il primo)"}, {"it": "Nel primo gennaio.", "en": "(a date: il)"}]}, {"fox": {"it": "In che anno siamo arrivati sulla Luna?", "en": "In what year did we land on the Moon?"}, "opts": [{"it": "Il 1969.", "en": "(a year: nel)"}, {"it": "Nel 1969.", "en": "In 1969.", "ok": true}, {"it": "In 1969.", "en": "(nel 1969)"}]}] },
+ { id:"g42.8", g:"g42", name:"Telling the time", title:"Che ore sono?",
+   rule:"Sono le tre. Sono le otto e mezza. Ma: è l'una, è mezzogiorno.", ruleEn:"It's three: sono le tre. One o'clock and noon are singular: è l'una, è mezzogiorno.",
+   hl:["sono", "è"],
+   pairs:[{"w": "sono le tre", "m": "it's three", "ex": "Sono le tre e mezza.", "exEn": "It's half past three.", "hl": ["sono"]}, {"w": "è l'una", "m": "it's one", "ex": "È l'una: pranziamo!", "exEn": "It's one o'clock: let's have lunch!", "hl": ["È"]}],
+   groups:[],
+   choices:["è", "sono"],
+   rows:[{"a": "", "b": "le otto di mattina.", "ok": "sono", "en": "It's eight in the morning."}, {"a": "", "b": "l'una.", "ok": "è", "en": "It's one o'clock."}],
+   order:{"head": "It's half past seven.", "words": ["Sono", "le", "sette", "e", "mezza."], "trap": "è", "hlw": "Sono"},
+   chat:[{"fox": {"it": "Scusa, che ore sono?", "en": "Excuse me, what time is it?"}, "opts": [{"it": "È le cinque.", "en": "(more than one: sono le)"}, {"it": "Sono le cinque.", "en": "It's five o'clock.", "ok": true}, {"it": "Sono cinque ore.", "en": "(that's five hours)"}]}, {"fox": {"it": "E a che ora parte il treno?", "en": "And what time does the train leave?"}, "opts": [{"it": "Alle sei.", "en": "At six.", "ok": true}, {"it": "A le sei.", "en": "(a + le = alle)"}, {"it": "Le sei ore.", "en": "(alle sei)"}]}] }
 ];
 var BY = {}; STEPS.forEach(function(s){ BY[s.id] = s; });
 var KEY = "lingualecta:gpath";
+var SHARE = 0.7;   /* about 7 in 10 lessons get grammar: 65–75% (user, 20 Dec) */
 
 function load(){ try{ var g = JSON.parse(localStorage.getItem(KEY) || "{}"); return g && typeof g === "object" ? g : {}; }catch(e){ return {}; } }
 function save(g){ try{ localStorage.setItem(KEY, JSON.stringify(g)); }catch(e){} }
@@ -146,7 +209,9 @@ function pick(g){
   if(pos === 2 && doneIds.length){
     var older = doneIds.filter(function(id){ return id !== g.lastNew; });
     if(!older.length) older = doneIds;
-    older.sort(function(a,b){ return (g.score[a]||0) - (g.score[b]||0); });
+    /* weakest first; with equal scores, the one that came back longest ago */
+    var used = g.olderAt || {};
+    older.sort(function(a,b){ return ((g.score[a]||0) - (g.score[b]||0)) || ((used[a]==null?-1:used[a]) - (used[b]==null?-1:used[b])); });
     return { step:older[0], kind:"older" };
   }
   if(next) return { step:next.id, kind:"new" };
@@ -178,7 +243,13 @@ function fill(slot, ctx){
   var g = st(), key = ctx.lesson + ":" + ctx.index, as = g.assign[key];
   /* keep this slot's step while it is in progress (or finished, for this run of the lesson); an old unfinished one that is no longer pending gets a fresh pick */
   var stale = as && !as.done && !(g.pending && g.pending.step === as.step && g.pending.kind === as.kind);
-  if(!as || stale){ as = pick(g); as.done = false; g.assign[key] = as; g.pending = { step:as.step, kind:as.kind }; save(g); }
+  if(!as || stale){
+    g.lessons = (g.lessons || 0) + 1;
+    if(!g.pending && (g.filled || 0) >= Math.round(SHARE * g.lessons)){ g.assign[key] = { skip:true, done:true }; save(g); return null; }
+    g.filled = (g.filled || 0) + 1;
+    as = pick(g); as.done = false; g.assign[key] = as; g.pending = { step:as.step, kind:as.kind }; save(g);
+  }
+  if(as.skip) return null;
   var s = BY[as.step] || STEPS[0], out = { type:"quiz", cta:slot.cta || "Continua", slot:{ key:key, step:s.id, g:s.g, kind:as.kind },
     note:{ title:s.title, rule:s.rule, ruleEn:s.ruleEn, hl:s.hl, pairs:s.pairs, name:s.name } };
   if(as.kind === "new"){
@@ -203,6 +274,7 @@ function complete(slot, right, total){
   if(as) as.done = true;
   g.pending = null; g.seq = (g.seq || 0) + 1;
   if(slot.kind === "new"){ g.done[slot.step] = true; g.lastNew = slot.step; }
+  if(slot.kind === "older"){ g.olderAt = g.olderAt || {}; g.olderAt[slot.step] = g.seq; }
   var pct = total ? right / total : 1;
   g.score[slot.step] = Math.round((g.score[slot.step] == null ? 100*pct : g.score[slot.step]*0.5 + 100*pct*0.5));   /* 0–100, recent answers count more */
   save(g);

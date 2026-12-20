@@ -796,8 +796,10 @@ let STEPS = [
       { k:"p", it:"Il mammut lanoso è vissuto per circa mezzo milione di anni.", en:"The woolly mammoth lived for about half a million years." },
       { k:"tlr", f:["mammut"] }
   ]},
-  /* grammar slot: the app fills it with the learner's own grammar step (lessons/shared/ll-grammar.js) */
-  { type:"quiz", q:"slot", cta:"Continua" },
+  /* grammar slot: the app fills it with the learner's own grammar step (lessons/shared/ll-grammar.js); without grammar this time, the fallback question is asked */
+  { type:"quiz", q:"slot", cta:"Continua",
+    fallback:{ type:"quiz", q:"vf", cta:"Continua", stmt:"Il mammut viveva solo in Europa.", en:"The mammoth lived only in Europe.", ok:"f",
+      good:"Giusto! È falso.", bad:"No, è falso!", fact:"Viveva in Europa, in Asia e in America del Nord.", factEn:"It lived in Europe, Asia and North America." } },
   { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Le zanne" },
       { k:"photobare", f:"zanne" },
@@ -1006,9 +1008,10 @@ smilodonte: {
       { k:"fig", f:"jaw" },
       { k:"p", it:"Per usarli, lo smilodonte apriva la bocca tantissimo: quasi il doppio di un leone!", en:"To use them, Smilodon opened its mouth really wide: almost twice as wide as a lion!" }
     ]},
-    /* question 2 · format 2 "Vero o falso" (this lesson has no grammar slot) */
-    { type:"quiz", q:"vf", cta:"Continua", stmt:"Lo smilodonte apriva la bocca meno di un leone.", en:"Smilodon opened its mouth less wide than a lion.", ok:"f",
-      good:"Giusto! È falso.", bad:"No, è falso!", fact:"La apriva tantissimo: quasi il doppio di un leone!", factEn:"It opened it really wide: almost twice as wide as a lion!" },
+    /* grammar slot; when this learner gets no grammar here, the true/false question is asked */
+    { type:"quiz", q:"slot", cta:"Continua",
+      fallback:{ type:"quiz", q:"vf", cta:"Continua", stmt:"Lo smilodonte apriva la bocca meno di un leone.", en:"Smilodon opened its mouth less wide than a lion.", ok:"f",
+      good:"Giusto! È falso.", bad:"No, è falso!", fact:"La apriva tantissimo: quasi il doppio di un leone!", factEn:"It opened it really wide: almost twice as wide as a lion!" } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"La trappola nera" },
       { k:"p", it:"Il lago nero era una trappola. Sotto l'acqua c'era il catrame: nero e appiccicoso.", en:"The black lake was a trap. Under the water there was tar: black and sticky." },
@@ -1092,8 +1095,11 @@ bradipo: {
       { k:"p", it:"Con gli artigli prendeva i rami e tirava giù le foglie.", en:"With its claws it grabbed branches and pulled the leaves down." },
       { k:"p", it:"Per questo camminava in modo strano: sul lato dei piedi!", en:"That's why it walked in a funny way: on the sides of its feet!" }
     ]},
-    /* grammar slot: filled per learner (lessons/shared/ll-grammar.js) */
-    { type:"quiz", q:"slot", cta:"Continua" },
+    /* grammar slot: filled per learner (lessons/shared/ll-grammar.js); without grammar this time, the fallback question is asked */
+    { type:"quiz", q:"slot", cta:"Continua",
+      fallback:{ type:"quiz", q:"scegli", cta:"Continua", ask:"Come camminava il bradipo gigante?", askEn:"How did the giant sloth walk?",
+        opts:[ { it:"Sulle punte dei piedi", en:"On tiptoe" }, { it:"Sul lato dei piedi", en:"On the sides of its feet" }, { it:"Solo su due zampe", en:"Only on two legs" } ], ok:1,
+        good:"Giusto!", bad:"Quasi!", fact:"Per gli artigli lunghi camminava sul lato dei piedi.", factEn:"Because of its long claws it walked on the sides of its feet." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Un leone?" },
       { k:"photobare", f:"megalonyx" },
@@ -1185,11 +1191,12 @@ metalupo: {
       { k:"p", it:"Lo smilodonte era più forte. Ma i metalupi erano tanti: vivevano in branco.", en:"The sabre-toothed cat was stronger. But the dire wolves were many: they lived in packs." },
       { k:"p", it:"E spesso restavano bloccati anche loro!", en:"And often they got stuck too!" }
     ]},
-    /* question 3 · format 3 "Completa la frase" (this lesson has no grammar slot) */
-    { type:"quiz", q:"completa", cta:"Continua",
+    /* grammar slot; when this learner gets no grammar here, the complete-the-sentence question is asked */
+    { type:"quiz", q:"slot", cta:"Continua",
+      fallback:{ type:"quiz", q:"completa", cta:"Continua",
       before:"Smilodonti e metalupi volevano lo stesso", after:".", en:"Sabre-toothed cats and dire wolves wanted the same …",
       opts:["lago","pranzo","branco"], ok:1,
-      good:"Giusto! Lo stesso pranzo.", bad:"No: lo stesso pranzo!", say:"Smilodonti e metalupi volevano lo stesso pranzo.", sayEn:"Sabre-toothed cats and dire wolves wanted the same lunch." },
+      good:"Giusto! Lo stesso pranzo.", bad:"No: lo stesso pranzo!", say:"Smilodonti e metalupi volevano lo stesso pranzo.", sayEn:"Sabre-toothed cats and dire wolves wanted the same lunch." } },
     { type:"story", cta:"Continua", blocks:[
       { k:"h", t:"Un lupo? No!" },
       { k:"p", it:"Nel 2021 gli scienziati hanno studiato il DNA del metalupo.", en:"In 2021 scientists studied the dire wolf's DNA." },
@@ -2637,7 +2644,12 @@ var RAW_STEPS = STEPS.slice();
 function resolveSlots(){
   if(!RAW_STEPS) return;   /* a restart before this point: the call below does it */
   const paras = RAW_STEPS.filter(s=>s.type==="story").flatMap(s=>s.blocks.filter(b=>b.k==="p" && b.it));
-  STEPS = RAW_STEPS.map((s,i)=> s.type==="quiz" && s.q==="slot" ? (window.LLGrammar ? LLGrammar.fill(s, { lesson:LESSON.id, index:i, paras }) : { type:"story", cta:"Continua", blocks:[] }) : s);
+  /* about 7 in 10 lessons get grammar; when this one doesn't, the slot's ordinary question is asked instead */
+  STEPS = RAW_STEPS.map((s,i)=>{
+    if(!(s.type==="quiz" && s.q==="slot")) return s;
+    const g = window.LLGrammar ? LLGrammar.fill(s, { lesson:LESSON.id, index:i, paras }) : null;
+    return g || s.fallback || null;
+  }).filter(Boolean);
 }
 resolveSlots();
 if(S.view==="course") course(); else lesson();
