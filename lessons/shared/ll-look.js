@@ -10,12 +10,12 @@ function url(svg){return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(
 window.llLessonFox=function(base){
   var ani=get("lingualecta:animal")||"fox", look=get("lingualecta:foxlook"), L=LOOKS[look];
   var dir=base||"../../images/";
-  if(ani!=="fox"&&ani!=="arctic_fox"&&!/^[a-z_]+$/.test(ani))ani="fox";
+  if(ani!=="fox"&&!/^[a-z_]+$/.test(ani))ani="fox";
   var head=function(inner){return '<g transform="translate(14 6) scale(0.0857142857) translate(-509 25)">'+inner+'</g>'};
   var wrap=function(body,d){return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="6 -6 88 88" overflow="visible">'+(d?'<defs>'+d+'</defs>':'')+body+'</svg>'};
-  if(ani==="fox"||ani==="arctic_fox"){
-    var inner=ani==="fox"?FOX:arctic(FOX);
-    if(!L&&ani==="fox")return {src:dir+"48a74b311806.svg"};
+  if(ani==="fox"){
+    var inner=FOX;
+    if(!L)return {src:dir+"48a74b311806.svg"};
     return {src:url(wrap(head(inner)+(L?L.h:""),L?L.d:""))};
   }
   var file=dir+"animals/"+ani+".svg";
