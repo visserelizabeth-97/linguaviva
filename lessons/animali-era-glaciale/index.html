@@ -725,6 +725,14 @@ body.prop{overflow:hidden}
 .cprac .go.small{width:auto;margin:0;padding:10px 16px;font-size:15px}
 
 @keyframes ptin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+
+/* matched pairs line up side by side when all are found */
+.abpairs{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+.abrow{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;animation:abin .45s cubic-bezier(.2,.9,.3,1.2) both}
+.abrow .qopt{color:#215a2b;margin:0;width:100%;opacity:1;pointer-events:none;display:flex;align-items:center;justify-content:center;min-height:52px;box-sizing:border-box}
+.abrow .abl{height:3px;border-radius:2px;background:#2f7a3b;opacity:.55;margin:0 3px}
+@keyframes abin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.abrow{animation:none}}
 </style>
 </head>
 <body>
@@ -1825,7 +1833,7 @@ function prDraw(){
     const m = (a && a.m) || [], sel = PR.sel, bad = PR.bad;
     const t = (side,k,label)=>`<button class="qopt abbt ${m.includes(k)?"right":(bad && bad[side]===k?"wrong":(sel && sel.side===side && sel.k===k?"sel":""))}" data-pab="${side}" data-k="${k}" ${m.includes(k)?"disabled":""}>${esc(label)}</button>`;
     body = `<h3 class="qtitle">Abbina le coppie</h3><p class="en" style="display:block">Match the words.</p>
-      <div class="abb"><div>${q.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${q.order.map(k=>t("en",k,q.pairs[k][1])).join("")}</div></div>`;
+      ${m.length===4 ? `<div class="abpairs">${q.pairs.map((p,k)=>`<div class="abrow" style="animation-delay:${k*.09}s"><span class="qopt abbt right">${esc(p[0])}</span><span class="abl" aria-hidden="true"></span><span class="qopt abbt right">${esc(p[1])}</span></div>`).join("")}</div>` : `<div class="abb"><div>${q.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${q.order.map(k=>t("en",k,q.pairs[k][1])).join("")}</div></div>`}`;
   }
   else if(q.f==="completa" || q.f==="ascolta"){
     const s = q.s, parts = s.it.split(s.gap), opts = q.opts || (q.opts = prShuffle(s.opts)), ok = opts.indexOf(s.gap);
@@ -2117,7 +2125,7 @@ function quizHTML(st, i){
     const cls = (side,k)=> m.includes(k) ? "right" : (ABW && ABW.i===i && ABW[side]===k ? "wrong" : (ABB && ABB.i===i && ABB.side===side && ABB.k===k ? "sel" : ""));
     const t = (side,k,label)=>`<button class="qopt abbt ${cls(side,k)}" data-ab="${i}" data-side="${side}" data-k="${k}" ${m.includes(k)?"disabled":""}>${esc(label)}</button>`;
     return pagebar() + `<h3 class="qtitle">${esc(st.title)}</h3>
-      <div class="abb"><div>${st.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${st.order.map(k=>t("en",k,st.pairs[k][1])).join("")}</div></div>
+      ${done ? `<div class="abpairs">${st.pairs.map((p,k)=>`<div class="abrow" style="animation-delay:${k*.09}s"><span class="qopt abbt right">${esc(p[0])}</span><span class="abl" aria-hidden="true"></span><span class="qopt abbt right">${esc(p[1])}</span></div>`).join("")}</div>` : `<div class="abb"><div>${st.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${st.order.map(k=>t("en",k,st.pairs[k][1])).join("")}</div></div>`}
       ${done ? `<div class="qfb good"><b>${esc(st.good)}</b><p class="en">${esc(st.goodEn)}</p></div>` : ""}`;
   }
   if(st.q==="foto"){

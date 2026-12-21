@@ -48,6 +48,7 @@
 .pq-copts{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:8px;padding-top:12px;border-top:1.5px dashed #e2d7c4}.pq-copts:before{content:"Rispondi";align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7a6d60}
 .pq-copt{max-width:88%;text-align:left;padding:11px 15px;border-radius:18px 18px 6px 18px;border:1.5px solid #e2d7c4;background:#fffcf6;font-size:17px;color:#1f1a15}
 .pq-copt.no{background:#fbe9df;border-color:#9a3412;color:#9a3412}.pq-copt.no .pq-cen{color:#9a3412}
+.pq-paired{display:flex!important;flex-direction:column;gap:8px}.pq-prow{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;animation:pqbub .45s cubic-bezier(.2,.9,.3,1.2) both}.pq-prow .pq-opt{color:#215a2b;margin:0;text-align:center;width:100%;opacity:1;box-sizing:border-box}.pq-pl{height:3px;border-radius:2px;background:#2f7a3b;opacity:.55;margin:0 3px}
 .pq-copt{transition:background .25s,border-color .25s,color .25s,transform .2s}
 .pq-copt.ok{background:#e3f1e2;border-color:#2f7a3b;color:#215a2b;transform:scale(1.02)}
 .pq-copt.no{animation:pqshake .35s}
@@ -16413,6 +16414,7 @@ function PQMatch({it,x,done}){let[sel,setSel]=(0,vn.useState)(null),[ok,setOk]=(
   else{let b={};b[sel.side]=sel.k;b[side]=k;setBad(b);setMiss({...miss,[sel.k]:1,[k]:1});setSel(null);setTimeout(()=>setBad(null),700)}};
  let cls=(side,k)=>"pq-opt pq-pair "+(ok.includes(k)?"right":bad&&bad[side]===k?"wrong":sel&&sel.side===side&&sel.k===k?"sel":"");
  return LLh("div",{className:"pq-body"},LLh("h3",{className:"pq-h"},"Trova le coppie"),
+  ok.length===it.pairs.length?LLh("div",{className:"pq-paired"},it.pairs.map((q,k)=>LLh("div",{key:k,className:"pq-prow",style:{animationDelay:k*.09+"s"}},LLh("span",{className:"pq-opt pq-pair right",lang:"it"},q[0]),LLh("span",{className:"pq-pl","aria-hidden":"true"}),LLh("span",{className:"pq-opt pq-pair right"},q[1])))):
   LLh("div",{className:"pq-match"},LLh("div",null,it.pairs.map((q,k)=>LLh("button",{key:k,type:"button",className:cls("it",k),lang:"it",disabled:ok.includes(k),onClick:()=>tap("it",k)},q[0]))),
    LLh("div",null,it.order.map(k=>LLh("button",{key:k,type:"button",className:cls("en",k),disabled:ok.includes(k),onClick:()=>tap("en",k)},it.pairs[k][1])))),
   x&&LLh("div",{className:"pq-fb "+(x.ok?"good":"bad")},LLh("b",null,x.ok?"Perfetto! Tutte le coppie giuste.":"Fatto! Le coppie sbagliate tornano presto.")))}

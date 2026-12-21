@@ -672,6 +672,67 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .qtitle{font-family:var(--sans);font-weight:700;letter-spacing:-.02em;font-size:24px}
 .qguess{color:var(--accent)}
 
+/* practice after the lesson */
+.proffer{margin:18px 0 8px;background:#fffdf9;border:1px solid var(--line);border-radius:24px;padding:18px 18px 16px;text-align:center;box-shadow:0 10px 26px rgba(90,60,20,.10);animation:ptin .5s ease both}
+.proffer.gone{display:none}
+.proffer h3{font-family:var(--serif);font-size:26px;margin:6px 0 4px}
+.prsub{margin:0 0 14px;color:var(--ink)}
+.prsub span{display:block;color:var(--muted);font-size:14px;font-style:italic;margin-top:3px}
+.proffer .go{width:100%;margin-top:8px}
+.go.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
+.prfox{display:flex;align-items:center;justify-content:center;gap:10px}
+.prfox .foximg{width:52px;height:52px}
+.prfox.big .foximg{width:84px;height:84px}
+.prfox .bubble{margin:0}
+body.prop{overflow:hidden}
+.prbox{position:fixed;inset:0;z-index:60;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:fade .25s ease both}
+.prbox[hidden]{display:none}
+.prtop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:var(--paper);max-width:480px;margin:0 auto}
+.prtop .bar{flex:1;height:10px;border-radius:99px;background:#eadfcf;overflow:hidden}
+.prtop .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e8a25a,#b5532e);transition:width .35s ease}
+.prn{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.prbody{max-width:480px;margin:0 auto;padding:10px 20px 40px}
+.prbody .go{width:100%;margin-top:16px}
+.prterm{font-family:var(--serif);font-size:32px;font-weight:600;text-align:center;margin:18px 0 16px}
+.prend{text-align:center;padding-top:30px}
+.prend h2{font-family:var(--serif);font-size:34px;margin:10px 0 2px}
+.prscore{font-size:20px;margin:0 0 8px;color:var(--muted)}
+.prscore b{font-size:44px;color:var(--ink);font-family:var(--serif)}
+.go.ghost{text-decoration:none}
+
+.pzl{position:relative;margin-top:12px;border-radius:20px;overflow:hidden;background:#2a1a10;aspect-ratio:3/2}
+.pzl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pzg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+.pzt{border:0;padding:0;margin:0;background:#4a2c17;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);transition:opacity .35s,transform .35s;cursor:pointer}
+.pzt:nth-child(odd){background:#5a3820}
+.pzt:nth-child(4n+1):nth-child(even),.pzt:nth-child(4n+3):nth-child(even){background:#5a3820}
+.pzt.off{opacity:0;transform:scale(.85);pointer-events:none}
+.tcf{position:relative;margin-top:12px;border-radius:18px;overflow:hidden}
+.tcfb{display:block;width:100%;border:0;padding:0;background:none;cursor:crosshair}
+.tcfb img{display:block;width:100%;height:auto}
+.tcmiss{position:absolute;width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:#c4452f;transform:translate(-50%,-50%);pointer-events:none}
+.tcring{position:absolute;width:56px;height:56px;border-radius:50%;border:3px solid #fff;transform:translate(-50%,-50%);animation:ringp 1.4s ease-out infinite;pointer-events:none}
+.tclab{position:absolute;transform:translate(14px,-50%);padding:5px 11px;border-radius:12px;background:#fffdf9;font-weight:600;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.2);pointer-events:none}
+@keyframes ringp{0%{transform:translate(-50%,-50%) scale(.7);opacity:1}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+
+.cprac{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;margin:18px 0 6px;padding:14px;border-radius:20px;background:linear-gradient(135deg,#fff4e4,#fde4cc);border:1px solid #efd2b0;box-shadow:0 6px 16px rgba(154,91,42,.12)}
+.cprac.off{opacity:.6;background:#fffdf9;border-color:var(--line);box-shadow:none}
+.cpi{width:44px;height:44px;border-radius:14px;background:#b5532e;color:#fff;display:grid;place-items:center}
+.cprac.off .cpi{background:#cdbfae}
+.cpi svg{width:22px;height:22px}
+.cpt b{display:block;font-size:17px}
+.cpt span{display:block;font-size:13px;color:var(--muted);line-height:1.3;margin-top:2px}
+.cprac .go.small{width:auto;margin:0;padding:10px 16px;font-size:15px}
+
+@keyframes ptin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+
+/* matched pairs line up side by side when all are found */
+.abpairs{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+.abrow{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;animation:abin .45s cubic-bezier(.2,.9,.3,1.2) both}
+.abrow .qopt{color:#215a2b;margin:0;width:100%;opacity:1;pointer-events:none;display:flex;align-items:center;justify-content:center;min-height:52px;box-sizing:border-box}
+.abrow .abl{height:3px;border-radius:2px;background:#2f7a3b;opacity:.55;margin:0 3px}
+@keyframes abin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.abrow{animation:none}}
 
 /* ===== pasta course (warm kitchen colours instead of the night sky) ===== */
 :root{ --night1:#2a1a10; --night2:#4a2c17; --ice:#e8b45a; --ice-deep:#9a5b2a; }
@@ -1748,7 +1809,7 @@ function prDraw(){
     const m = (a && a.m) || [], sel = PR.sel, bad = PR.bad;
     const t = (side,k,label)=>`<button class="qopt abbt ${m.includes(k)?"right":(bad && bad[side]===k?"wrong":(sel && sel.side===side && sel.k===k?"sel":""))}" data-pab="${side}" data-k="${k}" ${m.includes(k)?"disabled":""}>${esc(label)}</button>`;
     body = `<h3 class="qtitle">Abbina le coppie</h3><p class="en" style="display:block">Match the words.</p>
-      <div class="abb"><div>${q.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${q.order.map(k=>t("en",k,q.pairs[k][1])).join("")}</div></div>`;
+      ${m.length===4 ? `<div class="abpairs">${q.pairs.map((p,k)=>`<div class="abrow" style="animation-delay:${k*.09}s"><span class="qopt abbt right">${esc(p[0])}</span><span class="abl" aria-hidden="true"></span><span class="qopt abbt right">${esc(p[1])}</span></div>`).join("")}</div>` : `<div class="abb"><div>${q.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${q.order.map(k=>t("en",k,q.pairs[k][1])).join("")}</div></div>`}`;
   }
   else if(q.f==="completa" || q.f==="ascolta"){
     const s = q.s, parts = s.it.split(s.gap), opts = q.opts || (q.opts = prShuffle(s.opts)), ok = opts.indexOf(s.gap);
@@ -2036,7 +2097,7 @@ function quizHTML(st, i){
     const cls = (side,k)=> m.includes(k) ? "right" : (ABW && ABW.i===i && ABW[side]===k ? "wrong" : (ABB && ABB.i===i && ABB.side===side && ABB.k===k ? "sel" : ""));
     const t = (side,k,label)=>`<button class="qopt abbt ${cls(side,k)}" data-ab="${i}" data-side="${side}" data-k="${k}" ${m.includes(k)?"disabled":""}>${esc(label)}</button>`;
     return pagebar() + `<h3 class="qtitle">${esc(st.title)}</h3>
-      <div class="abb"><div>${st.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${st.order.map(k=>t("en",k,st.pairs[k][1])).join("")}</div></div>
+      ${done ? `<div class="abpairs">${st.pairs.map((p,k)=>`<div class="abrow" style="animation-delay:${k*.09}s"><span class="qopt abbt right">${esc(p[0])}</span><span class="abl" aria-hidden="true"></span><span class="qopt abbt right">${esc(p[1])}</span></div>`).join("")}</div>` : `<div class="abb"><div>${st.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${st.order.map(k=>t("en",k,st.pairs[k][1])).join("")}</div></div>`}
       ${done ? `<div class="qfb good"><b>${esc(st.good)}</b><p class="en">${esc(st.goodEn)}</p></div>` : ""}`;
   }
   if(st.q==="foto"){
