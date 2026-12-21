@@ -1074,7 +1074,7 @@ let WORDS = [
   { it:"la pasta", en:"pasta" }, { it:"il viaggio", en:"the journey" }, { it:"il mercante", en:"the merchant" }, { it:"la leggenda", en:"the legend" }
 ];
 let LESSON = { id:"marcopolo", n:1, it:"Chi ha inventato la pasta?", en:"Who invented pasta?", key:"lingualecta:pasta:marcopolo:v1",
-  hero:"spaghetti", found:"ciotola", kind:"object", loot:"ciotola", nextId:"napoli", spotPhoto:"polo", addSay:"Aggiunta alle tue scoperte!",
+  hero:"polotravel", found:"ciotola", kind:"object", loot:"ciotola", nextId:"napoli", spotPhoto:"polo", addSay:"Aggiunta alle tue scoperte!",
   endFox:{ it:"Ho trovato qualcosa di molto antico… Che cos'è?", en:"I found something very old… What is it?" },
   app:{ id:"pasta-pizza/ciotola:fact", kind:"fact", icon:"ciotola", lessonId:"pasta-pizza/marcopolo", title:"La ciotola di noodles",
     fact:"The oldest noodles ever found, about 4,000 years old, were in an upturned bowl at Lajia, in China.", topic:"Cultura", place:"Lajia, Cina", era:"4.000 anni fa", href:"/courses/pasta-pizza" } };
@@ -1575,6 +1575,7 @@ function fox(it, en){
    PHOTOS AND DRAWINGS
    ============================================================ */
 const PHOTOS = {
+  polotravel:{ src:"../../images/pasta-polo-viaggio.jpg", alt:"Una miniatura antica: Marco Polo in viaggio, con una barca, i cammelli e la porta di una città", pos:"30% 50%", cap:"Marco Polo in viaggio, miniatura del «Livre des merveilles», circa 1410.", credit:"Livre des merveilles · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Marco_Polo_traveling.JPG" },
   polo:{ src:"../../images/c1765d44412f.jpg", alt:"Un ritratto di Marco Polo in mosaico: un uomo con la barba, un cappello rosso e un libro", cap:"Marco Polo, mosaico a Genova.", credit:"Salviati · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Marco_Polo_Mosaic_from_Palazzo_Tursi.jpg" },
   spaghetti:{ src:"../../images/1be14b3af268.jpg", alt:"In una fabbrica di pasta, centinaia di spaghetti lunghi e gialli pendono da una grande macchina verde", pos:"50% 40%", cap:"Spaghetti ad asciugare, Gragnano.", credit:"Pasta Faella", license:"CC BY-SA 2.0", url:"https://commons.wikimedia.org/wiki/File:Faella_Spaghetti.jpg" },
   factory:{ src:"../../images/c473c6dd433e.jpg", alt:"Una vecchia foto di una strada di Napoli: lunghe tende di pasta asciugano davanti a un laboratorio", pos:"50% 55%", cap:"Una fabbrica di maccheroni a Napoli, circa 1880.", credit:"Giorgio Sommer · pubblico dominio", license:"Public domain", url:"https://commons.wikimedia.org/wiki/File:Sommer,_Giorgio_(1834-1914)_-_n._6204_-_Napoli_-_Fabbrica_di_maccheroni.jpg" },
