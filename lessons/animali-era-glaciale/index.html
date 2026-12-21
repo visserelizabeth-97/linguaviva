@@ -672,6 +672,67 @@ h2{font-family:var(--serif);font-weight:600;font-size:30px;line-height:1.15;marg
 .qtitle{font-family:var(--sans);font-weight:700;letter-spacing:-.02em;font-size:24px}
 .qguess{color:var(--accent)}
 
+/* practice after the lesson */
+.proffer{margin:18px 0 8px;background:#fffdf9;border:1px solid var(--line);border-radius:24px;padding:18px 18px 16px;text-align:center;box-shadow:0 10px 26px rgba(90,60,20,.10);animation:ptin .5s ease both}
+.proffer.gone{display:none}
+.proffer h3{font-family:var(--serif);font-size:26px;margin:6px 0 4px}
+.prsub{margin:0 0 14px;color:var(--ink)}
+.prsub span{display:block;color:var(--muted);font-size:14px;font-style:italic;margin-top:3px}
+.proffer .go{width:100%;margin-top:8px}
+.go.ghost{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--line)}
+.prfox{display:flex;align-items:center;justify-content:center;gap:10px}
+.prfox .foximg{width:52px;height:52px}
+.prfox.big .foximg{width:84px;height:84px}
+.prfox .bubble{margin:0}
+body.prop{overflow:hidden}
+.prbox{position:fixed;inset:0;z-index:60;background:var(--paper);overflow-y:auto;-webkit-overflow-scrolling:touch;animation:fade .25s ease both}
+.prbox[hidden]{display:none}
+.prtop{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:12px;padding:calc(env(safe-area-inset-top) + 10px) 16px 10px;background:var(--paper);max-width:480px;margin:0 auto}
+.prtop .bar{flex:1;height:10px;border-radius:99px;background:#eadfcf;overflow:hidden}
+.prtop .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#e8a25a,#b5532e);transition:width .35s ease}
+.prn{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.prbody{max-width:480px;margin:0 auto;padding:10px 20px 40px}
+.prbody .go{width:100%;margin-top:16px}
+.prterm{font-family:var(--serif);font-size:32px;font-weight:600;text-align:center;margin:18px 0 16px}
+.prend{text-align:center;padding-top:30px}
+.prend h2{font-family:var(--serif);font-size:34px;margin:10px 0 2px}
+.prscore{font-size:20px;margin:0 0 8px;color:var(--muted)}
+.prscore b{font-size:44px;color:var(--ink);font-family:var(--serif)}
+.go.ghost{text-decoration:none}
+
+.pzl{position:relative;margin-top:12px;border-radius:20px;overflow:hidden;background:#2a1a10;aspect-ratio:3/2}
+.pzl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pzg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(3,1fr)}
+.pzt{border:0;padding:0;margin:0;background:#4a2c17;box-shadow:inset 0 0 0 1px rgba(255,255,255,.10);transition:opacity .35s,transform .35s;cursor:pointer}
+.pzt:nth-child(odd){background:#5a3820}
+.pzt:nth-child(4n+1):nth-child(even),.pzt:nth-child(4n+3):nth-child(even){background:#5a3820}
+.pzt.off{opacity:0;transform:scale(.85);pointer-events:none}
+.tcf{position:relative;margin-top:12px;border-radius:18px;overflow:hidden}
+.tcfb{display:block;width:100%;border:0;padding:0;background:none;cursor:crosshair}
+.tcfb img{display:block;width:100%;height:auto}
+.tcmiss{position:absolute;width:22px;height:22px;border-radius:50%;border:3px solid #fff;background:#c4452f;transform:translate(-50%,-50%);pointer-events:none}
+.tcring{position:absolute;width:56px;height:56px;border-radius:50%;border:3px solid #fff;transform:translate(-50%,-50%);animation:ringp 1.4s ease-out infinite;pointer-events:none}
+.tclab{position:absolute;transform:translate(14px,-50%);padding:5px 11px;border-radius:12px;background:#fffdf9;font-weight:600;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.2);pointer-events:none}
+@keyframes ringp{0%{transform:translate(-50%,-50%) scale(.7);opacity:1}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+
+.cprac{display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;margin:18px 0 6px;padding:14px;border-radius:20px;background:linear-gradient(135deg,#fff4e4,#fde4cc);border:1px solid #efd2b0;box-shadow:0 6px 16px rgba(154,91,42,.12)}
+.cprac.off{opacity:.6;background:#fffdf9;border-color:var(--line);box-shadow:none}
+.cpi{width:44px;height:44px;border-radius:14px;background:#b5532e;color:#fff;display:grid;place-items:center}
+.cprac.off .cpi{background:#cdbfae}
+.cpi svg{width:22px;height:22px}
+.cpt b{display:block;font-size:17px}
+.cpt span{display:block;font-size:13px;color:var(--muted);line-height:1.3;margin-top:2px}
+.cprac .go.small{width:auto;margin:0;padding:10px 16px;font-size:15px}
+
+@keyframes ptin{from{opacity:0;transform:translateX(-14px)}to{opacity:1;transform:none}}
+
+/* matched pairs line up side by side when all are found */
+.abpairs{display:flex;flex-direction:column;gap:8px;margin:14px 0 4px}
+.abrow{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center;animation:abin .45s cubic-bezier(.2,.9,.3,1.2) both}
+.abrow .qopt{color:#215a2b;margin:0;width:100%;opacity:1;pointer-events:none;display:flex;align-items:center;justify-content:center;min-height:52px;box-sizing:border-box}
+.abrow .abl{height:3px;border-radius:2px;background:#2f7a3b;opacity:.55;margin:0 3px}
+@keyframes abin{from{opacity:0;transform:translateY(8px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.abrow{animation:none}}
 </style>
 </head>
 <body>
@@ -1681,6 +1742,230 @@ Object.assign(FIG, {
 /* ============================================================
    RENDER STEPS
    ============================================================ */
+/* ============================================================
+   PRACTICE AFTER A LESSON (20 Dec 2026): words, grammar and sentences from this lesson,
+   one or two rounds of 7 mixed questions; "No, grazie" goes straight on to the next lesson.
+   ============================================================ */
+const PRACTICE = {"mammut": {"words": [["il mammut", "the mammoth"], ["la neve", "the snow"], ["il pelo", "the fur"], ["le zanne", "the tusks"], ["l'erba", "the grass"], ["il cucciolo", "the baby animal"], ["l'isola", "the island"], ["il ghiaccio", "the ice"]], "sents": [{"it": "Il mammut era grande come un elefante.", "en": "The mammoth was as big as an elephant.", "gap": "elefante", "opts": ["elefante", "gatto", "cavallo"]}, {"it": "Mangiava erba tutto il giorno.", "en": "It ate grass all day long.", "gap": "erba", "opts": ["erba", "carne", "pesce"]}, {"it": "Lyuba aveva solo un mese.", "en": "Lyuba was only one month old.", "gap": "mese", "opts": ["mese", "anno", "giorno"]}, {"it": "Gli ultimi mammut vivevano su un'isola fredda.", "en": "The last mammoths lived on a cold island.", "gap": "isola", "opts": ["isola", "montagna", "città"]}], "order": [{"it": "Il mammut aveva il pelo lungo.", "en": "The mammoth had long fur."}, {"it": "È inverno e fa molto freddo.", "en": "It's winter and it's very cold.", "trap": "fredda."}], "gram": [{"a": "Il mammut", "b": "grande.", "ok": "era", "choices": ["era", "aveva"], "en": "The mammoth was big.", "why": "Era = was."}, {"a": "Il mammut", "b": "due zanne.", "ok": "aveva", "choices": ["era", "aveva"], "en": "The mammoth had two tusks.", "why": "Aveva = had."}, {"a": "Lyuba", "b": "una femmina.", "ok": "era", "choices": ["era", "aveva"], "en": "Lyuba was a female.", "why": "Era = was."}, {"a": "Lyuba", "b": "solo un mese.", "ok": "aveva", "choices": ["era", "aveva"], "en": "Lyuba was only one month old.", "why": "Age in Italian: avere (aveva un mese)."}], "photo": {"tessere": [{"p": "lyuba", "opts": ["un cucciolo di mammut", "un elefante", "un orso"], "ok": 0, "fact": "È Lyuba, il cucciolo di mammut trovato nel ghiaccio.", "en": "It's Lyuba, the baby mammoth found in the ice."}, {"p": "zanne", "opts": ["le zanne", "i rami", "le ossa"], "ok": 0, "fact": "Sono le zanne di un mammut: lunghe fino a quattro metri.", "en": "They're a mammoth's tusks: up to four metres long."}], "quale": [{"ask": "il pelo", "photos": ["zanne", "pelo", "wrangel"], "ok": 1}, {"ask": "l'isola di Wrangel", "photos": ["wrangel", "lyuba", "mammut"], "ok": 0}], "tocca": [{"p": "mammut", "ask": "Tocca la proboscide!", "en": "Tap the trunk!", "label": "la proboscide", "x": [36, 60], "y": [50, 74], "at": [48, 62]}, {"p": "mammut", "ask": "Tocca le zanne!", "en": "Tap the tusks!", "label": "le zanne", "x": [12, 36], "y": [22, 46], "at": [24, 34]}]}}, "smilodonte": {"words": [["i denti", "the teeth"], ["la bocca", "the mouth"], ["il gatto", "the cat"], ["il lago", "the lake"], ["la coda", "the tail"], ["la zampa", "the paw"], ["il coltello", "the knife"], ["la tigre", "the tiger"]], "sents": [{"it": "I denti erano lunghi come una matita.", "en": "The teeth were as long as a pencil.", "gap": "matita", "opts": ["matita", "banana", "porta"]}, {"it": "C'è un lago nero.", "en": "There's a black lake.", "gap": "lago", "opts": ["lago", "mare", "fiume"]}, {"it": "Aveva la coda corta.", "en": "It had a short tail.", "gap": "coda", "opts": ["coda", "bocca", "testa"]}, {"it": "Era un grande gatto, non una tigre.", "en": "It was a big cat, not a tiger.", "gap": "gatto", "opts": ["gatto", "lupo", "cane"]}], "order": [{"it": "Lo smilodonte apriva la bocca.", "en": "Smilodon opened its mouth."}, {"it": "Il lago nero era una trappola.", "en": "The black lake was a trap.", "trap": "nera"}], "gram": [{"a": "", "b": "coda era corta.", "ok": "La", "choices": ["Il", "La", "Le"], "en": "The tail was short.", "why": "Coda: one, feminine: la."}, {"a": "", "b": "lago era nero.", "ok": "Il", "choices": ["Il", "La", "Le"], "en": "The lake was black.", "why": "Lago: one, masculine: il."}, {"a": "", "b": "zampe erano forti.", "ok": "Le", "choices": ["Il", "La", "Le"], "en": "The paws were strong.", "why": "Zampe: many, feminine: le."}, {"a": "", "b": "bocca era grande.", "ok": "La", "choices": ["Il", "La", "Le"], "en": "The mouth was big.", "why": "Bocca: one, feminine: la."}], "photo": {"tessere": [{"p": "skull", "opts": ["un cranio", "un sasso", "un elmo"], "ok": 0, "fact": "È il cranio dello smilodonte, con i due denti lunghi.", "en": "It's the skull of Smilodon, with its two long teeth."}, {"p": "labrea", "opts": ["un lago", "un deserto", "un bosco"], "ok": 0, "fact": "È il lago nero di Los Angeles: una trappola di catrame.", "en": "It's the black lake in Los Angeles: a tar trap."}], "quale": [{"ask": "lo smilodonte", "photos": ["lion", "smilo", "tiger"], "ok": 1}, {"ask": "il lago nero", "photos": ["labrea", "wrangel", "lyuba"], "ok": 0}], "tocca": [{"p": "smilo", "ask": "Tocca i denti!", "en": "Tap the teeth!", "label": "i denti", "x": [13, 37], "y": [52, 76], "at": [25, 64]}, {"p": "smilo", "ask": "Tocca la zampa!", "en": "Tap the paw!", "label": "la zampa", "x": [50, 74], "y": [66, 90], "at": [62, 78]}]}}, "bradipo": {"words": [["il bradipo", "the sloth"], ["l'albero", "the tree"], ["le foglie", "the leaves"], ["gli artigli", "the claws"], ["il ramo", "the branch"], ["il piede", "the foot"], ["l'osso", "the bone"], ["il leone", "the lion"]], "sents": [{"it": "Il bradipo di oggi vive sugli alberi.", "en": "Today's sloth lives in the trees.", "gap": "alberi", "opts": ["alberi", "laghi", "case"]}, {"it": "Con gli artigli prendeva i rami.", "en": "With its claws it grabbed the branches.", "gap": "rami", "opts": ["rami", "pesci", "sassi"]}, {"it": "Camminava sul lato dei piedi.", "en": "It walked on the sides of its feet.", "gap": "piedi", "opts": ["piedi", "denti", "occhi"]}, {"it": "Jefferson pensa: è un leone gigante!", "en": "Jefferson thinks: it's a giant lion!", "gap": "leone", "opts": ["leone", "lupo", "gatto"]}], "order": [{"it": "Il bradipo mangia le foglie.", "en": "The sloth eats leaves."}, {"it": "Era lungo sei metri.", "en": "It was six metres long.", "trap": "lunga"}], "gram": [{"a": "In America", "b": "un bradipo gigante.", "ok": "c'era", "choices": ["c'era", "c'erano"], "en": "In America there was a giant sloth.", "why": "One thing: c'era."}, {"a": "Nel lago nero", "b": "tante ossa.", "ok": "c'erano", "choices": ["c'era", "c'erano"], "en": "In the black lake there were lots of bones.", "why": "Many things: c'erano."}, {"a": "Sull'albero", "b": "un bradipo piccolo.", "ok": "c'era", "choices": ["c'era", "c'erano"], "en": "In the tree there was a small sloth.", "why": "One thing: c'era."}, {"a": "In America del Nord", "b": "mammut e smilodonti.", "ok": "c'erano", "choices": ["c'era", "c'erano"], "en": "In North America there were mammoths and sabre-toothed cats.", "why": "Many things: c'erano."}], "photo": {"tessere": [{"p": "slothnow", "opts": ["un bradipo", "una scimmia", "un orso"], "ok": 0, "fact": "È un bradipo di oggi: lento, sugli alberi.", "en": "It's a sloth of today: slow, in the trees."}, {"p": "megalonyx", "opts": ["delle ossa", "delle pietre", "dei rami"], "ok": 0, "fact": "Sono le ossa del bradipo gigante di Jefferson.", "en": "They're the bones of Jefferson's giant sloth."}], "quale": [{"ask": "il bradipo di oggi", "photos": ["megaterio", "slothnow", "direwolf"], "ok": 1}, {"ask": "il bradipo gigante", "photos": ["mammut", "lion", "megaterio"], "ok": 2}], "tocca": [{"p": "megaterio", "ask": "Tocca gli artigli!", "en": "Tap the claws!", "label": "gli artigli", "x": [40, 64], "y": [50, 74], "at": [52, 62]}, {"p": "megaterio", "ask": "Tocca la bocca!", "en": "Tap the mouth!", "label": "la bocca", "x": [27, 51], "y": [7, 31], "at": [39, 19]}]}}, "metalupo": {"words": [["il lupo", "the wolf"], ["il branco", "the pack"], ["la testa", "the head"], ["il cranio", "the skull"], ["la notte", "the night"], ["le ossa", "the bones"], ["il museo", "the museum"], ["il muro", "the wall"]], "sents": [{"it": "Arriva un branco di metalupi.", "en": "A pack of dire wolves arrives.", "gap": "branco", "opts": ["branco", "lago", "muro"]}, {"it": "Aveva la testa grande e i denti forti.", "en": "It had a big head and strong teeth.", "gap": "testa", "opts": ["testa", "coda", "zampa"]}, {"it": "Nel museo c'è un muro di crani.", "en": "In the museum there's a wall of skulls.", "gap": "muro", "opts": ["muro", "lago", "branco"]}, {"it": "Lo smilodonte era più forte.", "en": "The sabre-toothed cat was stronger.", "gap": "forte", "opts": ["forte", "piccolo", "lento"]}], "order": [{"it": "I metalupi vivevano in branco.", "en": "Dire wolves lived in packs."}, {"it": "È notte al lago nero.", "en": "It's night at the black lake.", "trap": "nera"}], "gram": [{"a": "Il metalupo era", "b": "grande del lupo.", "ok": "più", "choices": ["più", "meno"], "en": "The dire wolf was bigger than the wolf.", "why": "Bigger = più grande."}, {"a": "Il lupo era", "b": "pesante del metalupo.", "ok": "meno", "choices": ["più", "meno"], "en": "The wolf was less heavy than the dire wolf.", "why": "Less heavy = meno pesante."}, {"a": "Il metalupo era più grande", "b": "lupo.", "ok": "del", "choices": ["del", "della"], "en": "The dire wolf was bigger than the wolf.", "why": "Di + il lupo = del lupo."}, {"a": "Lo smilodonte era più forte", "b": "metalupi.", "ok": "dei", "choices": ["dei", "delle"], "en": "The sabre-toothed cat was stronger than the dire wolves.", "why": "Di + i metalupi = dei metalupi."}], "photo": {"tessere": [{"p": "skullwall", "opts": ["tanti crani", "tante pietre", "tanti libri"], "ok": 0, "fact": "È il muro con 400 crani di metalupo, a Los Angeles.", "en": "It's the wall of 400 dire wolf skulls, in Los Angeles."}, {"p": "direwolf", "opts": ["un metalupo", "una volpe", "un orso"], "ok": 0, "fact": "È un metalupo: più grande e più pesante di un lupo.", "en": "It's a dire wolf: bigger and heavier than a wolf."}], "quale": [{"ask": "il metalupo", "photos": ["smilo", "direwolf", "mammut"], "ok": 1}, {"ask": "il muro di crani", "photos": ["labrea", "skullwall", "zanne"], "ok": 1}], "tocca": []}}};
+const PR = { round:0, q:[], i:0, ok:0, a:null, bank:null };
+function prShuffle(a){ a = a.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]] = [a[j],a[i]]; } return a; }
+function prPick(arr, round, n){ if(!arr.length) return []; const out = []; for(let k=0;k<n;k++) out.push(arr[(round*n + k) % arr.length]); return out; }
+/* a wrong tile that looks right: another ending of one of the sentence's own words */
+function prTrap(words){
+  const w = words.map(x=>x.replace(/[.,!?:;]+$/,"")).filter(x=>x.length>3)[0] || words[0];
+  const tail = words.find(x=>x.startsWith(w)) ? (words.find(x=>x.startsWith(w)).match(/[.,!?:;]+$/)||[""])[0] : "";
+  const swap = { o:"a", a:"e", e:"i", i:"e" }, last = w.slice(-1).toLowerCase();
+  return swap[last] ? w.slice(0,-1) + swap[last] + tail : w + "e";
+}
+/* one round: seven different formats, never the same twice in a row */
+function prRound(round){
+  const P = PR.bank || PRACTICE[LESSON.id], W = prShuffle(P.words), r = round;
+  const ws = prPick(W, 0, 4), others = W.filter(w=>!ws.includes(w));
+  const pool = PR.bank ? prShuffle : (x=>x);
+  const sent = prPick(pool(P.sents), r, 2), gram = prPick(pool(P.gram), r, 2), ord = prPick(pool(P.order), r, 1)[0];
+  const w1 = others[0] || W[4 % W.length], w2 = others[1] || W[5 % W.length];
+  const wrongEn = w => prShuffle(P.words.filter(x=>x!==w)).slice(0,2).map(x=>x[1]);
+  const wrongIt = w => prShuffle(P.words.filter(x=>x!==w)).slice(0,2).map(x=>x[0]);
+  const ph = P.photo || { tessere:[], quale:[], tocca:[] };
+  const rp = a => a.length ? (PR.bank ? a[Math.floor(Math.random()*a.length)] : a[r % a.length]) : null;
+  const tes = rp(ph.tessere), qf = rp(ph.quale), tf = rp(ph.tocca);
+  const Q = {
+    abbina:{ f:"abbina", pairs:ws, order:prShuffle([0,1,2,3]) },
+    completa:{ f:"completa", s:sent[0] },
+    significa:{ f:"significa", w:w1, opts:prShuffle([w1[1], ...wrongEn(w1)]) },
+    grammar:{ f:"grammar", g:gram[0] },
+    ordina:{ f:"ordina", s:ord, tiles:prShuffle([...ord.it.split(/\s+/), ...(ord.trap ? [ord.trap] : [prTrap(ord.it.split(/\s+/))])]) },
+    ascolta:{ f:"ascolta", s:sent[1] },
+    comesidice:{ f:"comesidice", w:w2, opts:prShuffle([w2[0], ...wrongIt(w2)]) },
+    tessere: tes && { f:"tessere", t:tes },
+    qualefoto: qf && { f:"qualefoto", t:qf },
+    toccafoto: tf && { f:"toccafoto", t:tf }
+  };
+  /* round 1 and round 2: eight different formats each, the photo puzzle in both, never the same format twice in a row */
+  const order = r ? ["qualefoto","grammar","significa","completa","tessere","ordina","toccafoto","abbina"]
+                  : ["tessere","abbina","completa","grammar","toccafoto","ordina","ascolta","comesidice"];
+  return order.map(k=>Q[k]).filter(Boolean);
+}
+function practiceOffer(){
+  if(!PRACTICE[LESSON.id]) return "";
+  return `<div class="proffer" id="prOffer">
+    <div class="prfox"><img class="foximg" src="${FOX_SRC}" alt=""><div class="bubble plain">Ripassiamo?</div></div>
+    <h3>Practise this lesson</h3>
+    <p class="prsub">Words, grammar and phrases from this lesson.</p>
+    <button class="go nudge" id="prYes">Yes, let's practise!</button>
+    <button class="go ghost" id="prNo">No, thanks <span class="arr" aria-hidden="true">→</span></button>
+  </div>`;
+}
+function showAfterNext(scroll){
+  const off = $("#prOffer"); if(off) off.classList.add("gone");
+  const nx = $("#afterNext"); if(!nx) return; nx.hidden = false;
+  if(LESSON.last){ nx.innerHTML = completeHTML(); wire(nx); if(allDone()) setTimeout(()=>{ SFX.reveal(); confetti(); say("Corso completato! Congratulazioni!"); }, 500); }
+  if(scroll) setTimeout(()=>{ const y = nx.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6; scrollTo({ top:y, behavior:"smooth" }); }, 80);
+}
+/* the course page: practise every lesson finished so far */
+function courseBank(){
+  const ids = COURSE.lessons.map(l=>l.id).filter(id=>PRACTICE[id] && (id===LESSON.id ? S.done : lessonState(id).done));
+  if(!ids.length) return null;
+  const B = { words:[], sents:[], order:[], gram:[], photo:{ tessere:[], quale:[], tocca:[] }, ids };
+  ids.forEach(id=>{ const P = PRACTICE[id]; B.words.push(...P.words); B.sents.push(...P.sents); B.order.push(...P.order); B.gram.push(...P.gram);
+    if(P.photo) ["tessere","quale","tocca"].forEach(k=>B.photo[k].push(...P.photo[k])); });
+  return B;
+}
+function prStart(round, bank){
+  if(bank !== undefined) PR.bank = bank;
+  PR.round = round; PR.q = prRound(round); PR.i = 0; PR.ok = 0; PR.a = null;
+  let el = $("#prBox");
+  if(!el){ el = document.createElement("div"); el.id = "prBox"; el.className = "prbox"; el.setAttribute("role","dialog"); el.setAttribute("aria-label","Practise this lesson"); document.body.appendChild(el); }
+  document.body.classList.add("prop"); el.hidden = false; prDraw();
+}
+function prClose(){ const el = $("#prBox"); if(el) el.hidden = true; document.body.classList.remove("prop"); if(canSpeak) speechSynthesis.cancel(); }
+function prHead(){
+  const n = PR.q.length, pct = Math.round(100 * PR.i / n);
+  return `<div class="prtop"><button class="iconbtn" id="prX" aria-label="Chiudi">${ICON.close}</button><div class="bar"><i style="width:${Math.max(pct,3)}%"></i></div><span class="prn">${PR.round ? "Giro 2" : "Giro 1"}</span></div>`;
+}
+function prDraw(){
+  const el = $("#prBox"), q = PR.q[PR.i], a = PR.a;
+  if(!q){ return prEnd(); }
+  const done = a!=null && (q.f!=="abbina" || a.m.length===4) && (q.f!=="ordina" || a.o.length===q.tiles.length - 1) && (q.f!=="tessere" || a.pick!=null) && (q.f!=="toccafoto" || a.found);
+  let body = "";
+  const cls = (k, ok) => a==null ? "" : (k===ok ? "right" : (k===a ? "wrong" : "dim"));
+  if(q.f==="abbina"){
+    const m = (a && a.m) || [], sel = PR.sel, bad = PR.bad;
+    const t = (side,k,label)=>`<button class="qopt abbt ${m.includes(k)?"right":(bad && bad[side]===k?"wrong":(sel && sel.side===side && sel.k===k?"sel":""))}" data-pab="${side}" data-k="${k}" ${m.includes(k)?"disabled":""}>${esc(label)}</button>`;
+    body = `<h3 class="qtitle">Abbina le coppie</h3><p class="en" style="display:block">Match the words.</p>
+      ${m.length===4 ? `<div class="abpairs">${q.pairs.map((p,k)=>`<div class="abrow" style="animation-delay:${k*.09}s"><span class="qopt abbt right">${esc(p[0])}</span><span class="abl" aria-hidden="true"></span><span class="qopt abbt right">${esc(p[1])}</span></div>`).join("")}</div>` : `<div class="abb"><div>${q.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${q.order.map(k=>t("en",k,q.pairs[k][1])).join("")}</div></div>`}`;
+  }
+  else if(q.f==="completa" || q.f==="ascolta"){
+    const s = q.s, parts = s.it.split(s.gap), opts = q.opts || (q.opts = prShuffle(s.opts)), ok = opts.indexOf(s.gap);
+    body = (q.f==="ascolta" ? `<h3 class="qtitle">Ascolta e scegli</h3><div class="playrow"><button class="playbig js-prplay" data-t="${esc(s.it)}" aria-label="Ascolta">${ICON.soundOn}</button><button class="playslow js-prplay" data-t="${esc(s.it)}" data-slow="1">slow</button></div>`
+                             : `<h3 class="qtitle">Completa la frase</h3>`) +
+      `<p class="qsent ${q.f==="ascolta"?"c":""}">${esc(parts[0])}<span class="blank ${a!=null?"ok":""}">${a!=null?esc(s.gap):"&nbsp;"}</span>${esc(parts.slice(1).join(s.gap))}</p>
+       <p class="en" style="display:block${q.f==="ascolta"?";text-align:center":""}">${esc(s.en)}</p>
+       <div class="choices ${q.f==="ascolta"?"col":""}">${opts.map((o,k)=>`<button class="qopt ${a==="skip"?(k===ok?"right":"dim"):cls(k,ok)}" data-po="${k}" ${a!=null?"disabled":""}>${esc(o)}</button>`).join("")}</div>
+       ${q.f==="ascolta" && a==null ? `<button class="qskip" id="prSkip">I can't listen right now</button>` : ""}`;
+    q.ok = ok;
+  }
+  else if(q.f==="significa" || q.f==="comesidice"){
+    const it = q.f==="significa", ok = q.opts.indexOf(it ? q.w[1] : q.w[0]);
+    body = `<h3 class="qtitle">${it ? "Cosa vuol dire?" : "Come si dice?"}</h3>
+      <p class="prterm" ${it?`data-say="${esc(q.w[0])}"`:""}>${esc(it ? q.w[0] : q.w[1])}</p>
+      <div class="choices col">${q.opts.map((o,k)=>`<button class="qopt ${cls(k,ok)}" data-po="${k}" ${a!=null?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
+    q.ok = ok;
+  }
+  else if(q.f==="tessere"){
+    const t = q.t, ph = PHOTOS[t.p], open = (a && a.open) || [], picked = a && a.pick!=null;
+    body = `<h3 class="qtitle">Cos'è?</h3><p class="en" style="display:block">Tocca le tessere. Indovina quando vuoi! <i>Tap the tiles, guess whenever you like.</i></p>
+      <div class="pzl"><img src="${ph.src}" alt="${picked?esc(ph.alt):""}" style="object-position:${ph.pos||"50% 50%"}">
+        <div class="pzg">${Array.from({length:12},(_,k)=>`<button class="pzt ${picked||open.includes(k)?"off":""}" data-pz="${k}" aria-label="Apri la tessera ${k+1}" ${picked||open.includes(k)?"disabled":""}></button>`).join("")}</div></div>
+      <p class="fcred">Foto: ${esc(ph.credit)}</p>
+      <div class="choices">${t.opts.map((o,k)=>`<button class="qopt ${picked?(k===t.ok?"right":(k===a.pick?"wrong":"dim")):""}" data-pzo="${k}" ${picked?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
+  }
+  else if(q.f==="qualefoto"){
+    const t = q.t;
+    body = `<h3 class="qtitle">Quale foto?</h3><p class="prterm">${esc(t.ask)}</p>
+      <div class="fotos">${t.photos.map((k,n)=>{ const ph = PHOTOS[k]; return `<button class="foto ${a!=null?(n===t.ok?"right":(n===a?"wrong":"dim")):""}" data-po="${n}" ${a!=null?"disabled":""} aria-label="Foto ${n+1}"><img src="${ph.src}" alt="" style="object-position:${ph.pos||"50% 50%"}">${a!=null&&(n===t.ok||n===a)?`<span class="fmark">${n===t.ok?"✓":"✕"}</span>`:""}</button>`; }).join("")}</div>`;
+    q.ok = t.ok;
+  }
+  else if(q.f==="toccafoto"){
+    const t = q.t, ph = PHOTOS[t.p], s = a || { tries:[], found:false };
+    body = `<h3 class="qtitle">${esc(t.ask)}</h3><p class="en" style="display:block">${esc(t.en)}</p>
+      <div class="tcf"><button class="tcfb" id="prTap" ${s.found?"disabled":""} aria-label="${esc(t.ask)}"><img src="${ph.src}" alt="${esc(ph.alt)}"></button>
+        ${s.tries.filter(x=>!x.hit).slice(-1).map(x=>s.found?"":`<span class="tcmiss" style="left:${x.x}%;top:${x.y}%"></span>`).join("")}
+        ${s.found ? `<span class="tcring" style="left:${t.at[0]}%;top:${t.at[1]}%"></span><span class="tclab" style="left:${Math.min(t.at[0],70)}%;top:${t.at[1]}%">${esc(t.label)}</span>` : ""}</div>
+      <p class="fcred">Foto: ${esc(ph.credit)}</p>
+      ${!s.found && s.tries.length ? `<p class="tryagain">No, prova ancora!</p>` : ""}`;
+  }
+  else if(q.f==="grammar"){
+    const g = q.g, ok = g.choices.indexOf(g.ok);
+    body = `<h3 class="qtitle">Quale va bene?</h3>
+      <p class="qsent">${esc(g.a)} <span class="blank ${a!=null?"ok":""}" style="min-width:70px">${a!=null?esc(g.ok):"&nbsp;"}</span> ${esc(g.b)}</p>
+      <p class="en" style="display:block">${esc(g.en)}</p>
+      <div class="choices two">${g.choices.map((c,k)=>`<button class="qopt ${cls(k,ok)}" data-po="${k}" ${a!=null?"disabled":""}>${esc(c)}</button>`).join("")}</div>`;
+    q.ok = ok;
+  }
+  else if(q.f==="ordina"){
+    const o = (a && a.o) || [], need = q.tiles.length - 1, full = o.length===need;
+    const right = full && o.map(k=>q.tiles[k]).join(" ")===q.s.it;
+    body = `<h3 class="qtitle">Metti in ordine</h3><p class="en" style="display:block">${esc(q.s.en)}</p>
+      <div class="ordline">${o.length ? o.map(k=>`<button class="tile ${full?(right?"ok":"no"):""}" data-pt="${k}" data-placed="1" ${full?"disabled":""}>${esc(q.tiles[k])}</button>`).join("") : `<span class="ordhint">Tocca le parole in ordine</span>`}</div>
+      <div class="bank">${q.tiles.map((t,k)=>`<button class="tile ${o.includes(k)?"ghost":""}" data-pt="${k}" ${o.includes(k)||full?"disabled":""}>${esc(t)}</button>`).join("")}</div>`;
+    q.right = right;
+  }
+  let fb = "";
+  if(done){
+    const right = q.f==="abbina" ? true : q.f==="ordina" ? q.right : q.f==="tessere" ? a.pick===q.t.ok : q.f==="toccafoto" ? a.hit : (a==="skip" ? null : a===q.ok);
+    const n0 = q.f==="tessere" ? (a.open||[]).length : 0, stars = q.f==="tessere" && right ? (n0<=3?"★★★ ":n0<=6?"★★ ":"★ ") : "";
+    const line = q.f==="tessere" ? q.t.fact : q.f==="qualefoto" ? q.t.ask : q.f==="toccafoto" ? (a.hit ? "Sì! " : "Ecco: ") + q.t.label : q.f==="abbina" ? q.pairs.map(x=>x[0]+" = "+x[1]).join(" · ") : q.f==="ordina" ? q.s.it : q.f==="grammar" ? (q.g.a + " " + q.g.ok + " " + q.g.b).replace(/\s+([.,!?])/g,"$1").trim() : (q.f==="completa"||q.f==="ascolta") ? q.s.it : q.f==="significa" ? q.w[0] + " = " + q.w[1] : q.w[1] + " = " + q.w[0];
+    fb = `<div class="qfb ${right===null?"skip":right?"good":"bad"}"><b>${right===null?"Nessun problema!":right?stars+"Giusto!":"Quasi! Ecco:"}</b><p class="p">${esc(line)}</p>${q.f==="tessere" ? `<p class="en" style="display:block">${esc(q.t.en)}</p>` : ""}${q.f==="grammar" && q.g.why ? `<p class="en" style="display:block">${esc(q.g.why)}</p>` : ""}</div>
+      <button class="go" id="prNext">${PR.i < PR.q.length-1 ? "Continua" : "Fine del giro"} <span aria-hidden="true">→</span></button>`;
+  }
+  el.innerHTML = prHead() + `<div class="prbody">${body}${fb}</div>`;
+  prWire(el);
+}
+function prAnswer(v){
+  const q = PR.q[PR.i]; if(PR.a!=null) return;
+  PR.a = v;
+  if(v!=="skip"){ if(v===q.ok){ PR.ok++; SFX.pick(); } else SFX.tap(); }
+  if(q.f==="completa"||q.f==="ascolta") say(q.s.it); else if(q.f==="grammar") say((q.g.a+" "+q.g.ok+" "+q.g.b).trim()); else if(q.f==="comesidice") say(q.w[0]); else if(q.f==="significa") say(q.w[0]);
+  prDraw();
+}
+function prWire(el){
+  el.querySelector("#prX").onclick = ()=>{ prClose(); if(!PR.bank) showAfterNext(true); };
+  el.querySelectorAll("[data-po]").forEach(b=>b.onclick=()=>prAnswer(+b.dataset.po));
+  el.querySelectorAll(".js-prplay").forEach(b=>b.onclick=()=>{ if(!canSpeak) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(b.dataset.t); u.lang="it-IT"; u.rate = b.dataset.slow ? .6 : .88; if(itVoice) u.voice = itVoice; speechSynthesis.speak(u); });
+  const sk = el.querySelector("#prSkip"); if(sk) sk.onclick = ()=>prAnswer("skip");
+  const q = PR.q[PR.i];
+  if(q && q.f==="ascolta" && PR.a==null && !q.played){ q.played = true; setTimeout(()=>{ const b = el.querySelector(".js-prplay"); if(b) b.click(); }, 400); }
+  if(q && (q.f==="significa") && PR.a==null && !q.played){ q.played = true; setTimeout(()=>say(q.w[0]), 300); }
+  if(q && (q.f==="qualefoto"||q.f==="toccafoto") && PR.a==null && !q.played){ q.played = true; setTimeout(()=>say(q.f==="qualefoto" ? q.t.ask : q.t.ask), 300); }
+  el.querySelectorAll("[data-pab]").forEach(b=>b.onclick=()=>{
+    const side = b.dataset.pab, k = +b.dataset.k, a = PR.a || { m:[] };
+    if(a.m.includes(k)) return; PR.bad = null;
+    if(!PR.sel || PR.sel.side===side){ PR.sel = { side, k }; SFX.tap(); if(side==="it") say(q.pairs[k][0]); }
+    else if(PR.sel.k===k){ a.m.push(k); PR.sel = null; SFX.pick(); say(q.pairs[k][0]); PR.a = a; if(a.m.length===4) PR.ok++; }
+    else { PR.bad = { [PR.sel.side]:PR.sel.k, [side]:k }; PR.sel = null; SFX.tap(); setTimeout(()=>{ PR.bad = null; prDraw(); }, 700); }
+    PR.a = a; prDraw();
+  });
+  el.querySelectorAll("[data-pt]").forEach(b=>b.onclick=()=>{
+    const k = +b.dataset.pt, a = PR.a || { o:[] }, need = q.tiles.length - 1;
+    if(b.dataset.placed){ a.o = a.o.filter(x=>x!==k); }
+    else if(!a.o.includes(k) && a.o.length < need){ a.o.push(k); say(q.tiles[k].replace(/[.,!?]/g,"")); }
+    PR.a = a;
+    if(a.o.length===need){ const right = a.o.map(x=>q.tiles[x]).join(" ")===q.s.it; if(right){ PR.ok++; SFX.pick(); } else SFX.tap(); setTimeout(()=>say(q.s.it), 350); }
+    prDraw();
+  });
+  el.querySelectorAll("[data-pz]").forEach(b=>b.onclick=()=>{ const s = PR.a || { open:[] }; if(s.pick!=null) return; const k = +b.dataset.pz; if(!s.open.includes(k)){ s.open.push(k); SFX.tap(); } PR.a = s; b.classList.add("off"); b.disabled = true; });
+  el.querySelectorAll("[data-pzo]").forEach(b=>b.onclick=()=>{ const s = PR.a || { open:[] }; if(s.pick!=null) return; s.pick = +b.dataset.pzo; PR.a = s;
+    if(s.pick===q.t.ok){ PR.ok++; SFX.pick(); } else SFX.tap(); say(q.t.fact); prDraw(); });
+  const tp = el.querySelector("#prTap"); if(tp) tp.onclick = (e)=>{
+    const s = PR.a || { tries:[], found:false }; if(s.found) return;
+    const r = tp.getBoundingClientRect(), x = 100*(e.clientX-r.left)/r.width, y = 100*(e.clientY-r.top)/r.height, t = q.t;
+    let hit = x>=t.x[0] && x<=t.x[1] && y>=t.y[0] && y<=t.y[1];
+    if(hit && t.not) hit = !(x>=t.not[0][0] && x<=t.not[0][1] && y>=t.not[1][0] && y<=t.not[1][1]);
+    s.tries.push({ x, y, hit });
+    if(hit){ s.found = true; s.hit = s.tries.length===1 || true; PR.ok++; SFX.pick(); say("Sì! " + t.label); }
+    else if(s.tries.length>=3){ s.found = true; s.hit = false; SFX.tap(); say(t.label); }
+    else SFX.tap();
+    PR.a = s; prDraw(); };
+  const nx = el.querySelector("#prNext"); if(nx) nx.onclick = ()=>{ PR.i++; PR.a = null; PR.sel = null; SFX.next(); prDraw(); el.scrollTop = 0; };
+  const a1 = el.querySelector("#prAgain"); if(a1) a1.onclick = ()=>{ SFX.next(); prStart(1); };
+  const go = el.querySelector("#prGo"); if(go) go.onclick = ()=>{ prClose(); if(PR.bank){ return; } if(LESSON.last){ showAfterNext(true); } else { SFX.next(); openLesson(LESSON.nextId); } };
+}
+function prEnd(){
+  const el = $("#prBox"), n = PR.q.length, all = PR.ok===n;
+  S.practised = (S.practised||0) + 1; save();
+  el.innerHTML = prHead().replace(/width:\d+%/,"width:100%") + `<div class="prbody prend">
+    <div class="prfox big"><img class="foximg" src="${FOX_SRC}" alt=""></div>
+    <h2>${all ? "Perfetto!" : PR.ok >= n-2 ? "Bravo!" : "Ben fatto!"}</h2>
+    <p class="prscore"><b>${PR.ok}</b> su ${n}</p>
+    <p class="prsub">${PR.round ? "Due giri finiti!" : "Primo giro finito."}<span>${PR.round ? "Two rounds done!" : "First round done. One more?"}</span></p>
+    ${PR.round ? "" : `<button class="go ghost" id="prAgain">Un altro giro</button>`}
+    <button class="go nudge" id="prGo">${PR.bank ? "Fine" : LESSON.last ? "Avanti" : "Prossima lezione"} <span class="arr" aria-hidden="true">→</span></button>
+  </div>`;
+  SFX.done(); if(all) confetti();
+  prWire(el);
+}
+
 function renderStep(i){
   const st = STEPS[i];
   const el = document.createElement("section");
@@ -1840,7 +2125,7 @@ function quizHTML(st, i){
     const cls = (side,k)=> m.includes(k) ? "right" : (ABW && ABW.i===i && ABW[side]===k ? "wrong" : (ABB && ABB.i===i && ABB.side===side && ABB.k===k ? "sel" : ""));
     const t = (side,k,label)=>`<button class="qopt abbt ${cls(side,k)}" data-ab="${i}" data-side="${side}" data-k="${k}" ${m.includes(k)?"disabled":""}>${esc(label)}</button>`;
     return pagebar() + `<h3 class="qtitle">${esc(st.title)}</h3>
-      <div class="abb"><div>${st.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${st.order.map(k=>t("en",k,st.pairs[k][1])).join("")}</div></div>
+      ${done ? `<div class="abpairs">${st.pairs.map((p,k)=>`<div class="abrow" style="animation-delay:${k*.09}s"><span class="qopt abbt right">${esc(p[0])}</span><span class="abl" aria-hidden="true"></span><span class="qopt abbt right">${esc(p[1])}</span></div>`).join("")}</div>` : `<div class="abb"><div>${st.pairs.map((p,k)=>t("it",k,p[0])).join("")}</div><div>${st.order.map(k=>t("en",k,st.pairs[k][1])).join("")}</div></div>`}
       ${done ? `<div class="qfb good"><b>${esc(st.good)}</b><p class="en">${esc(st.goodEn)}</p></div>` : ""}`;
   }
   if(st.q==="foto"){
@@ -2067,8 +2352,8 @@ function renderStepRest(st, el){
         <div class="fden">${esc(DISCOVERY.factEn)}</div>
         <button class="mbtn add" id="addDisc">${got?(beast?"✓ In your Bestiary":"✓ In your Discoveries"):(beast?"+ Add to Bestiary":"+ Add to Discoveries")}</button>
       </div>
-      <div class="after" id="after" hidden>
-        ${LESSON.last ? completeHTML() : `<div class="nextbig">
+      <div class="after" id="after" hidden>${practiceOffer()}<div id="afterNext" ${PRACTICE[LESSON.id]?"hidden":""}>
+        ${LESSON.last ? "" : `<div class="nextbig">
           <div class="nxcard">
             <img src="${NEXT.img}" alt="${esc(NEXT.alt)}" style="object-position:${NEXT.pos||"50% 50%"}">
             <div class="nxbody">
@@ -2080,7 +2365,7 @@ function renderStepRest(st, el){
             </div>
           </div>
         </div>`}
-      </div>
+      </div></div>
     </div>`;
   }
 }
@@ -2410,7 +2695,7 @@ function wire(root){
     SFX.done(); confetti(); sparkle(ch); say(LESSON.addSay || "Aggiunta alle tue scoperte!");
     setTimeout(()=>{
       const after = $("#after"); after.hidden = false;
-      if(LESSON.last){ after.innerHTML = completeHTML(); wire(after); if(allDone()) setTimeout(()=>{ SFX.reveal(); confetti(); say("Corso completato! Congratulazioni!"); }, 700); }
+      if(PRACTICE[LESSON.id]) say("Ripassiamo?"); else showAfterNext(false);
       const y = after.getBoundingClientRect().top + scrollY - $("#top").offsetHeight - 6;
       scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
     }, 1400);
@@ -2427,6 +2712,8 @@ function wire(root){
   };
   const ad = root.querySelector("#addDisc");
   if(ad) ad.onclick = collect;
+  const py = root.querySelector("#prYes"); if(py) py.onclick = ()=>{ SFX.next(); prStart(0, null); };
+  const pn = root.querySelector("#prNo"); if(pn) pn.onclick = ()=>{ SFX.next(); showAfterNext(true); };
   const nl = root.querySelector("#nextLesson");
   if(nl) nl.onclick = ()=>{ SFX.next(); if(LESSON.nextId) openLesson(LESSON.nextId); };
   root.querySelectorAll(".cdone [data-open]").forEach(b=>b.onclick=()=>{ SFX.next(); openLesson(b.dataset.open); });
@@ -2626,10 +2913,15 @@ function course(){
         <div><div class="lt">${esc(l.it)}</div><div class="ls">${esc(l.en)}</div></div>
         <div class="go2">${finished(st)?"Ricomincia":(st.step>0?"Continua":"Inizia")}</div>
       </button>`; }).join("")}
+    ${(()=>{ const B = courseBank(), n = B ? B.ids.length : 0; return `<div class="cprac ${n?"":"off"}">
+      <div class="cpi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></div>
+      <div class="cpt"><b>Ripassa il corso</b><span>${n ? `Parole, grammatica e frasi di ${n===1?"1 lezione":n+" lezioni"} · Practise what you've learned` : "Finish a lesson to practise it · Finisci una lezione per ripassare"}</span></div>
+      <button class="go small" id="coursePrac" ${n?"":"disabled"}>Inizia</button></div>`; })()}
     <div class="h3">Your discoveries</div>
     <div class="shelf">${SHELF.map(([id,f,art])=>{ const got = (lessonState(id).found||[]).includes(f); return `<div class="slot ${got?"got":""}">${got?art:"?"}</div>`; }).join("")}</div>
     <p style="font-size:14px;color:var(--muted);margin-top:10px">Finisci ogni lezione per trovare una scoperta. <i>Finish each lesson to find a discovery.</i></p>
   </div>`;
+  const cpb = view.querySelector("#coursePrac"); if(cpb) cpb.onclick = ()=>{ const B = courseBank(); if(B){ SFX.next(); prStart(0, B); } };
   view.querySelectorAll("[data-lesson]").forEach(o=>o.onclick = ()=>{
     SFX.next();
     if(o.dataset.lesson!==LESSON.id){ openLesson(o.dataset.lesson); return; }
