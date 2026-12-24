@@ -143,6 +143,32 @@
 .ph-play .lpr-play{background:#fff;color:#2f7a4a}
 .lw-ic-ph{background:#2f7a4a !important;color:#fff}
 .lw-half.ph{background:linear-gradient(90deg,#c4561f 50%,#2f7a4a 50%)}
+
+/* Grammar Spotlight More pop-up (24 Dec 2026) */
+.gs-tools{align-items:center}
+.gs-more{margin-left:auto;border:0;background:#fff;color:#2f6aa8;border-radius:999px;padding:8px 13px;font:600 13.5px Inter,system-ui,sans-serif;cursor:pointer}
+.gm-ov{position:fixed;inset:0;z-index:90;background:rgba(31,26,21,.42);display:flex;align-items:flex-end;justify-content:center}
+.gm-panel{background:#fffdf9;width:100%;max-width:480px;max-height:86vh;overflow:auto;border-radius:24px 24px 0 0;padding:18px 20px calc(22px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px;text-align:left;color:var(--ink,#1f1a15)}
+.gm-top{display:flex;align-items:center;justify-content:space-between}
+.gm-x{border:0;background:#f1ebe2;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;cursor:pointer;color:#7a6e64}
+.gm-rule{margin:0;font-weight:600;font-size:16.5px;line-height:1.45}
+.gm-rule b,.gm-eit b,.gm-it{color:#2f6aa8;font-weight:700}
+.gm-lead{margin:0;font-size:15.5px;line-height:1.5}
+.gm-pts{margin:0;padding-left:20px;font-size:15px;line-height:1.5}
+.gm-pts li{margin:5px 0}
+.gm-tbl table{border-collapse:collapse;width:100%;font-size:14.5px;background:#eef4fb;border-radius:14px;overflow:hidden}
+.gm-tbl th{text-align:left;font-size:12px;font-weight:600;color:#6b7c8f;padding:8px 12px 4px}
+.gm-tbl td{padding:7px 12px;border-top:1px solid #d7e4f3}
+.gm-tbl td.who{color:#6b7c8f}
+.gm-h{font:600 12.5px Inter,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:#7a6e64;margin-top:8px}
+.gm-ex{display:grid;gap:8px}
+.gm-e{display:grid;grid-template-columns:1fr auto;column-gap:10px;text-align:left;border:1.5px solid #e8dfd2;background:#fff;border-radius:14px;padding:10px 12px;cursor:pointer;color:inherit;font:inherit}
+.gm-eit{font-size:16px;font-weight:500}
+.gm-een{grid-row:2;font-size:13.5px;color:#7a6e64}
+.gm-es{grid-row:1 / 3;grid-column:2;align-self:center;color:#7a6e64}
+.gm-tip{display:flex;gap:10px;background:#eef4fb;border-radius:14px;padding:11px 13px;font-size:14.5px;line-height:1.45;margin-top:6px}
+.gm-tip>b{color:#2f6aa8;flex:none}
+.gm-ok{margin-top:10px}
 </style>
 </head><body>
 <title>LinguaLecta</title>
@@ -16783,11 +16809,11 @@ function llGPractice(only){let all=llGOver(),met=all.filter(x=>x.met||x.started)
  let first=only?all.filter(x=>x.step.id===only):[],rest=met.filter(x=>x.step.id!==only).slice(0,4);
  return[...li(first.flatMap(x=>llGItems(x.step))),...li(rest.flatMap(x=>llGItems(x.step)))]}
 function llGWords(S){return(S.hl||[]).join(" · ")}
-function LGSpot({S}){let[en,setEn]=(0,vn.useState)(!1),hl=t=>{let H=(S.hl||[]).map(x=>x.toLowerCase());return String(t).split(/(\s+)/).map((w,k)=>H.includes(w.replace(/[.,!?:;«»()]/g,"").toLowerCase())?LLh("b",{key:k},w):w)};
+function LGSpot({S}){let[en,setEn]=(0,vn.useState)(!1),[more,setMore]=(0,vn.useState)(!1),hl=t=>{let H=(S.hl||[]).map(x=>x.toLowerCase());return String(t).split(/(\s+)/).map((w,k)=>H.includes(w.replace(/[.,!?:;«»()]/g,"").toLowerCase())?LLh("b",{key:k},w):w)};
  return LLh("div",{className:"gs-card"+(en?" en":"")},LLh("span",{className:"gs-pill"},"Grammar Spotlight"),LLh("div",{className:"gs-t"},S.title),
-  LLh("p",{className:"gs-rule",lang:"it"},hl(S.rule)),LLh("p",{className:"gs-en"},S.ruleEn),
+  LLh("p",{className:"gs-rule"},hl(S.ruleEn||S.rule)),
   LLh("div",{className:"gs-pairs"},(S.pairs||[]).map((p,k)=>LLh("div",{key:k,className:"gs-pair"},LLh("b",null,p.w),LLh("span",{className:"gs-m"},p.m),LLh("span",{className:"gs-ex",lang:"it"},hl(p.ex)),LLh("span",{className:"gs-en"},p.exEn)))),
-  LLh("div",{className:"gs-tools"},LLh("button",{type:"button",className:"icon-btn sm","aria-label":"Listen",onClick:()=>xe([S.rule,...(S.pairs||[]).map(p=>p.ex)].join(" "),.85)},LLic("sound",16,2)),LLh("button",{type:"button",className:"gs-enb"+(en?" on":""),"aria-pressed":en,onClick:()=>setEn(!en)},"EN")))}
+  LLh("div",{className:"gs-tools"},LLh("button",{type:"button",className:"icon-btn sm","aria-label":"Listen",onClick:()=>xe((S.pairs||[]).map(p=>p.ex).join(" "),.85)},LLic("sound",16,2)),LLh("button",{type:"button",className:"gs-enb"+(en?" on":""),"aria-pressed":en,onClick:()=>setEn(!en)},"EN"),S.more?LLh("button",{type:"button",className:"gs-more",onClick:t=>{t.stopPropagation();setMore(!0)}},"More about this rule ›"):null),more?LLh(LGMore,{S,onClose:()=>setMore(!1)}):null)}
 function LGrammar(){let{state:e,ready:a}=oe(),[open,setOpen]=(0,vn.useState)(null),[sheet,setSheet]=(0,vn.useState)(null),[path,setPath]=(0,vn.useState)(!1),[,tick]=(0,vn.useState)(0);
  if(!a)return LLh("div",{className:"wrap section muted"},"Loading…");
  let all=llGOver(),met=all.filter(x=>x.met||x.started),nx=all.find(x=>!x.met&&!x.started)||null,learned=met.filter(x=>x.learned).length;
@@ -16809,6 +16835,23 @@ function LGrammar(){let{state:e,ready:a}=oe(),[open,setOpen]=(0,vn.useState)(nul
    LLh("div",{className:"ph-sh"},LLh("h2",null,S.step.name),LLh("span",null,S.learned?"Learned":S.met||S.started?`${S.score==null?0:S.score}% · still learning`:S===nx?"Next on your path":"Later on your path")),
    (0,pi.jsx)(LGSpot,{S:S.step}),
    S.met||S.started?LLh("button",{type:"button",className:"btn accent gr-go",onClick:()=>setOpen("gstep:"+S.step.id)},"Practise this"):LLh("p",{className:"lw-sub gr-later"},"It comes up in your stories when you get there."))}))}
+
+/* ---- Grammar Spotlight "More about this rule" pop-up (24 Dec 2026) ---- */
+function llGmText(t){return String(t||"").split(/\*([^*]+)\*/).map((x,i)=>i%2?LLh("b",{key:i,className:"gm-it"},x):x)}
+function llGmHl(t,H){H=(H||[]).map(x=>x.toLowerCase());return String(t).split(/(\s+)/).map((w,k)=>H.includes(w.replace(/[.,!?:;«»()]/g,"").toLowerCase())?LLh("b",{key:k},w):w)}
+function LGMore({S,onClose}){let M=S.more||{},T=M.table;
+ (0,vn.useEffect)(()=>{let k=t=>{t.key==="Escape"&&(t.stopPropagation(),onClose())};window.addEventListener("keydown",k,!0);return()=>window.removeEventListener("keydown",k,!0)},[]);
+ return LLh("div",{className:"gm-ov",onClick:t=>{t.stopPropagation();onClose()}},LLh("div",{className:"gm-panel",role:"dialog","aria-modal":"true",onClick:t=>t.stopPropagation()},
+  LLh("div",{className:"gm-top"},LLh("span",{className:"gs-pill"},"More about this rule"),LLh("button",{type:"button",className:"gm-x","aria-label":"Close",onClick:onClose},"×")),
+  LLh("div",{className:"gs-t"},S.title),
+  LLh("p",{className:"gm-rule"},llGmHl(S.ruleEn||S.rule,S.hl)),
+  M.lead?LLh("p",{className:"gm-lead"},llGmText(M.lead)):null,
+  LLh("ul",{className:"gm-pts"},(M.points||[]).map((p,k)=>LLh("li",{key:k},llGmText(p)))),
+  T?LLh("div",{className:"gm-tbl"},LLh("table",null,LLh("tbody",null,T.head&&T.head.some(Boolean)?LLh("tr",null,T.head.map((h,k)=>LLh("th",{key:k},h))):null,T.rows.map((r,k)=>LLh("tr",{key:k},r.map((c,j)=>LLh("td",{key:j,className:j===0&&T.head&&T.head[0]===""?"who":""},c))))))):null,
+  LLh("div",{className:"gm-h"},"More examples"),
+  LLh("div",{className:"gm-ex"},(M.examples||[]).map((e,k)=>LLh("button",{key:k,type:"button",className:"gm-e",onClick:()=>xe(e.it,.85)},LLh("span",{className:"gm-eit",lang:"it"},llGmHl(e.it,e.hl)),LLh("span",{className:"gm-een"},e.en),LLh("span",{className:"gm-es"},LLic("sound",16,2))))),
+  M.tip?LLh("div",{className:"gm-tip"},LLh("b",null,"Tip"),LLh("span",null,llGmText(M.tip))):null,
+  LLh("button",{type:"button",className:"gr-big gm-ok",onClick:onClose},"Got it")))}
 
 /* ---- Home F ---- */
 function LHomeHead(){let{state:e,user:i,ready:t}=oe(),p=llPhraseToday(),I=t?llStreakInfo(e):{n:0,best:0},n=I.n,fk=llFlameKind(n),[sp,setSp]=(0,vn.useState)(!1),[pulse]=(0,vn.useState)(()=>{try{return!localStorage.getItem("lingualecta:pillpulse")}catch{return!1}});(0,vn.useEffect)(()=>{if(pulse)try{localStorage.setItem("lingualecta:pillpulse","1")}catch{}},[]);return LLh("header",{className:"header home-header hhf"},sp&&(0,LI.createPortal)((0,pi.jsx)(LStreakPage,{e,onClose:()=>setSp(!1)}),document.body),LLh("div",{className:"wrap hhf-in"},
