@@ -860,6 +860,37 @@ body.prop{overflow:hidden}
 .cpt b{display:block;font-size:17px}
 .cpt span{display:block;font-size:13px;color:var(--muted);line-height:1.3;margin-top:2px}
 .cprac .go.small{width:auto;margin:0;padding:10px 16px;font-size:15px}
+
+/* Grammar Spotlight: English rule + More pop-up (24 Dec 2026) */
+.note .rule b.hlw,.nfr b.hlw{font-weight:700;color:var(--accent)}
+.note .ntools{align-items:center}
+.note .nmore{margin-left:auto;display:inline-flex;align-items:center;gap:6px;border:0;background:#fbeee6;color:var(--accent);border-radius:99px;padding:7px 13px;font:600 14px var(--sans);cursor:pointer}
+.note .nmore svg{width:15px;height:15px}
+.gm h3{font-family:var(--sans);font-weight:700;font-size:26px;letter-spacing:-.02em;line-height:1.1;margin:6px 0 8px}
+.gmtop{display:flex;align-items:center;justify-content:space-between}
+.gmpill{font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--accent);background:#fbeee6;border-radius:99px;padding:4px 11px}
+.gmx{border:0;background:#f1ebe2;width:34px;height:34px;border-radius:50%;font-size:20px;line-height:1;color:var(--muted);cursor:pointer}
+.gmrule{font-size:17px;line-height:1.45;margin:0 0 10px;font-weight:600}
+.gmrule b.hlw,.gme b.hlw{color:var(--accent)}
+.gmlead{font-size:16px;line-height:1.5;margin:0 0 8px}
+.gmpts{margin:0 0 12px;padding-left:20px;font-size:15.5px;line-height:1.5}
+.gmpts li{margin:6px 0}
+b.gmit{font-weight:700;color:var(--accent)}
+.gmtbl{overflow-x:auto;margin:4px 0 14px}
+.gmtbl table{border-collapse:collapse;width:100%;font-size:15px;background:#faf6f0;border-radius:14px;overflow:hidden}
+.gmtbl th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);letter-spacing:.03em;padding:9px 12px 4px}
+.gmtbl td{padding:7px 12px;border-top:1px solid var(--line)}
+.gmtbl td.who{color:var(--muted)}
+.gm h4{font-family:var(--sans);font-size:13px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:14px 0 8px}
+.gmex{display:grid;gap:8px}
+.gme{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:10px;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:10px 12px;cursor:pointer;color:var(--ink)}
+.gmeit{font-size:16.5px;font-weight:500}
+.gmeen{grid-row:2;font-size:14px;color:var(--muted)}
+.gmes{grid-row:1 / 3;grid-column:2;align-self:center;color:var(--muted)}
+.gmes svg{width:18px;height:18px}
+.gme.speaking{border-color:var(--accent)}
+.gmtip{display:flex;gap:10px;margin:14px 0 0;background:#fbeee6;border-radius:14px;padding:11px 13px;font-size:15px;line-height:1.45}
+.gmtip>b{color:var(--accent);flex:none}
 </style>
 </head>
 <body>
@@ -2300,17 +2331,49 @@ function noteHTML(N){
   return `<div class="note">
     <div class="nt"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.4 6.6L21 11l-6.6 2.4L12 20l-2.4-6.6L3 11l6.6-2.4z"/></svg>Grammar Spotlight</div>
     <h3>${esc(N.title)}</h3>
-    <p class="rule" data-say="${esc(N.rule)}">${hl(words(N.rule), N.hl)}</p>
-    <p class="en">${esc(N.ruleEn)}</p>
+    <p class="rule">${hlEn(N.ruleEn || N.rule, N.hl)}</p>
     <div class="npairs ${N.pairs.length>2?"three":""}">
       ${N.pairs.map(p=>`<div class="npair"><div class="nw">${esc(p.w)}</div><div class="nm">${esc(p.m)}</div><div class="nex" data-say="${esc(p.ex)}">${hl(words(p.ex), p.hl || N.hl)}</div><p class="en">${esc(p.exEn)}</p></div>`).join("")}
     </div>
-    <div class="ntools">${canSpeak?`<button class="chip icon js-sayall" aria-label="Ascolta">${ICON.speak}</button>`:""}<button class="chip js-enall" aria-pressed="false">EN</button></div>
+    <div class="ntools">${canSpeak?`<button class="chip icon js-sayall" aria-label="Ascolta">${ICON.speak}</button>`:""}<button class="chip js-enall" aria-pressed="false">EN</button>${N.more?`<button class="nmore js-nmore" data-nk="${esc(noteKey(N))}">More about this rule<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>`:""}</div>
   </div>`;
 }
 /* a step the learner has met before: one line, tap to see the whole Spotlight */
+/* ---------- Grammar Spotlight: English rule + "More about this rule" pop-up (24 Dec 2026) ---------- */
+const NOTE_REG = {};
+/* English text with the Italian forms highlighted */
+function hlEn(text, forms){
+  text = text || ""; forms = (forms||[]).filter(Boolean).slice().sort((a,b)=>b.length-a.length);
+  if(!forms.length) return esc(text);
+  const re = new RegExp("(^|[^A-Za-zÀ-ÿ'])(" + forms.map(f=>f.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|") + ")(?![A-Za-zÀ-ÿ])", "gi");
+  let out = "", at = 0, m;
+  while((m = re.exec(text))){ const s = m.index + m[1].length; out += esc(text.slice(at, s)) + `<b class="hlw">${esc(m[2])}</b>`; at = s + m[2].length; re.lastIndex = at; }
+  return out + esc(text.slice(at));
+}
+/* *word* marks Italian in the explanation */
+function moreText(t){ return String(t||"").split(/\*([^*]+)\*/).map((x,i)=> i%2 ? `<b class="gmit">${esc(x)}</b>` : esc(x)).join(""); }
+function noteKey(N){ const k = N.id || N.title; NOTE_REG[k] = N; return k; }
+function moreSheet(k){
+  const N = NOTE_REG[k]; if(!N || !N.more) return;
+  const M = N.more;
+  const tbl = M.table ? `<div class="gmtbl"><table>${M.table.head && M.table.head.some(Boolean) ? `<tr>${M.table.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr>` : ""}${M.table.rows.map(r=>`<tr>${r.map((c,j)=>`<td${j===0&&M.table.head&&M.table.head[0]===""?' class="who"':""}>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>` : "";
+  const sh = openSheet(`<div class="gm">
+    <div class="gmtop"><span class="gmpill">More about this rule</span><button class="gmx js-gmx" aria-label="Close">×</button></div>
+    <h3>${esc(N.title)}</h3>
+    <p class="gmrule">${hlEn(N.ruleEn || N.rule, N.hl)}</p>
+    ${M.lead ? `<p class="gmlead">${moreText(M.lead)}</p>` : ""}
+    <ul class="gmpts">${(M.points||[]).map(p=>`<li>${moreText(p)}</li>`).join("")}</ul>
+    ${tbl}
+    <h4>More examples</h4>
+    <div class="gmex">${(M.examples||[]).map((e,i)=>`<button class="gme js-gme" data-i="${i}"><span class="gmeit">${hlEn(e.it, e.hl)}</span><span class="gmeen">${esc(e.en)}</span>${canSpeak?`<span class="gmes">${ICON.speak}</span>`:""}</button>`).join("")}</div>
+    ${M.tip ? `<div class="gmtip"><b>Tip</b><span>${moreText(M.tip)}</span></div>` : ""}
+    <div class="sbtns"><button class="sbtn primary js-gmx">Got it</button></div>
+  </div>`);
+  sh.querySelectorAll(".js-gmx").forEach(b=>b.onclick=closePop);
+  sh.querySelectorAll(".js-gme").forEach(b=>b.onclick=()=>{ const e = M.examples[+b.dataset.i]; if(e) say(e.it, b); });
+}
 function foldHTML(N){
-  return `<details class="nfold"><summary><span class="nftag">Ricordi?</span><span class="nft">${esc(N.title)}</span><span class="nfr">${hl(words(N.rule), N.hl)}</span></summary>${noteHTML(N)}</details>`;
+  return `<details class="nfold"><summary><span class="nftag">Ricordi?</span><span class="nft">${esc(N.title)}</span><span class="nfr">${hlEn(N.ruleEn || N.rule, N.hl)}</span></summary>${noteHTML(N)}</details>`;
 }
 function renderStepRest(st, el){
   if(st.type==="reveal"){
@@ -2633,6 +2696,7 @@ function wire(root){
     restoreQuestion(); updateChrome();
   });
   root.querySelectorAll(".js-sayall").forEach(b=>b.onclick=()=>sayAll(b.closest("section")));
+  root.querySelectorAll(".js-nmore").forEach(b=>b.onclick=e=>{ e.preventDefault(); e.stopPropagation(); moreSheet(b.dataset.nk); });
   root.querySelectorAll(".js-enall").forEach(b=>b.onclick=()=>{ const sec=b.closest("section"); const on=sec.classList.toggle("show-en"); b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); SFX.tap(); });
   root.querySelectorAll(".vcard").forEach(c=>c.onclick=()=>{
     const w = WARM[+c.dataset.v];
