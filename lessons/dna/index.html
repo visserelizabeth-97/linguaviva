@@ -944,6 +944,10 @@ b.gmit{font-weight:700;color:var(--accent)}
 .chead,.course .chead{background:radial-gradient(120% 90% at 50% 0%,#2f8f6a,#0f3d33)}
 .lrow .n{color:#1f6a4e;background:#e3f4ec}
 .cdone{background:radial-gradient(120% 90% at 50% 0%,#2f8f6a,#0f3d33)!important}
+.cta.zooming{display:flex;gap:10px;align-items:center}
+.cta .zout{flex:none;width:58px;height:58px;border-radius:18px;border:1.5px solid var(--line);background:#fff;font-size:28px;color:var(--ink);box-shadow:0 4px 0 var(--line);cursor:pointer}
+.cta .zout[hidden]{display:none}
+.zoomfig .zhead{margin-bottom:10px}
 </style>
 </head>
 <body>
@@ -1776,6 +1780,8 @@ const ZOOM = [
   { label:"le lettere", labelEn:"the letters", art:"letters", it:"E su ogni gradino ci sono delle lettere.", en:"And on each rung there are letters." }
 ];
 let ZI = 0, ZSEEN = 0;
+/* the zoom card's own step: Continua becomes "Zoom in +" until the last level */
+function zoomHere(){ const st = STEPS[S.step]; return !!(st && st.type==="story" && st.blocks.some(b=>b.k==="fig" && b.f==="zoom")); }
 function zoomArt(a){
   const sv = b => `<svg viewBox="0 0 200 160" class="zart" aria-hidden="true">${b}</svg>`;
   if(a==="body") return sv(`<g fill="#5a6b7a" stroke="#5a6b7a" stroke-linecap="round"><circle cx="100" cy="24" r="15" stroke="none"/><path d="M100 50 V96" stroke-width="34"/><path d="M80 52 L66 96 M120 52 L134 96" stroke-width="11"/><path d="M91 104 L88 148 M109 104 L112 148" stroke-width="14"/></g><circle cx="110" cy="72" r="8" fill="none" stroke="#d0603a" stroke-width="3"/>`);
@@ -1789,21 +1795,13 @@ function zoomArt(a){
 }
 function zoomInner(){
   const z = ZOOM[ZI], n = ZOOM.length;
-  return `<div class="zk">Esplora · zoom</div>
-    <h2 class="zt">Viaggio dentro il corpo</h2>
-    <div class="zhead"><p class="zhint">Zoom in, un passo alla volta. <i>Zoom in, one step at a time.</i></p><button class="chip" onclick="zoomEn(this)" aria-pressed="false">EN</button></div>
-    <div class="zpic" key="${ZI}">${zoomArt(z.art)}<span class="zsc">${ZI+1}/${n}</span></div>
+  return `<div class="zhead"><div><div class="zk">Esplora · zoom</div><h2 class="zt">Viaggio dentro il corpo</h2></div><button class="chip" onclick="zoomEn(this)" aria-pressed="false">EN</button></div>
+    <div class="zpic">${zoomArt(z.art)}<span class="zsc">${ZI+1}/${n}</span></div>
     <div class="ztext" aria-live="polite">
       <p class="zl"><b>${esc(z.label)}</b> <span>${esc(z.labelEn)}</span></p>
       <p class="zit" data-say="${esc(z.it)}">${words(z.it)}</p>
       <p class="en">${esc(z.en)}</p>
-    </div>
-    <div class="zctl">
-      <button class="zb" onclick="zoomGo(ZI-1)" ${ZI===0?"disabled":""} aria-label="Zoom out">−</button>
-      <input type="range" min="0" max="${n-1}" value="${ZI}" oninput="zoomGo(+this.value)" aria-label="Zoom" aria-valuetext="${esc(z.label)}">
-      <button class="zb in" onclick="zoomGo(ZI+1)" ${ZI===n-1?"disabled":""} aria-label="Zoom in">+</button>
-    </div>
-    <div class="zsteps">${ZOOM.map((s,k)=>`<button class="${k===ZI?"on":k<=ZSEEN?"seen":""}" onclick="zoomGo(${k})">${esc(s.label)}</button>`).join("")}</div>`;
+    </div>`;
 }
 function zoomEn(b){ const sec = b.closest("section"); const on = sec.classList.toggle("show-en"); b.setAttribute("aria-pressed", on); b.classList.toggle("on", on); try{ SFX.tap(); }catch(e){} }
 function zoomGo(k){
@@ -1815,6 +1813,8 @@ function zoomGo(k){
   el.innerHTML = zoomInner();
   try{ SFX.tap(); }catch(e){}
   if(S.sound) say(ZOOM[ZI].it);
+  try{ updateChrome(); }catch(e){}
+  try{ const y = el.getBoundingClientRect().top + scrollY - document.getElementById("top").offsetHeight - 8; scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); }catch(e){}
 }
 
 /* ---------- the base-pair game: fill in the other side of the ladder ---------- */
@@ -2772,10 +2772,11 @@ function lesson(){
   const feed = $("#feed");
   for(let i=0;i<=S.step;i++) feed.appendChild(renderStep(i));
   cta = document.createElement("div"); cta.className = "cta";
-  cta.innerHTML = `<button class="go" id="go"></button>`;
+  cta.innerHTML = `<button class="zout" id="zout" aria-label="Zoom out" hidden>−</button><button class="go" id="go"></button>`;
   feed.appendChild(cta);
   goBtn = $("#go");
   goBtn.onclick = next;
+  $("#zout").onclick = ()=>{ ac(); zoomGo(ZI-1); };
   restoreQuestion();
   if(S.step >= STEPS.length-1) feed.classList.add("finished");
   wire(feed);
@@ -2824,7 +2825,10 @@ function updateChrome(){
   const needsGuess = (st.type==="question" && S.guess==null) || (st.type==="quiz" && !noteShut(st, S.step) && !quizDone(st, S.qa[S.step]));
   const notRead = S.step > 0 && seenStep < S.step;
   cta.classList.toggle("hidden", needsGuess || notRead || st.type==="end");
-  goBtn.innerHTML = (st.cta||"Continua") + ' <span aria-hidden="true">↓</span>';
+  const zm = zoomHere() && ZI < ZOOM.length-1;
+  cta.classList.toggle("zooming", zoomHere());
+  const zo = $("#zout"); if(zo) zo.hidden = !(zoomHere() && ZI > 0);
+  goBtn.innerHTML = zm ? 'Zoom in <span aria-hidden="true">+</span>' : (st.cta||"Continua") + ' <span aria-hidden="true">↓</span>';
 }
 
 /* Grammar Spotlight followed by a fox chat: the learner reads the spotlight, taps Continua, and the chat appears right under it (the spotlight stays on screen).
@@ -2842,6 +2846,7 @@ function openNote(){
 function next(){
   ac();
   { const cur = STEPS[S.step]; if(cur && cur.type==="quiz" && noteShut(cur, S.step)){ openNote(); return; } }
+  if(zoomHere() && ZI < ZOOM.length-1){ zoomGo(ZI+1); return; }
   if(S.step >= STEPS.length-1) return;
   S.step++; S.total = STEPS.length; save(); logDay();
   const st = STEPS[S.step];
