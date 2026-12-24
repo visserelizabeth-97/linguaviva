@@ -142,3 +142,10 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - Every Grammar Spotlight in the Ice Age, Pasta and Pizza courses now states the rule in English (Italian forms highlighted); the Italian rule line is gone. The "Ricordi?" fold shows the English rule too.
 - New button on every Spotlight: "More about this rule" → bottom-sheet pop-up with a short intro, 4–5 explained points, a table where useful (endings, essere/avere, numbers, days, months), 6 more examples (tap to hear) and a tip.
 - Content lives in lessons/shared/ll-grammar.js (MORE map, one entry per path step; clearer English one-liners in RULE_EN), so every course that uses grammar slots gets it automatically. When a new step is added, add its MORE entry too.
+
+## 24 Dec 2026 — New course: Il libro della vita (How DNA works), 5 lessons
+- Page `lessons/dna/index.html?l=castello | lettere | elica | ricetta | errore`, built from the pizza/Ice Age lesson engine (build files outside the repo). First of the four DNA/CRISPR courses (plan: claude/dna-crispr-courses-plan-2026-12.md in the project).
+- Kept from the old CRISPR episode (user's wish): the zoom journey body → cell → nucleus → chromosomes → helix → letters (lesson 1) and the base-pair game (lesson 2), rebuilt as story cards.
+- Every lesson ends with a Laboratorium element: 13 Nu La nucleina · 14 Ba Le quattro basi · 1 Dn Il DNA (moved from the old CRISPR course) · 15 Ge Il gene · 16 Fa La cellula a falce. The app unlocks each one when that lesson's find was collected (`llDnaFound`).
+- Prize look: Scientist (white lab coat, pens, safety goggles). Course card id `dna` (topic scienza); Home "continue", For you, course counts and % know about it (`llDnaSum`).
+- Storage: `lingualecta:dna:<lesson>:v1`, course summary `lingualecta:dna:course`.
