@@ -156,3 +156,13 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
   L1 H · slot (1) · B · 9 — L2 2 · slot (3) · C · G — L3 7 · slot (4) · E · 6 — L4 J · slot (2) · A · 3. D and I were left out, so they start the next course.
 - Laboratorium: 17 Fg Il fago · 18 Hf Il microbo del sale · 19 Cr L'album CRISPR · 20 C9 Le forbici Cas9 (unlock when the lesson's find is collected, `llCr1Found`).
 - Prize look: Virus Hunter (blue suit, clear visor, phage badge). Course card id `crispr1`; Home continue, For you, counts and % use `llCr1Sum`. Storage `lingualecta:crispr1:<lesson>:v1`, `lingualecta:crispr1:course`.
+
+## 25 Dec 2026 — New course: Correggere una lettera (CRISPR part 2), 4 lessons
+- Page `lessons/crispr2/index.html?l=taglio | victoria | kj | piatto`.
+- Question mix from the board: D Fai una stima and I Quale foto (unused in part 1) come first; then a spread over every row:
+  L1 2 · slot (3) · C · 6 — L2 7 · slot (2) · D · 9 — L3 A · slot (4) · B · G — L4 I · slot (1) · E · J. H was left out, so it starts part 3.
+- Tocca sulla foto can now have several right spots (`ats`); the Stima slider shows decimals with a comma and keeps its unit.
+- Laboratorium: 21 Be La matita del DNA · 22 Cv La prima medicina CRISPR · 23 Np La bolla di grasso · 24 Po Il pomodoro GABA (`llCr2Found`).
+- Prize look: Doctor (green scrubs, cap, stethoscope). Course card id `crispr2`; `llCr2Sum` in Home continue, For you, counts and %.
+- Two hero drawings added as images/cr2-sangue.svg and images/cr2-kj.svg (no free photos reachable from the build machine).
+- Facts: Casgevy does not correct the sickle letter, it switches fetal haemoglobin back on (the lesson says so); KJ's dates from Penn Medicine/CHOP (May 2025).
