@@ -189,3 +189,11 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - Lesson 1 says what the whole course is about ("In questo corso scopri…") and then what today's lesson covers. Later lessons say what that lesson covers.
 - The intro can be read aloud with the top-bar button.
 - DNA and CRISPR courses: each lesson's first story page now opens with a lead-in paragraph (welcome to the course in lesson 1, then a link back to the last lesson and the question for today), so a story like KJ's no longer starts cold. Pizza, pasta and Ice Age already set the scene ("Siamo a Napoli, nel Settecento…").
+
+## 26 Dec 2026: "before you start" fox pop-up (CRISPR 1 and 2); no drawing tags
+- Opening lesson 1 of CRISPR 1 or 2 for the first time shows an English-only bottom sheet with a big fox and a speech bubble. It uses the style of the app's locked-discovery sheet, with the earlier course's cover photo.
+  - CRISPR 1 needs How DNA Works. Not started: "You might want to do this course first!" plus Start. Half done: a progress bar, the next lesson and Finish. Done: a DONE badge and "Quick recap · 1 min" (5 cards), or skip.
+  - CRISPR 2 needs DNA and CRISPR 1, shown as two photo rows with a tick or a progress bar. The button points to the first unfinished one. If both are done, there's a recap (5 cards).
+  - Always a "Continue … anyway" option. Shown once per course (lingualecta:prereq:<course>); add ?prereq=1 to see it again.
+  - Code: /home/claude/build/prereq.js + prereq.css, injected by prereq_inject.py at the end of the crispr1/crispr2 builds.
+- "Disegno di LinguaLecta" tags are removed from all captions and credit lines in all six courses (source cleaned, plus a small clean-up script for credit fields).

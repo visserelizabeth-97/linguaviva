@@ -1667,7 +1667,7 @@ const FIG = {
     <g transform="translate(232 158)"><circle cx="0" cy="0" r="6" fill="#8a5a32"/><path d="M-8 8 Q0 2 8 8 L9 38 H-9Z" fill="#a8432a"/></g>
     <g transform="translate(206 176)"><circle cx="0" cy="0" r="7" fill="#7a4d29"/><path d="M-6 -6 Q0 -14 6 -6Z" fill="#c4452f"/><path d="M-9 9 Q0 2 9 9 L8 40 H-8Z" fill="#f4e3c8"/>
       <ellipse cx="18" cy="16" rx="12" ry="4" fill="#e8b76a" stroke="#b47d1d"/><path d="M8 18 L-2 26" stroke="#7a4d29" stroke-width="3" stroke-linecap="round"/></g>
-  </svg><div class="cap">Una strada di Napoli nel Settecento, sotto il Vesuvio. <i>Disegno di LinguaLecta.</i></div></div>`,
+  </svg><div class="cap">Una strada di Napoli nel Settecento, sotto il Vesuvio.</div></div>`,
 
   /* lesson 1: how the pizza is folded "a portafoglio" */
   piega: ()=>`<div class="fig fold">${[["","la pizza","the pizza"],["half","in due","in half"],["quarter","in quattro","in four"]].map(([k,it,en],i)=>`<div class="fd" style="animation-delay:${.1+i*.35}s">
@@ -1695,7 +1695,7 @@ const FIG = {
     </g>
     <path d="M322 144 Q338 136 348 116" fill="none" stroke="#3d342e" stroke-width="1" opacity=".5"/>
     <text x="150" y="124" font-size="11" fill="#5a4b40" font-style="italic">l'oceano</text>
-  </svg><div class="cap">Il viaggio del pomodoro, nel Cinquecento. <i>Disegno di LinguaLecta.</i></div></div>`,
+  </svg><div class="cap">Il viaggio del pomodoro, nel Cinquecento.</div></div>`,
 
   /* lesson 3: the royal visit, 1889 */
   corona: ()=>`<div class="fig venice"><svg viewBox="0 0 400 200" role="img" aria-label="Disegno: una corona d'oro sopra una pizza con i tre colori della bandiera italiana, verde, bianco e rosso.">
@@ -1712,7 +1712,7 @@ const FIG = {
       <circle cx="-26" cy="37" r="4" fill="#2f7a3b"/><circle cx="0" cy="37" r="4.6" fill="#c4452f"/><circle cx="26" cy="37" r="4" fill="#2f7a3b"/>
     </g>
     <text x="200" y="194" text-anchor="middle" font-size="12" fill="#5a4b40" font-style="italic">Napoli · 1889</text>
-  </svg><div class="cap">Una pizza per la regina? <i>Disegno di LinguaLecta.</i></div></div>`,
+  </svg><div class="cap">Una pizza per la regina?</div></div>`,
 
   /* lesson 4: the dough */
   impasto: ()=>`<div class="fig" style="background:linear-gradient(#f7efe2,#fffaf2)"><svg viewBox="0 0 400 190" role="img" aria-label="Un tavolo di legno con la farina, una palla di impasto e un panno: l'impasto riposa.">
@@ -3128,6 +3128,23 @@ new MutationObserver(muts=>{
   if(RD.state!=="idle" && RD.list.length && !RD.list[Math.min(RD.i, RD.list.length-1)].isConnected) readStop();
 }).observe(document.getElementById("view"), { childList:true, subtree:true });
 readDraw(); enApply(); rtoolsSync();
+
+/* no own-drawing credits (26 Dec 2026): LinguaLecta's own drawings carry no "Disegno di LinguaLecta" tag */
+(function(){
+  const RE = /\s*(Disegno di|Drawing by|Disegnato da|Disegni di)\s+LinguaLecta\.?/g;
+  function clean(root){
+    const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT), hits = [];
+    while(w.nextNode()){ RE.lastIndex = 0; if(RE.test(w.currentNode.nodeValue)) hits.push(w.currentNode); }
+    hits.forEach(t=>{
+      if(t.parentElement && t.parentElement.closest("svg")) return;
+      t.nodeValue = t.nodeValue.replace(RE, "");
+      let el = t.parentElement;
+      while(el && el !== root && el.id !== "view" && !el.querySelector("img,svg,video,canvas") && /^[\s·]*(Foto:)?[\s·]*$/.test(el.textContent)){ const up = el.parentElement; el.remove(); el = up; }
+    });
+  }
+  const start = ()=>{ clean(document.body); new MutationObserver(ms=>{ for(const m of ms) m.addedNodes.forEach(n=>{ if(n.nodeType===1) clean(n); }); }).observe(document.body, { childList:true, subtree:true }); };
+  if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();
 </script>
 </body>
 </html>
