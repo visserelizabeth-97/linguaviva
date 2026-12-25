@@ -2645,10 +2645,17 @@ function next(){
   if(st.type==="quiz" && st.q==="chat" && !noteShut(st, S.step)) setTimeout(()=>say(st.turns[0].fox.it), 700);
   stopSnowSoon();
   // the app scrolls for you
-  requestAnimationFrame(()=>{
-    const y = node.getBoundingClientRect().top + window.scrollY - $("#top").offsetHeight - 4;
-    window.scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  });
+  requestAnimationFrame(()=>placeStep(node));
+}
+/* where a new step lands (user, 25 Dec 2026): a short step sits at the bottom of the screen, just above the button,
+   with the text before it still visible, so the buttons you press are near your thumb. A tall step starts at the top. */
+function placeStep(node){
+  const topH = $("#top").offsetHeight, r = node.getBoundingClientRect();
+  const ctaH = cta && !cta.classList.contains("hidden") && cta.offsetHeight ? cta.offsetHeight : 96;
+  const atTop = r.top + scrollY - topH - 4;
+  const atBottom = r.bottom + scrollY - (innerHeight - ctaH);
+  const y = Math.max(scrollY, Math.min(atTop, atBottom));
+  scrollTo({ top:y, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 }
 
 function wire(root){

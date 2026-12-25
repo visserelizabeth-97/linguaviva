@@ -166,3 +166,6 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - Prize look: Doctor (green scrubs, cap, stethoscope). Course card id `crispr2`; `llCr2Sum` in Home continue, For you, counts and %.
 - Two hero drawings added as images/cr2-sangue.svg and images/cr2-kj.svg (no free photos reachable from the build machine).
 - Facts: Casgevy does not correct the sickle letter, it switches fetal haemoglobin back on (the lesson says so); KJ's dates from Penn Medicine/CHOP (May 2025).
+
+## 25 Dec 2026 — Buttons near the thumb (all six new-format courses)
+- User rule: after Continua, a short step (a small exercise or a short page) lands at the bottom of the screen, just above the button area, with the text before it still visible; a tall step starts at the top as before. `placeStep(node)` in every lesson page (Ice Age, pasta, pizza, DNA, CRISPR 1, CRISPR 2). Never scrolls backwards.
