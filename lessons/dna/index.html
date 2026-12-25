@@ -899,6 +899,19 @@ b.gmit{font-weight:700;color:var(--accent)}
 .gme.speaking{border-color:var(--accent)}
 .gmtip{display:flex;gap:10px;margin:14px 0 0;background:#fbeee6;border-radius:14px;padding:11px 13px;font-size:15px;line-height:1.45}
 .gmtip>b{color:var(--accent);flex:none}
+
+/* top-bar read aloud + EN (26 Dec 2026) */
+.pagebar{display:none!important}
+.ntools .js-sayall,.ntools .js-enall{display:none!important}
+.rtools{display:flex;align-items:center;gap:6px;flex:none}
+.rtools[hidden]{display:none}
+.tbtn{height:34px;min-width:34px;padding:0 9px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;display:inline-grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.02em;flex:none}
+.tbtn svg{width:18px;height:18px}
+.tbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tbtn.live{border-color:var(--accent);color:var(--accent)}
+.top.dark .tbtn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+.top.dark .tbtn.on{background:#fff;color:#1d2a3a;border-color:#fff}
+.top{gap:8px}
 /* ===== DNA course (24 Dec 2026): zoom journey + base-pair game ===== */
 .hero .steam{display:none}
 .zoomfig{padding:16px 16px 18px;background:linear-gradient(#f3f8f5,#fff)}
@@ -955,6 +968,7 @@ b.gmit{font-weight:700;color:var(--accent)}
   <header class="top" id="top">
     <button class="iconbtn" id="closeBtn" aria-label="Chiudi la lezione"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="bar" role="progressbar" aria-label="Avanzamento" aria-valuemin="0" aria-valuemax="100"><i id="barFill"></i></div>
+    <div class="rtools" id="rtools"><span id="readCtl"></span><button class="tbtn" id="enTop" aria-pressed="false" aria-label="Show English">EN</button></div>
     <button class="iconbtn" id="soundBtn" aria-label="Suoni"></button>
   </header>
   <main id="view"></main>
@@ -1082,6 +1096,7 @@ let STEPS = [
   { type:"warmup", cta:"Continua" },
   { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Un viaggio dentro di te" },
+      { k:"fig", f:"mano" },
       { k:"p", it:"Guarda la tua mano. Sembra una cosa sola, ma è fatta di tanti pezzi piccolissimi.", en:"Look at your hand. It looks like one thing, but it's made of lots of tiny pieces." },
       { k:"p", it:"Facciamo un viaggio dentro il tuo corpo. Facciamo zoom!", en:"Let's take a journey inside your body. Let's zoom in!" }
   ]},
@@ -1180,6 +1195,7 @@ lettere: {
     { type:"warmup", cta:"Continua" },
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"L'alfabeto della vita" },
+      { k:"fig", f:"alfabeti" },
       { k:"p", it:"L'alfabeto italiano ha ventuno lettere. L'inglese ne ha ventisei.", en:"The Italian alphabet has twenty-one letters. English has twenty-six." },
       { k:"p", it:"E il DNA? Il DNA ha solo quattro lettere: A, T, C e G. Con queste quattro lettere scrive tutto il tuo corpo!", en:"And DNA? DNA has only four letters: A, T, C and G. With these four letters it writes your whole body!" }
     ]},
@@ -1251,6 +1267,7 @@ elica: {
     { type:"warmup", cta:"Continua" },
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Londra, 1952" },
+      { k:"fig", f:"raggix" },
       { k:"p", it:"Il DNA è troppo piccolo: non si vede neanche con il microscopio. Allora come scopriamo la sua forma?", en:"DNA is too small: you can't see it even with a microscope. So how do we find out its shape?" },
       { k:"p", it:"A Londra lavora una giovane scienziata inglese: Rosalind Franklin. Usa i raggi X per fotografare il DNA.", en:"A young English scientist works in London: Rosalind Franklin. She uses X-rays to photograph DNA." }
     ]},
@@ -1411,6 +1428,7 @@ errore: {
     { type:"warmup", cta:"Continua" },
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Una lettera sbagliata" },
+      { k:"fig", f:"copia" },
       { k:"p", it:"Quando la cellula copia il libro del DNA, a volte sbaglia una lettera.", en:"When the cell copies the book of DNA, it sometimes gets a letter wrong." },
       { k:"p", it:"Di solito non succede niente. Ma a volte una sola lettera cambia tutto.", en:"Usually nothing happens. But sometimes one single letter changes everything." }
     ]},
@@ -1922,6 +1940,172 @@ const FIG = {
 };
 /* (no timeline in this course) */
 function ptl(items){ return ""; }
+/* first-page drawings (26 Dec 2026): every lesson opens with a picture */
+Object.assign(FIG, {
+  /* DNA 1: a hand under a magnifying glass, made of tiny cells */
+  mano: ()=>`<div class="fig venice"><svg viewBox="0 0 400 230" role="img" aria-label="Disegno: una mano aperta e una lente d'ingrandimento; dentro la lente la pelle è fatta di tante piccole cellule, come un mosaico.">
+    <defs><linearGradient id="fmBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6efe4"/><stop offset="1" stop-color="#efe3d0"/></linearGradient>
+    <clipPath id="fmLens"><circle cx="262" cy="104" r="62"/></clipPath></defs>
+    <rect width="400" height="230" rx="14" fill="url(#fmBg)"/>
+    <g fill="#f1c7a3" stroke="#c9946c" stroke-width="2" stroke-linejoin="round">
+      <path d="M96 222 C92 186 74 168 62 142 C54 126 66 116 78 126 L104 152 L98 68 C97 56 114 54 116 66 L124 120 L126 46 C126 33 144 33 145 46 L148 118 L156 52 C158 40 175 42 174 55 L170 124 L184 76 C188 64 204 68 201 81 L188 150 C184 182 172 204 170 222Z"/>
+    </g>
+    <path d="M118 176 q24 8 48 -2" fill="none" stroke="#c9946c" stroke-width="1.6" opacity=".6"/>
+    <g clip-path="url(#fmLens)">
+      <rect x="196" y="38" width="132" height="132" fill="#f7d8c0"/>
+      ${Array.from({length:7},(_,r)=>Array.from({length:7},(_,c)=>{ const x=200+c*20+(r%2)*10, y=44+r*18; return `<path d="M${x} ${y} l9 -5 l9 5 v10 l-9 5 l-9 -5z" fill="#f3c2a2" stroke="#d99a76" stroke-width="1.4"/><circle cx="${x+9}" cy="${y+5}" r="2.6" fill="#b9705a"/>`; }).join("")).join("")}
+    </g>
+    <circle cx="262" cy="104" r="62" fill="none" stroke="#3d3a44" stroke-width="9"/>
+    <circle cx="262" cy="104" r="62" fill="none" stroke="#fff" stroke-width="2" opacity=".5" stroke-dasharray="40 300" transform="rotate(-140 262 104)"/>
+    <path d="M306 150 L356 206" stroke="#3d3a44" stroke-width="14" stroke-linecap="round"/><path d="M306 150 L356 206" stroke="#6b5444" stroke-width="8" stroke-linecap="round"/>
+    <path d="M178 112 L204 104" stroke="#8a8278" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <text x="262" y="196" text-anchor="middle" font-size="12" fill="#6b5444" font-style="italic">tante cellule piccolissime</text>
+  </svg><div class="cap">La tua mano, da molto vicino. <i>Disegno di LinguaLecta.</i></div></div>`,
+
+  /* DNA 2: the Italian alphabet against the four DNA letters */
+  alfabeti: ()=>{ const it = "ABCDEFGHILMNOPQRSTUVZ".split(""); return `<div class="fig venice"><svg viewBox="0 0 400 220" role="img" aria-label="Disegno: in alto le ventuno lettere dell'alfabeto italiano, piccole e grigie; in basso solo quattro lettere grandi e colorate: A, T, C e G.">
+    <rect width="400" height="220" rx="14" fill="#f4f1ea"/>
+    <text x="20" y="28" font-size="12" fill="#6b6259" font-style="italic">l'italiano: 21 lettere</text>
+    ${it.map((ch,k)=>{ const x = 20 + (k%11)*33, y = 38 + Math.floor(k/11)*34; return `<rect x="${x}" y="${y}" width="28" height="28" rx="6" fill="#fff" stroke="#d8cfbf"/><text x="${x+14}" y="${y+19}" text-anchor="middle" font-size="13" font-weight="700" fill="#8a8278">${ch}</text>`; }).join("")}
+    <text x="20" y="132" font-size="12" fill="#6b6259" font-style="italic">il DNA: 4 lettere</text>
+    ${[["A","#3f9a5a"],["T","#d9534f"],["C","#3f7fbf"],["G","#e0a03a"]].map(([ch,c],k)=>`<rect x="${40+k*86}" y="142" width="62" height="62" rx="14" fill="${c}"/><text x="${71+k*86}" y="184" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">${ch}</text>`).join("")}
+  </svg><div class="cap">Ventuno lettere contro quattro. <i>Disegno di LinguaLecta.</i></div></div>`; },
+
+  /* DNA 3: London 1952, an X-ray camera pointed at a tiny DNA sample */
+  raggix: ()=>`<div class="fig venice"><svg viewBox="0 0 400 220" role="img" aria-label="Disegno: Londra di notte con il Big Ben; in un laboratorio una macchina manda raggi X su un piccolo campione di DNA, e dietro c'è una pellicola fotografica.">
+    <rect width="400" height="220" rx="14" fill="#1e2433"/>
+    <g fill="#2c3448"><rect x="0" y="120" width="400" height="100"/></g>
+    <g fill="#3a4560"><rect x="18" y="70" width="18" height="60"/><path d="M14 70 L27 46 L40 70Z"/><rect x="22" y="80" width="10" height="10" fill="#f4e3a1"/>
+      <rect x="44" y="96" width="40" height="34"/><rect x="88" y="86" width="30" height="44"/></g>
+    <circle cx="27" cy="85" r="4" fill="#f4e3a1"/>
+    <circle cx="340" cy="38" r="14" fill="#f4e3a1" opacity=".85"/>
+    <g transform="translate(140 96)">
+      <rect x="0" y="16" width="70" height="44" rx="8" fill="#7d8aa6"/><rect x="66" y="30" width="22" height="16" rx="3" fill="#5c6884"/>
+      <path d="M88 38 L178 38" stroke="#bfe3ff" stroke-width="3" stroke-dasharray="6 5"/>
+      <path d="M88 38 L178 22 M88 38 L178 54" stroke="#bfe3ff" stroke-width="1.6" stroke-dasharray="4 5" opacity=".7"/>
+      <circle cx="128" cy="38" r="5" fill="#e0a03a"/><path d="M128 43 v22" stroke="#8a8278" stroke-width="2"/>
+      <rect x="178" y="6" width="14" height="64" rx="2" fill="#e8e2d4"/>
+      <path d="M181 22 l8 10 M189 22 l-8 10 M181 44 l8 10 M189 44 l-8 10" stroke="#2a2830" stroke-width="1.6"/>
+      <rect x="10" y="60" width="50" height="6" rx="2" fill="#5c6884"/>
+    </g>
+    <g font-size="11" fill="#c9d3e6" font-style="italic"><text x="268" y="180" text-anchor="middle">raggi X → DNA → pellicola</text></g>
+  </svg><div class="cap">Londra, 1952: fotografare il DNA con i raggi X. <i>Disegno di LinguaLecta.</i></div></div>`,
+
+  /* DNA 5: two copies of a page, one letter different */
+  copia: ()=>{ const line = "ATGGAGCTCAAGTTC"; const bad = 5;
+    const page = (x, err) => `<g transform="translate(${x} 24)"><rect width="160" height="170" rx="8" fill="#fffaf0" stroke="#d8c9a8" stroke-width="1.6"/>${[0,1,2,3,4,5].map(r=>`<g transform="translate(12 ${18+r*24})">${line.split("").map((ch,k)=>{ const wrong = err && r===2 && k===bad; return `<text x="${k*9.2}" y="0" font-size="11" font-family="ui-monospace,monospace" font-weight="700" fill="${wrong?"#c0392b":"#6b6259"}">${wrong?"T":ch}</text>`; }).join("")}</g>`).join("")}${err?`<circle cx="${12+bad*9.2+3.5}" cy="${18+2*24-4}" r="9" fill="none" stroke="#c0392b" stroke-width="2"/>`:""}<text x="80" y="160" text-anchor="middle" font-size="11" fill="#8a7656" font-style="italic">${err?"la copia":"l'originale"}</text></g>`;
+    return `<div class="fig venice"><svg viewBox="0 0 400 220" role="img" aria-label="Disegno: due pagine di lettere del DNA una accanto all'altra, l'originale e la copia; nella copia una sola lettera è diversa ed è cerchiata in rosso.">
+    <rect width="400" height="220" rx="14" fill="#f4f1ea"/>${page(24,false)}${page(216,true)}
+    <path d="M190 108 h20" stroke="#8a8278" stroke-width="2.5"/><path d="M206 102 l6 6 -6 6" fill="none" stroke="#8a8278" stroke-width="2.5"/>
+  </svg><div class="cap">Una copia quasi perfetta: una lettera è cambiata. <i>Disegno di LinguaLecta.</i></div></div>`; },
+
+  /* CRISPR 1·1: a spoonful of yogurt, and inside it bacteria and viruses at war */
+  guerra: ()=>`<div class="fig venice"><svg viewBox="0 0 400 230" role="img" aria-label="Disegno: un cucchiaio di yogurt; in un cerchio ingrandito tanti batteri verdi a bastoncino e alcuni virus viola che li attaccano.">
+    <rect width="400" height="230" rx="14" fill="#eef4f6"/>
+    <g transform="translate(40 120)"><path d="M0 40 C0 10 30 0 60 0 C90 0 120 10 120 40 C120 70 90 80 60 80 C30 80 0 70 0 40Z" fill="#c9d4d8"/><path d="M8 38 C10 18 34 10 60 10 C86 10 110 18 112 38 C100 30 80 26 60 26 C40 26 20 30 8 38Z" fill="#fff"/>
+      <path d="M118 44 L190 86" stroke="#c9d4d8" stroke-width="14" stroke-linecap="round"/></g>
+    <path d="M110 140 L200 100" stroke="#8a8278" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <circle cx="275" cy="100" r="86" fill="#fffdf6" stroke="#3f6fa3" stroke-width="4"/>
+    ${[[230,70,20],[290,60,-30],[250,130,60],[310,120,10],[275,95,-60],[220,105,80]].map(([x,y,r])=>`<rect x="${x-15}" y="${y-7}" width="30" height="14" rx="7" fill="#9ccf9a" stroke="#4f8f4c" stroke-width="1.8" transform="rotate(${r} ${x} ${y})"/>`).join("")}
+    ${[[325,80],[255,46],[300,150]].map(([x,y])=>`<g transform="translate(${x} ${y}) scale(.55)"><path d="M0 -22 l9 6 v11 l-9 6 l-9 -6 v-11z" fill="#b8a5d9" stroke="#6a52a3" stroke-width="2.4"/><rect x="-2.5" y="1" width="5" height="16" fill="#6a52a3"/><path d="M0 17 l-11 11 M0 17 l11 11" stroke="#6a52a3" stroke-width="2.4" stroke-linecap="round"/></g>`).join("")}
+    <g font-size="12" font-style="italic"><text x="232" y="206" fill="#4f8f4c">batteri</text><text x="300" y="206" fill="#6a52a3">virus</text></g>
+  </svg><div class="cap">Nello yogurt c'è una guerra invisibile. <i>Disegno di LinguaLecta.</i></div></div>`,
+
+  /* CRISPR 1·2: Spain with Alicante and Santa Pola marked */
+  spagna: ()=>`<div class="fig venice"><svg viewBox="0 0 400 230" role="img" aria-label="Disegno: una mappa semplice della Spagna nel mare blu, con Madrid e, sulla costa a est, Alicante e Santa Pola segnate da uno spillo rosso.">
+    <rect width="400" height="230" rx="14" fill="#cfe4f1"/>
+    <path d="M60 60 L120 40 L210 44 L290 52 L320 70 L300 92 L282 104 L290 120 L270 150 L250 176 L200 190 L150 196 L110 188 L80 170 L84 140 L60 124 L70 96Z" fill="#efe3c6" stroke="#c9b48a" stroke-width="2"/>
+    <path d="M60 60 L50 96 L70 96" fill="#e6dcc2" stroke="#c9b48a" stroke-width="2"/>
+    <circle cx="170" cy="112" r="4" fill="#6b5444"/><text x="178" y="116" font-size="12" fill="#6b5444">Madrid</text>
+    <path d="M262 150 c-9 0 -15 7 -15 15 c0 10 15 21 15 21 s15 -11 15 -21 c0 -8 -6 -15 -15 -15z" fill="#c0392b" transform="translate(0 -24)"/><circle cx="262" cy="141" r="5" fill="#fff"/>
+    <text x="284" y="148" font-size="13" font-weight="700" fill="#3a3530">Alicante</text><text x="284" y="164" font-size="11" fill="#6b5444" font-style="italic">Santa Pola · le saline</text>
+    <text x="340" y="200" font-size="12" fill="#4a6b80" font-style="italic">il mare</text>
+    <g transform="translate(96 150)"><circle r="14" fill="#fff" opacity=".7"/><path d="M-6 6 l6 -12 l6 12z" fill="#3f6fa3"/></g>
+  </svg><div class="cap">Santa Pola, vicino ad Alicante, in Spagna. <i>Disegno di LinguaLecta.</i></div></div>`,
+
+  /* CRISPR 1·3: a police board with photos of the virus "criminals" */
+  bacheca: ()=>`<div class="fig venice"><svg viewBox="0 0 400 220" role="img" aria-label="Disegno: una bacheca della polizia in sughero con le foto di tre virus ricercati, collegate da fili rossi.">
+    <rect width="400" height="220" rx="14" fill="#efe7da"/>
+    <rect x="40" y="22" width="320" height="170" rx="8" fill="#c99a62" stroke="#8a6a4a" stroke-width="6"/>
+    ${Array.from({length:40},(_,k)=>`<circle cx="${52+((k*53)%300)}" cy="${34+((k*37)%150)}" r="1.4" fill="#a87b48"/>`).join("")}
+    ${[[70,40,-4,"#b8a5d9"],[170,52,3,"#7fb2d1"],[270,40,-2,"#f2a7b8"]].map(([x,y,r,c],k)=>`<g transform="rotate(${r} ${x+40} ${y+50})"><rect x="${x}" y="${y}" width="80" height="100" fill="#fffaf0" stroke="#d8c9a8"/><rect x="${x+8}" y="${y+8}" width="64" height="56" fill="#f1ece2"/>
+      <g transform="translate(${x+40} ${y+38}) scale(.8)"><path d="M0 -22 l11 7 v14 l-11 7 l-11 -7 v-14z" fill="${c}" stroke="#5a4a7a" stroke-width="2"/><rect x="-2.5" y="6" width="5" height="12" fill="#5a4a7a"/></g>
+      <text x="${x+40}" y="${y+80}" text-anchor="middle" font-size="10" font-weight="800" fill="#8a2a20">RICERCATO</text><text x="${x+40}" y="${y+93}" text-anchor="middle" font-size="9" fill="#6b5444">virus n. ${k+1}</text>
+      <circle cx="${x+40}" cy="${y+4}" r="4" fill="#c0392b"/></g>`).join("")}
+    <path d="M110 44 C150 30 190 34 210 56 M210 56 C240 30 280 30 310 44" fill="none" stroke="#c0392b" stroke-width="1.8"/>
+  </svg><div class="cap">Come in un film di polizia: le foto dei nemici. <i>Disegno di LinguaLecta.</i></div></div>`,
+
+  /* CRISPR 1·4: a colourful street in Old San Juan, two people walking and talking */
+  sanjuan: ()=>`<div class="fig venice"><svg viewBox="0 0 400 230" role="img" aria-label="Disegno: una strada di San Juan, a Porto Rico, con case basse di tanti colori e balconi; due persone camminano e parlano.">
+    <rect width="400" height="230" rx="14" fill="#bfe0f2"/>
+    ${[["#f2b84b",0],["#5fb3a6",70],["#e07a8a",140],["#7fa7d8",210],["#f0d36a",280],["#9ccf9a",340]].map(([c,x])=>`<g transform="translate(${x} 62)"><rect width="66" height="110" fill="${c}"/><rect x="0" y="0" width="66" height="8" fill="#fff" opacity=".6"/>
+      <rect x="10" y="22" width="16" height="24" rx="2" fill="#2f4f6f" opacity=".75"/><rect x="40" y="22" width="16" height="24" rx="2" fill="#2f4f6f" opacity=".75"/>
+      <rect x="6" y="46" width="54" height="4" fill="#fff" opacity=".8"/><path d="M6 50 v8 M18 50 v8 M30 50 v8 M42 50 v8 M54 50 v8" stroke="#fff" stroke-width="1.5" opacity=".8"/>
+      <rect x="24" y="76" width="18" height="34" rx="2" fill="#6b4f34"/></g>`).join("")}
+    <rect x="0" y="172" width="400" height="58" fill="#8a9fb0"/>
+    ${Array.from({length:14},(_,k)=>`<rect x="${k*30}" y="${180+(k%2)*14}" width="26" height="10" rx="3" fill="#9fb3c2"/>`).join("")}
+    <g transform="translate(170 150)"><circle cx="0" cy="-30" r="8" fill="#3a3530"/><path d="M-9 -20 h18 l4 30 h-26z" fill="#c0503a"/><path d="M-6 10 l-2 18 M6 10 l2 18" stroke="#3a3530" stroke-width="4" stroke-linecap="round"/></g>
+    <g transform="translate(206 150)"><circle cx="0" cy="-30" r="8" fill="#d9b25a"/><path d="M-9 -20 h18 l4 30 h-26z" fill="#2f6fa8"/><path d="M-6 10 l-2 18 M6 10 l2 18" stroke="#3a3530" stroke-width="4" stroke-linecap="round"/></g>
+    <path d="M176 100 q8 -14 20 -4" fill="none" stroke="#fff" stroke-width="2"/><g transform="translate(188 92)"><rect x="-22" y="-20" width="44" height="18" rx="9" fill="#fff"/><text y="-7" text-anchor="middle" font-size="10" font-weight="700" fill="#3a3530">Cas9…</text></g>
+  </svg><div class="cap">San Juan, Porto Rico: una passeggiata importante. <i>Disegno di LinguaLecta.</i></div></div>`,
+
+  /* CRISPR 2·1: a tailor's needle and thread sewing a cut DNA strand */
+  sarto: ()=>`<div class="fig venice"><svg viewBox="0 0 400 220" role="img" aria-label="Disegno: un filo di DNA tagliato in due; un ago con il filo rosso cuce insieme i due pezzi, come fa un sarto.">
+    <rect width="400" height="220" rx="14" fill="#f6efe4"/>
+    <g stroke-width="8" stroke-linecap="round" fill="none"><path d="M24 120 C60 100 100 140 150 118" stroke="#6a52a3"/><path d="M196 116 C240 96 290 140 376 112" stroke="#6a52a3"/></g>
+    ${[40,64,88,112,132].map(x=>`<path d="M${x} ${104+((x*7)%20)} v24" stroke="${["#3f9a5a","#d9534f","#3f7fbf","#e0a03a"][x%4]}" stroke-width="4" opacity=".6"/>`).join("")}
+    <path d="M150 118 C160 150 186 150 196 116 C206 84 168 84 172 116" fill="none" stroke="#c0392b" stroke-width="2.4" stroke-dasharray="5 3"/>
+    <g transform="translate(224 64) rotate(32)"><rect x="-3" y="-60" width="6" height="96" rx="3" fill="#b9c2cb" stroke="#7d8a96"/><ellipse cx="0" cy="-50" rx="1.6" ry="6" fill="#f6efe4"/></g>
+    <path d="M192 28 C230 10 270 30 252 60" fill="none" stroke="#c0392b" stroke-width="2.4"/>
+    <g transform="translate(320 168)"><circle r="22" fill="#c0392b"/><circle r="22" fill="none" stroke="#86281f" stroke-width="2" stroke-dasharray="3 3"/><circle r="6" fill="#86281f"/></g>
+    <text x="160" y="190" text-anchor="middle" font-size="12" fill="#6b5444" font-style="italic">la cellula ripara il taglio</text>
+  </svg><div class="cap">La cellula ripara il DNA, come un sarto. <i>Disegno di LinguaLecta.</i></div></div>`,
+
+  /* CRISPR 2·2: a mum and four children at home, the hospital far away */
+  famiglia: ()=>`<div class="fig venice"><svg viewBox="0 0 400 220" role="img" aria-label="Disegno: una casa nella campagna del Mississippi, una mamma con quattro bambini davanti alla porta; lontano, un ospedale con la croce.">
+    <defs><linearGradient id="fgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6c98a"/><stop offset="1" stop-color="#f7e7cf"/></linearGradient></defs>
+    <rect width="400" height="220" rx="14" fill="url(#fgSky)"/>
+    <path d="M0 160 Q120 140 240 156 T400 150 V220 H0Z" fill="#9db58a"/>
+    <g transform="translate(300 96)"><rect width="70" height="56" fill="#e8ecef"/><rect x="26" y="-14" width="18" height="14" fill="#e8ecef"/><path d="M35 6 v20 M25 16 h20" stroke="#c0392b" stroke-width="6"/><rect x="8" y="34" width="12" height="12" fill="#9fb3c2"/><rect x="50" y="34" width="12" height="12" fill="#9fb3c2"/></g>
+    <g transform="translate(40 92)"><path d="M-6 30 L60 -10 L126 30Z" fill="#a8432a"/><rect x="0" y="30" width="120" height="70" fill="#f3e3c8"/><rect x="50" y="56" width="22" height="44" fill="#6b4f34"/><rect x="14" y="46" width="22" height="18" fill="#9fc7e0"/><rect x="86" y="46" width="22" height="18" fill="#9fc7e0"/></g>
+    ${[[190,"#2f6fa8",1],[214,"#e0a03a",.62],[232,"#3f9a5a",.7],[250,"#c0503a",.55],[266,"#8a5aa6",.66]].map(([x,c,s])=>`<g transform="translate(${x} 196) scale(${s})"><circle cx="0" cy="-58" r="10" fill="#6b4630"/><path d="M-12 -46 h24 l6 40 h-36z" fill="${c}"/><path d="M-7 -6 v20 M7 -6 v20" stroke="#4a3426" stroke-width="5" stroke-linecap="round"/></g>`).join("")}
+  </svg><div class="cap">Victoria e i suoi quattro figli. <i>Disegno di LinguaLecta.</i></div></div>`,
+
+  /* CRISPR 2·3: a newborn's hospital cot with a teddy and a heart monitor */
+  culla: ()=>`<div class="fig venice"><svg viewBox="0 0 400 220" role="img" aria-label="Disegno: una piccola culla d'ospedale con una coperta azzurra e un orsetto; accanto uno schermo con il battito del cuore.">
+    <rect width="400" height="220" rx="14" fill="#eef3f8"/>
+    <rect x="0" y="178" width="400" height="42" fill="#dbe4ee"/>
+    <g transform="translate(70 70)"><rect x="0" y="40" width="180" height="70" rx="12" fill="#e7f1fa" stroke="#9fb3c8" stroke-width="3"/>
+      <path d="M10 60 Q90 30 170 60 V100 H10Z" fill="#9fc7e0"/><circle cx="52" cy="52" r="16" fill="#f1c7a3"/><path d="M40 46 q12 -10 24 0" fill="none" stroke="#a87b5a" stroke-width="2"/><path d="M46 56 q6 4 12 0" fill="none" stroke="#a87b5a" stroke-width="1.6"/>
+      <g transform="translate(140 52)"><circle r="11" fill="#c9915a"/><circle cx="-8" cy="-9" r="5" fill="#c9915a"/><circle cx="8" cy="-9" r="5" fill="#c9915a"/><circle cy="2" r="3" fill="#8a5a34"/></g>
+      <path d="M20 110 v28 M160 110 v28" stroke="#9fb3c8" stroke-width="5"/><circle cx="20" cy="140" r="5" fill="#7d8a96"/><circle cx="160" cy="140" r="5" fill="#7d8a96"/></g>
+    <g transform="translate(290 40)"><rect width="84" height="60" rx="8" fill="#22303f"/><path d="M8 32 h18 l6 -14 l8 26 l6 -12 h30" fill="none" stroke="#5fe0a0" stroke-width="2.4"/><path d="M42 60 v60" stroke="#7d8a96" stroke-width="4"/></g>
+    <text x="160" y="206" text-anchor="middle" font-size="12" fill="#4a5a6b" font-style="italic">Philadelphia, agosto 2024</text>
+  </svg><div class="cap">KJ nei suoi primi giorni, in ospedale. <i>Disegno di LinguaLecta.</i></div></div>`,
+
+  /* CRISPR 2·4: a field with a farmer, plants and a plate */
+  campo: ()=>`<div class="fig venice"><svg viewBox="0 0 400 220" role="img" aria-label="Disegno: un campo con file di piante di pomodoro e una contadina con il cappello di paglia; in primo piano un piatto con un pomodoro e una forchetta.">
+    <defs><linearGradient id="cpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bfe0f2"/><stop offset="1" stop-color="#eef6ea"/></linearGradient></defs>
+    <rect width="400" height="220" rx="14" fill="url(#cpSky)"/><circle cx="350" cy="40" r="18" fill="#f4d03f"/>
+    <path d="M0 110 H400 V220 H0Z" fill="#a8c58a"/>
+    ${[0,1,2,3].map(r=>Array.from({length:9},(_,k)=>{ const y=118+r*22, x=20+k*44+(r%2)*22, s=.5+r*.15; return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 v-22" stroke="#4f8f4c" stroke-width="4"/><path d="M0 -10 q-14 -4 -16 -16 q12 2 16 12 M0 -16 q14 -4 16 -16 q-12 2 -16 12" fill="#6fae5a"/><circle cx="-6" cy="-4" r="4.5" fill="#d0503a"/><circle cx="7" cy="-8" r="4" fill="#d0503a"/></g>`; }).join("")).join("")}
+    <g transform="translate(300 134)"><circle cx="0" cy="-40" r="9" fill="#c9946c"/><ellipse cx="0" cy="-46" rx="20" ry="5" fill="#e8c76a"/><path d="M-8 -50 q8 -12 16 0" fill="#e8c76a"/><path d="M-11 -30 h22 l5 36 h-32z" fill="#3f7fbf"/><path d="M-6 6 v18 M6 6 v18" stroke="#4a3426" stroke-width="5" stroke-linecap="round"/><path d="M11 -24 l14 12" stroke="#c9946c" stroke-width="5" stroke-linecap="round"/></g>
+    <g transform="translate(90 196)"><ellipse rx="56" ry="14" fill="#fff" stroke="#d8cfbf" stroke-width="2"/><circle cx="0" cy="-10" r="16" fill="#d0503a"/><path d="M0 -26 l-6 -4 l6 2 l6 -2z" fill="#4f8f4c"/><path d="M62 -18 v26" stroke="#9aa6b2" stroke-width="4" stroke-linecap="round"/></g>
+  </svg><div class="cap">CRISPR esce dall'ospedale e va nei campi. <i>Disegno di LinguaLecta.</i></div></div>`,
+
+  /* CRISPR 1·0 is the yogurt photo hero; pasta: Naples in the 1500s */
+  napoli1500: ()=>`<div class="fig venice"><svg viewBox="0 0 400 230" role="img" aria-label="Disegno: Napoli nel Cinquecento, con il Vesuvio dietro; in una strada piena di gente un venditore ha un grande cesto di broccoli e foglie verdi.">
+    <defs><linearGradient id="naSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d9a8"/><stop offset="1" stop-color="#f7ead2"/></linearGradient></defs>
+    <rect width="400" height="230" rx="14" fill="url(#naSky)"/>
+    <path d="M190 120 L260 40 L280 46 L350 120Z" fill="#a89a8a"/><path d="M258 42 q10 -18 26 -14 q-8 -10 -22 -4" fill="#d8d0c4" opacity=".8"/>
+    <rect x="0" y="118" width="400" height="16" fill="#7fb2d1"/>
+    ${[["#e8c99a",0,70],["#d9a679",58,92],["#efd7b0",130,78],["#c98f6a",196,96],["#e6c38c",276,74],["#d9b48a",336,88]].map(([c,x,h])=>`<g transform="translate(${x} ${200-h})"><rect width="64" height="${h}" fill="${c}"/><rect x="0" y="0" width="64" height="6" fill="#a8663a" opacity=".5"/>${[0,1].map(r=>[0,1,2].map(k=>`<rect x="${8+k*18}" y="${14+r*26}" width="10" height="14" rx="5" fill="#5a4636" opacity=".7"/>`).join("")).join("")}</g>`).join("")}
+    <rect x="0" y="200" width="400" height="30" fill="#b9a586"/>
+    ${[[60,"#6b4630","#a8432a"],[96,"#4a3426","#3f6fa3"],[300,"#6b4630","#5f8a4c"],[338,"#4a3426","#8a5aa6"]].map(([x,h,c])=>`<g transform="translate(${x} 214)"><circle cx="0" cy="-40" r="7" fill="${h}"/><path d="M-9 -32 h18 l4 30 h-26z" fill="${c}"/></g>`).join("")}
+    <g transform="translate(196 214)"><circle cx="0" cy="-44" r="8" fill="#6b4630"/><path d="M-10 -36 h20 l4 34 h-28z" fill="#c0503a"/>
+      <path d="M14 -30 h44 l-6 26 h-32z" fill="#a87b48"/><g fill="#4f8f4c"><circle cx="24" cy="-32" r="7"/><circle cx="36" cy="-36" r="8"/><circle cx="48" cy="-32" r="7"/></g><path d="M20 -36 q8 -14 16 -2 M38 -38 q10 -14 18 0" fill="#6fae5a"/></g>
+  </svg><div class="cap">Napoli nel Cinquecento: verdura per tutti. <i>Disegno di LinguaLecta.</i></div></div>`
+});
 
 
 /* ============================================================
@@ -3221,6 +3405,108 @@ if(S.step>0) setTimeout(()=>{ const last=document.querySelector(`[data-i="${S.st
    The Italian should be checked by a native speaker before wider release.
    ============================================================ */
 
+
+/* top-bar read aloud + EN (26 Dec 2026)
+   Read aloud starts at the first Italian sentence visible on screen and goes on down the page.
+   While it talks the button becomes Pause and Stop. EN shows the English on every page. */
+const RD = { list:[], i:0, state:"idle", run:0 };
+const RICON = {
+  listen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.6" fill="currentColor"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.6" fill="currentColor"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 001.5.86l10.5-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
+};
+function readDraw(){
+  const box = document.getElementById("readCtl"); if(!box) return;
+  if(!canSpeak){ box.innerHTML = ""; return; }
+  if(RD.state==="idle") box.innerHTML = `<button class="tbtn" id="rdGo" aria-label="Read aloud">${RICON.listen}</button>`;
+  else box.innerHTML = `<span style="display:flex;gap:6px"><button class="tbtn live" id="rdPause" aria-label="${RD.state==="paused"?"Resume":"Pause"}">${RD.state==="paused"?RICON.play:RICON.pause}</button><button class="tbtn live" id="rdStop" aria-label="Stop">${RICON.stop}</button></span>`;
+  const g = document.getElementById("rdGo"), p = document.getElementById("rdPause"), s = document.getElementById("rdStop");
+  if(g) g.onclick = readStart;
+  if(p) p.onclick = ()=>{ RD.state==="paused" ? readResume() : readPause(); };
+  if(s) s.onclick = readStop;
+}
+function readClear(){
+  document.querySelectorAll(".speaking,.speaking-all").forEach(x=>x.classList.remove("speaking","speaking-all"));
+  document.querySelectorAll(".w.rd").forEach(x=>x.classList.remove("rd"));
+}
+function readVisible(){
+  const topH = (document.getElementById("top")||{offsetHeight:0}).offsetHeight;
+  const all = [...document.querySelectorAll("#view [data-say]")].filter(el=>{
+    if(!el.dataset.say || !el.dataset.say.trim()) return false;
+    if(el.closest("[hidden],.hidden")) return false;
+    const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0;
+  });
+  /* the first paragraph that starts on screen; if none does, the one filling the screen */
+  let k = all.findIndex(el=>{ const r = el.getBoundingClientRect(); return r.top >= topH - 6 && r.top < innerHeight - 60; });
+  if(k < 0) k = all.findIndex(el=>{ const r = el.getBoundingClientRect(); return r.top < topH && r.bottom > innerHeight * .5; });
+  return k < 0 ? [] : all.slice(k);
+}
+function readStart(){
+  if(!canSpeak) return;
+  RD.list = readVisible(); RD.i = 0;
+  if(!RD.list.length) return;
+  RD.state = "playing"; readDraw(); readOne();
+}
+function readOne(){
+  const run = ++RD.run;
+  speechSynthesis.cancel(); readClear();
+  if(RD.i >= RD.list.length){ RD.state = "idle"; readDraw(); return; }
+  const p = RD.list[RD.i];
+  if(!p.isConnected){ RD.i++; return readOne(); }
+  const u = new SpeechSynthesisUtterance(p.dataset.say); u.lang = "it-IT"; u.rate = .88; if(itVoice) u.voice = itVoice;
+  p.classList.add("speaking");
+  const marks = readMarks(p), t0 = setTimeout(()=>{ if(run===RD.run && !p.dataset.rdOk) p.classList.add("speaking-all"); }, 700);
+  let curW = null;
+  u.onboundary = e => {
+    if(run !== RD.run || (e.name && e.name!=="word")) return;
+    p.dataset.rdOk = 1; p.classList.remove("speaking-all");
+    let hit = null; for(const m of marks){ if(m.start <= e.charIndex) hit = m; else break; }
+    if(hit && hit.el !== curW){ curW && curW.classList.remove("rd"); curW = hit.el; curW.classList.add("rd"); }
+  };
+  u.onend = u.onerror = () => {
+    clearTimeout(t0); delete p.dataset.rdOk;
+    if(run !== RD.run) return;
+    curW && curW.classList.remove("rd"); p.classList.remove("speaking","speaking-all");
+    if(RD.state !== "playing") return;
+    RD.i++; readOne();
+  };
+  /* keep the line being read on screen */
+  const r = p.getBoundingClientRect(), topH = document.getElementById("top").offsetHeight;
+  if(r.bottom > innerHeight - 110 || r.top < topH) scrollBy({ top: r.top - topH - 24, behavior:"smooth" });
+  speechSynthesis.speak(u);
+}
+function readPause(){ if(RD.state!=="playing") return; RD.state = "paused"; RD.run++; speechSynthesis.cancel(); readClear(); readDraw(); }
+function readResume(){ if(RD.state!=="paused") return; RD.state = "playing"; readDraw(); readOne(); }
+function readStop(){ if(RD.state==="idle") return; RD.state = "idle"; RD.run++; if(canSpeak) speechSynthesis.cancel(); readClear(); RD.list = []; readDraw(); }
+/* any other sound (a tapped word, a listening question) stops the reading first */
+{ const _say = say; say = function(t, el){ readStop(); return _say(t, el); }; }
+{ const _sayAll = sayAll; sayAll = function(sec){ readStop(); return _sayAll(sec); }; }
+
+/* EN for the whole lesson */
+let EN_ALL = false;
+try{ EN_ALL = localStorage.getItem("ll-en-all")==="1"; }catch(e){}
+function enApply(){
+  document.querySelectorAll("#view section").forEach(sec=>{
+    sec.classList.toggle("show-en", EN_ALL);
+    sec.querySelectorAll(".js-enall").forEach(b=>{ b.classList.toggle("on", EN_ALL); b.setAttribute("aria-pressed", EN_ALL); });
+  });
+  const b = document.getElementById("enTop"); if(b){ b.classList.toggle("on", EN_ALL); b.setAttribute("aria-pressed", EN_ALL); }
+}
+document.getElementById("enTop").onclick = ()=>{ EN_ALL = !EN_ALL; try{ localStorage.setItem("ll-en-all", EN_ALL?"1":"0"); }catch(e){} enApply(); if(typeof SFX!=="undefined" && SFX.tap) SFX.tap(); };
+function rtoolsSync(){
+  const t = document.getElementById("rtools"); if(!t) return;
+  const has = !!document.querySelector("#view section.step, #view section [data-say]");
+  t.hidden = !has; if(!has) readStop();
+}
+new MutationObserver(muts=>{
+  let added = false; for(const m of muts) if(m.addedNodes.length){ added = true; break; }
+  if(!added) return;
+  if(EN_ALL) enApply();
+  rtoolsSync();
+  if(RD.state!=="idle" && RD.list.length && !RD.list[Math.min(RD.i, RD.list.length-1)].isConnected) readStop();
+}).observe(document.getElementById("view"), { childList:true, subtree:true });
+readDraw(); enApply(); rtoolsSync();
 </script>
 </body>
 </html>

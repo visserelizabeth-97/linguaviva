@@ -169,3 +169,17 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 
 ## 25 Dec 2026 — Buttons near the thumb (all six new-format courses)
 - User rule: after Continua, a short step (a small exercise or a short page) lands at the bottom of the screen, just above the button area, with the text before it still visible; a tall step starts at the top as before. `placeStep(node)` in every lesson page (Ice Age, pasta, pizza, DNA, CRISPR 1, CRISPR 2). Never scrolls backwards.
+
+## 26 Dec 2026: first-page pictures; read aloud and EN in the top bar
+- Every lesson's first story page now has a picture. These are drawings, because Wikimedia Commons could not be reached from the build machine.
+  - DNA: hand under a lens, 21 letters against 4, London X-ray camera, a copy with one wrong letter.
+  - CRISPR 1: a war in the yogurt, map of Spain and Santa Pola, a police board of "wanted" viruses, a street in San Juan.
+  - CRISPR 2: a needle sewing DNA, Victoria and her four children, KJ's hospital cot, a tomato field.
+  - Pasta: Naples in the 1500s.
+- Other pages were left as they are, to keep a balance.
+- Read aloud and EN have moved from the page text into the top bar, next to the progress bar, in all six courses.
+  - Read aloud (headphones icon) starts at the first Italian paragraph that begins on screen and goes on down the page.
+  - While it reads, the button turns into Pause and Stop. Pause becomes Play to resume from the start of the paragraph.
+  - Tapping a word or any other sound stops the reading.
+  - EN shows the English on every page of the lesson and is remembered (localStorage ll-en-all).
+- The old in-text buttons are hidden with CSS, so nothing else had to change.

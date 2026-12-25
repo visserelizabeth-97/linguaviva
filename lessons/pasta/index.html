@@ -891,6 +891,19 @@ b.gmit{font-weight:700;color:var(--accent)}
 .gme.speaking{border-color:var(--accent)}
 .gmtip{display:flex;gap:10px;margin:14px 0 0;background:#fbeee6;border-radius:14px;padding:11px 13px;font-size:15px;line-height:1.45}
 .gmtip>b{color:var(--accent);flex:none}
+
+/* top-bar read aloud + EN (26 Dec 2026) */
+.pagebar{display:none!important}
+.ntools .js-sayall,.ntools .js-enall{display:none!important}
+.rtools{display:flex;align-items:center;gap:6px;flex:none}
+.rtools[hidden]{display:none}
+.tbtn{height:34px;min-width:34px;padding:0 9px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;display:inline-grid;place-items:center;font-size:13px;font-weight:700;letter-spacing:.02em;flex:none}
+.tbtn svg{width:18px;height:18px}
+.tbtn.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.tbtn.live{border-color:var(--accent);color:var(--accent)}
+.top.dark .tbtn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+.top.dark .tbtn.on{background:#fff;color:#1d2a3a;border-color:#fff}
+.top{gap:8px}
 </style>
 </head>
 <body>
@@ -898,6 +911,7 @@ b.gmit{font-weight:700;color:var(--accent)}
   <header class="top" id="top">
     <button class="iconbtn" id="closeBtn" aria-label="Chiudi la lezione"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="bar" role="progressbar" aria-label="Avanzamento" aria-valuemin="0" aria-valuemax="100"><i id="barFill"></i></div>
+    <div class="rtools" id="rtools"><span id="readCtl"></span><button class="tbtn" id="enTop" aria-pressed="false" aria-label="Show English">EN</button></div>
     <button class="iconbtn" id="soundBtn" aria-label="Suoni"></button>
   </header>
   <main id="view"></main>
@@ -1135,6 +1149,7 @@ napoli: {
     { type:"warmup", cta:"Continua" },
     { type:"story", cta:"Continua", blocks:[
       { k:"label", t:"Napoli, Cinquecento" },
+      { k:"fig", f:"napoli1500" },
       { k:"p", it:"Siamo a Napoli, nel Cinquecento. È una città grande, con tanta gente.", en:"We're in Naples, in the 1500s. It's a big city, with lots of people." },
       { k:"p", it:"I napoletani mangiano tanta verdura: soprattutto broccoli e foglie verdi.", en:"The people of Naples eat lots of vegetables: above all broccoli and green leaves." },
       { k:"p", it:"Per questo hanno un soprannome: i «mangiafoglia».", en:"That's why they have a nickname: the 'leaf-eaters'." }
@@ -1738,6 +1753,18 @@ venezia: ()=>`<div class="fig venice"><svg viewBox="0 0 400 260" role="img" aria
     </svg></div>`
 };
 /* a short timeline, one row per date (lesson 1) */
+/* first-page drawing (26 Dec 2026) */
+FIG.napoli1500 = ()=>`<div class="fig venice"><svg viewBox="0 0 400 230" role="img" aria-label="Disegno: Napoli nel Cinquecento, con il Vesuvio dietro; in una strada piena di gente un venditore ha un grande cesto di broccoli e foglie verdi.">
+    <defs><linearGradient id="naSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d9a8"/><stop offset="1" stop-color="#f7ead2"/></linearGradient></defs>
+    <rect width="400" height="230" rx="14" fill="url(#naSky)"/>
+    <path d="M190 120 L260 40 L280 46 L350 120Z" fill="#a89a8a"/><path d="M258 42 q10 -18 26 -14 q-8 -10 -22 -4" fill="#d8d0c4" opacity=".8"/>
+    <rect x="0" y="118" width="400" height="16" fill="#7fb2d1"/>
+    ${[["#e8c99a",0,70],["#d9a679",58,92],["#efd7b0",130,78],["#c98f6a",196,96],["#e6c38c",276,74],["#d9b48a",336,88]].map(([c,x,h])=>`<g transform="translate(${x} ${200-h})"><rect width="64" height="${h}" fill="${c}"/><rect x="0" y="0" width="64" height="6" fill="#a8663a" opacity=".5"/>${[0,1].map(r=>[0,1,2].map(k=>`<rect x="${8+k*18}" y="${14+r*26}" width="10" height="14" rx="5" fill="#5a4636" opacity=".7"/>`).join("")).join("")}</g>`).join("")}
+    <rect x="0" y="200" width="400" height="30" fill="#b9a586"/>
+    ${[[60,"#6b4630","#a8432a"],[96,"#4a3426","#3f6fa3"],[300,"#6b4630","#5f8a4c"],[338,"#4a3426","#8a5aa6"]].map(([x,h,c])=>`<g transform="translate(${x} 214)"><circle cx="0" cy="-40" r="7" fill="${h}"/><path d="M-9 -32 h18 l4 30 h-26z" fill="${c}"/></g>`).join("")}
+    <g transform="translate(196 214)"><circle cx="0" cy="-44" r="8" fill="#6b4630"/><path d="M-10 -36 h20 l4 34 h-28z" fill="#c0503a"/>
+      <path d="M14 -30 h44 l-6 26 h-32z" fill="#a87b48"/><g fill="#4f8f4c"><circle cx="24" cy="-32" r="7"/><circle cx="36" cy="-36" r="8"/><circle cx="48" cy="-32" r="7"/></g><path d="M20 -36 q8 -14 16 -2 M38 -38 q10 -14 18 0" fill="#6fae5a"/></g>
+  </svg><div class="cap">Napoli nel Cinquecento: verdura per tutti. <i>Disegno di LinguaLecta.</i></div></div>`;
 function ptl(items){
   const IC = {
     bowl:'<svg viewBox="0 0 100 100"><use href="#ciotola" width="100" height="100"/></svg>',
@@ -3038,6 +3065,108 @@ if(S.step>0) setTimeout(()=>{ const last=document.querySelector(`[data-i="${S.st
    The Italian should be checked by a native speaker before wider release.
    ============================================================ */
 
+
+/* top-bar read aloud + EN (26 Dec 2026)
+   Read aloud starts at the first Italian sentence visible on screen and goes on down the page.
+   While it talks the button becomes Pause and Stop. EN shows the English on every page. */
+const RD = { list:[], i:0, state:"idle", run:0 };
+const RICON = {
+  listen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15v-3a8 8 0 0116 0v3"/><rect x="3" y="14" width="4.5" height="7" rx="1.6" fill="currentColor"/><rect x="16.5" y="14" width="4.5" height="7" rx="1.6" fill="currentColor"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 001.5.86l10.5-6.5a1 1 0 000-1.72L9.5 4.64A1 1 0 008 5.5z"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>'
+};
+function readDraw(){
+  const box = document.getElementById("readCtl"); if(!box) return;
+  if(!canSpeak){ box.innerHTML = ""; return; }
+  if(RD.state==="idle") box.innerHTML = `<button class="tbtn" id="rdGo" aria-label="Read aloud">${RICON.listen}</button>`;
+  else box.innerHTML = `<span style="display:flex;gap:6px"><button class="tbtn live" id="rdPause" aria-label="${RD.state==="paused"?"Resume":"Pause"}">${RD.state==="paused"?RICON.play:RICON.pause}</button><button class="tbtn live" id="rdStop" aria-label="Stop">${RICON.stop}</button></span>`;
+  const g = document.getElementById("rdGo"), p = document.getElementById("rdPause"), s = document.getElementById("rdStop");
+  if(g) g.onclick = readStart;
+  if(p) p.onclick = ()=>{ RD.state==="paused" ? readResume() : readPause(); };
+  if(s) s.onclick = readStop;
+}
+function readClear(){
+  document.querySelectorAll(".speaking,.speaking-all").forEach(x=>x.classList.remove("speaking","speaking-all"));
+  document.querySelectorAll(".w.rd").forEach(x=>x.classList.remove("rd"));
+}
+function readVisible(){
+  const topH = (document.getElementById("top")||{offsetHeight:0}).offsetHeight;
+  const all = [...document.querySelectorAll("#view [data-say]")].filter(el=>{
+    if(!el.dataset.say || !el.dataset.say.trim()) return false;
+    if(el.closest("[hidden],.hidden")) return false;
+    const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0;
+  });
+  /* the first paragraph that starts on screen; if none does, the one filling the screen */
+  let k = all.findIndex(el=>{ const r = el.getBoundingClientRect(); return r.top >= topH - 6 && r.top < innerHeight - 60; });
+  if(k < 0) k = all.findIndex(el=>{ const r = el.getBoundingClientRect(); return r.top < topH && r.bottom > innerHeight * .5; });
+  return k < 0 ? [] : all.slice(k);
+}
+function readStart(){
+  if(!canSpeak) return;
+  RD.list = readVisible(); RD.i = 0;
+  if(!RD.list.length) return;
+  RD.state = "playing"; readDraw(); readOne();
+}
+function readOne(){
+  const run = ++RD.run;
+  speechSynthesis.cancel(); readClear();
+  if(RD.i >= RD.list.length){ RD.state = "idle"; readDraw(); return; }
+  const p = RD.list[RD.i];
+  if(!p.isConnected){ RD.i++; return readOne(); }
+  const u = new SpeechSynthesisUtterance(p.dataset.say); u.lang = "it-IT"; u.rate = .88; if(itVoice) u.voice = itVoice;
+  p.classList.add("speaking");
+  const marks = readMarks(p), t0 = setTimeout(()=>{ if(run===RD.run && !p.dataset.rdOk) p.classList.add("speaking-all"); }, 700);
+  let curW = null;
+  u.onboundary = e => {
+    if(run !== RD.run || (e.name && e.name!=="word")) return;
+    p.dataset.rdOk = 1; p.classList.remove("speaking-all");
+    let hit = null; for(const m of marks){ if(m.start <= e.charIndex) hit = m; else break; }
+    if(hit && hit.el !== curW){ curW && curW.classList.remove("rd"); curW = hit.el; curW.classList.add("rd"); }
+  };
+  u.onend = u.onerror = () => {
+    clearTimeout(t0); delete p.dataset.rdOk;
+    if(run !== RD.run) return;
+    curW && curW.classList.remove("rd"); p.classList.remove("speaking","speaking-all");
+    if(RD.state !== "playing") return;
+    RD.i++; readOne();
+  };
+  /* keep the line being read on screen */
+  const r = p.getBoundingClientRect(), topH = document.getElementById("top").offsetHeight;
+  if(r.bottom > innerHeight - 110 || r.top < topH) scrollBy({ top: r.top - topH - 24, behavior:"smooth" });
+  speechSynthesis.speak(u);
+}
+function readPause(){ if(RD.state!=="playing") return; RD.state = "paused"; RD.run++; speechSynthesis.cancel(); readClear(); readDraw(); }
+function readResume(){ if(RD.state!=="paused") return; RD.state = "playing"; readDraw(); readOne(); }
+function readStop(){ if(RD.state==="idle") return; RD.state = "idle"; RD.run++; if(canSpeak) speechSynthesis.cancel(); readClear(); RD.list = []; readDraw(); }
+/* any other sound (a tapped word, a listening question) stops the reading first */
+{ const _say = say; say = function(t, el){ readStop(); return _say(t, el); }; }
+{ const _sayAll = sayAll; sayAll = function(sec){ readStop(); return _sayAll(sec); }; }
+
+/* EN for the whole lesson */
+let EN_ALL = false;
+try{ EN_ALL = localStorage.getItem("ll-en-all")==="1"; }catch(e){}
+function enApply(){
+  document.querySelectorAll("#view section").forEach(sec=>{
+    sec.classList.toggle("show-en", EN_ALL);
+    sec.querySelectorAll(".js-enall").forEach(b=>{ b.classList.toggle("on", EN_ALL); b.setAttribute("aria-pressed", EN_ALL); });
+  });
+  const b = document.getElementById("enTop"); if(b){ b.classList.toggle("on", EN_ALL); b.setAttribute("aria-pressed", EN_ALL); }
+}
+document.getElementById("enTop").onclick = ()=>{ EN_ALL = !EN_ALL; try{ localStorage.setItem("ll-en-all", EN_ALL?"1":"0"); }catch(e){} enApply(); if(typeof SFX!=="undefined" && SFX.tap) SFX.tap(); };
+function rtoolsSync(){
+  const t = document.getElementById("rtools"); if(!t) return;
+  const has = !!document.querySelector("#view section.step, #view section [data-say]");
+  t.hidden = !has; if(!has) readStop();
+}
+new MutationObserver(muts=>{
+  let added = false; for(const m of muts) if(m.addedNodes.length){ added = true; break; }
+  if(!added) return;
+  if(EN_ALL) enApply();
+  rtoolsSync();
+  if(RD.state!=="idle" && RD.list.length && !RD.list[Math.min(RD.i, RD.list.length-1)].isConnected) readStop();
+}).observe(document.getElementById("view"), { childList:true, subtree:true });
+readDraw(); enApply(); rtoolsSync();
 </script>
 </body>
 </html>
