@@ -149,3 +149,10 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - Every lesson ends with a Laboratorium element: 13 Nu La nucleina · 14 Ba Le quattro basi · 1 Dn Il DNA (moved from the old CRISPR course) · 15 Ge Il gene · 16 Fa La cellula a falce. The app unlocks each one when that lesson's find was collected (`llDnaFound`).
 - Prize look: Scientist (white lab coat, pens, safety goggles). Course card id `dna` (topic scienza); Home "continue", For you, course counts and % know about it (`llDnaSum`).
 - Storage: `lingualecta:dna:<lesson>:v1`, course summary `lingualecta:dna:course`.
+
+## 25 Dec 2026 — New course: Le forbici dei batteri (CRISPR part 1), 4 lessons
+- Page `lessons/crispr1/index.html?l=yogurt | saline | memoria | forbici` (same lesson engine; build files outside the repo).
+- Question mix follows the board "Question formats for LinguaLecta lessons": the formats the DNA course didn't use get their head start here, so five board formats are now built as lesson questions for the first time: H Scopri la foto (`tessere`), J Tocca sulla foto (`toccafoto`), B Chi è più grande? (`confronto`), 9 Scrivi la parola (`scrivi`, accents optional, "Show the answer") and G Ripeti a voce (`ripeti`, microphone where the browser has speech recognition, otherwise "L'ho detto"; "I can't speak right now").
+  L1 H · slot (1) · B · 9 — L2 2 · slot (3) · C · G — L3 7 · slot (4) · E · 6 — L4 J · slot (2) · A · 3. D and I were left out, so they start the next course.
+- Laboratorium: 17 Fg Il fago · 18 Hf Il microbo del sale · 19 Cr L'album CRISPR · 20 C9 Le forbici Cas9 (unlock when the lesson's find is collected, `llCr1Found`).
+- Prize look: Virus Hunter (blue suit, clear visor, phage badge). Course card id `crispr1`; Home continue, For you, counts and % use `llCr1Sum`. Storage `lingualecta:crispr1:<lesson>:v1`, `lingualecta:crispr1:course`.
