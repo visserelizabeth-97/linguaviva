@@ -188,3 +188,4 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
 - Every lesson cover now has a short intro under the title, with the English in small type underneath (map `INTRO` by lesson id, in all six courses).
 - Lesson 1 says what the whole course is about ("In questo corso scopri…") and then what today's lesson covers. Later lessons say what that lesson covers.
 - The intro can be read aloud with the top-bar button.
+- DNA and CRISPR courses: each lesson's first story page now opens with a lead-in paragraph (welcome to the course in lesson 1, then a link back to the last lesson and the question for today), so a story like KJ's no longer starts cold. Pizza, pasta and Ice Age already set the scene ("Siamo a Napoli, nel Settecento…").
