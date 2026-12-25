@@ -183,3 +183,8 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
   - Tapping a word or any other sound stops the reading.
   - EN shows the English on every page of the lesson and is remembered (localStorage ll-en-all).
 - The old in-text buttons are hidden with CSS, so nothing else had to change.
+
+## 26 Dec 2026: lesson intros on the cover
+- Every lesson cover now has a short intro under the title, with the English in small type underneath (map `INTRO` by lesson id, in all six courses).
+- Lesson 1 says what the whole course is about ("In questo corso scopri…") and then what today's lesson covers. Later lessons say what that lesson covers.
+- The intro can be read aloud with the top-bar button.
