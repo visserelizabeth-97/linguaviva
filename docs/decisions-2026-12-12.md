@@ -197,3 +197,17 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
   - Always a "Continue … anyway" option. Shown once per course (lingualecta:prereq:<course>); add ?prereq=1 to see it again.
   - Code: /home/claude/build/prereq.js + prereq.css, injected by prereq_inject.py at the end of the crispr1/crispr2 builds.
 - "Disegno di LinguaLecta" tags are removed from all captions and credit lines in all six courses (source cleaned, plus a small clean-up script for credit fields).
+
+## 26 Dec 2026: one CRISPR course, a new CRISPR 2, and Pompeii in the new format
+- CRISPR parts 1 and 2 are now one course, "CRISPR: le forbici del DNA" (lessons/crispr, 8 lessons: yogurt, saline, memoria, forbici, taglio, victoria, kj, piatto).
+  - Lesson storage keys are unchanged. The course summary is lingualecta:crispr:course, filled once from the old crispr1/crispr2 summaries.
+  - lessons/crispr1 and lessons/crispr2 now forward to lessons/crispr (keeping ?l=).
+  - In the app the card keeps id crispr1, because "crispr" is the archived old course. Lab elements 17–24 belong to it. Look: Virus Hunter.
+  - Format check across the 8 lessons: no format is used more than twice.
+- New CRISPR 2, "CRISPR: chi decide?" (lessons/crispr-chi, 5 lessons: maiali, zanzare, lupi, gemelle, decide). App card id crispr2, summary lingualecta:crispr-chi:course, lab elements 25–29, look: Doctor.
+  - Mix: L1 H·slot·A·4 · L2 2·slot·D·6 · L3 I·slot·B·7 · L4 1·slot·C·9 · L5 E·slot·3·G. J is unused, so Pompeii starts with it.
+  - Facts checked: FDA PRRS pig approval (Apr 2025), Terni gene-drive cages (Target Malaria / Polo GGB), Colossal dire wolves (Apr 2025), He Jiankui (2018 announcement, 2019 sentence, 2022 release).
+- Pompeii in the new format (lessons/pompei, 6 lessons: mattina, muri, anfiteatro, vesuvio, calchi, scavi). The app card id "pompei" now has externalHref and lessonCount 6. Finds go to Discoveries with photos. Look: Captain.
+  - Mix: L1 J·A·slot·4 · L2 2·slot·7·6 · L3 H·slot·D·C · L4 I·slot·B·1 · L5 E·slot·9·3 · L6 G·slot·A·4.
+- The "before you start" pop-up: CRISPR needs DNA; CRISPR 2 needs DNA and CRISPR.
+- Build sources: /home/claude/build/{crispr (merge.py + build.py), crispr-chi, pompei}; app patch: /home/claude/build/app/patch_dec26.py.
