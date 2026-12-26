@@ -211,3 +211,15 @@ From now on new courses use the simpler scroll format in `lessons/animali-era-gl
   - Mix: L1 J·A·slot·4 · L2 2·slot·7·6 · L3 H·slot·D·C · L4 I·slot·B·1 · L5 E·slot·9·3 · L6 G·slot·A·4.
 - The "before you start" pop-up: CRISPR needs DNA; CRISPR 2 needs DNA and CRISPR.
 - Build sources: /home/claude/build/{crispr (merge.py + build.py), crispr-chi, pompei}; app patch: /home/claude/build/app/patch_dec26.py.
+
+## 26 Dec 2026: "I marchi italiani" in the new format
+- lessons/marchi, 8 lessons: nutella · moka · barilla · vespa · cinquecento · ferrari · olivetti · occhiali. The app card marchi-italiani now has externalHref and lessonCount 8 (LLMAR/llMarSum, wired like the other new courses).
+- Five interactive cards, not scored, in the style of the DNA zoom (drawings with tap handlers in figs.js):
+  - L1 map of the brands (8 towns)
+  - L2 how the moka works (5 steps)
+  - L4 colour the scooter (colour words, with feminine agreement: la Vespa è rossa)
+  - L7 the Olivetti typewriter (type a word, then hear it read aloud)
+  - L8 the year slider 1870–1970
+- Question mix: L1 H·slot·A·7 · L2 2·slot·J·6 · L3 1·slot·4·D · L4 C·slot·9·I · L5 B·slot·3·G · L6 E·slot·A·7 · L7 H·slot·2·1 · L8 D·slot·4·6. No format more than twice.
+- Drawings are generic: no logos or copied product designs; the brand names appear only in the text. Finds go to Discoveries. New fox look: Racer (the Captain outfit recoloured red).
+- Build: /home/claude/build/marchi (art.py, gen.py → emit.py → content.js, build.py); app patch /home/claude/build/app/patch_marchi.py.
